@@ -1,15 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { copy, type Lang, profile, type ThemeMode } from "../../data/portfolioContent";
 import ContactCTA from "./ContactCTA";
-import CursorFollower from "./CursorFollower";
+import CoursesSection from "./CoursesSection";
 import HeroSection from "./HeroSection";
 import InfoCards from "./InfoCards";
-
 import NowSection from "./NowSection";
-import Preloader from "./Preloader";
 import ProjectsSection from "./ProjectsSection";
 import ScrollProgress from "./ScrollProgress";
-import SkillsCarousel from "./SkillsCarousel";
 import TopBar from "./TopBar";
 import WorkShowcase from "./WorkShowcase";
 
@@ -33,7 +30,6 @@ export default function PortfolioApp() {
   const [mounted, setMounted] = useState(false);
   const dictionary = useMemo(() => copy[lang], [lang]);
   const mainRef = useRef<HTMLElement | null>(null);
-  const [introReady, setIntroReady] = useState(false);
 
   useEffect(() => {
     setLang(detectLang());
@@ -56,7 +52,7 @@ export default function PortfolioApp() {
   // Lenis drives the scroll position; GSAP's ticker drives Lenis, so both stay
   // on a single rAF loop and ScrollTrigger reads the smoothed value.
   useEffect(() => {
-    if (!introReady) return;
+    if (!mounted) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let cancelled = false;
@@ -69,7 +65,8 @@ export default function PortfolioApp() {
 
         // Slightly quicker than the default so it reads as eased, not laggy.
         const lenis = new Lenis({
-          duration: 0.95,
+          duration: 0.82,
+          anchors: true,
           wheelMultiplier: 1,
           easing: (t: number) => 1 - (1 - t) ** 4,
         });
@@ -91,62 +88,21 @@ export default function PortfolioApp() {
       cancelled = true;
       cleanup();
     };
-  }, [introReady]);
+  }, [mounted]);
 
-  // Held back until the preloader curtain lifts, so the page is not already
-  // animating behind it.
   useEffect(() => {
-    if (!introReady) return;
+    if (!mounted) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return;
 
     let cancelled = false;
     let cleanup = () => {};
 
-    Promise.all([
-      import("gsap"),
-      import("gsap/ScrollTrigger"),
-      import("gsap/ScrambleTextPlugin"),
-      import("gsap/CustomEase"),
-    ]).then(([{ gsap }, { ScrollTrigger }, { ScrambleTextPlugin }, { CustomEase }]) => {
-      if (cancelled || !mainRef.current) return;
-      gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin, CustomEase);
-
-      const SIGNATURE = CustomEase.create("signature", "M0,0 C0.2,0 0.1,1 1,1");
-
-      {
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (cancelled || !mainRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
         const ctx = gsap.context(() => {
-          // Above the fold: runs on load.
-          // The header itself is delivered by the preloader handoff, so the
-          // intro only picks up from the controls onward.
-          const intro = gsap.timeline();
-          intro
-            .from(".js-control", {
-              y: -10,
-              opacity: 0,
-              duration: 0.5,
-              stagger: 0.08,
-              ease: "power2.out",
-              clearProps: "all",
-            })
-            .from(
-              ".js-hero > *:not(.js-bio)",
-              {
-                y: 22,
-                opacity: 0,
-                duration: 0.75,
-                stagger: 0.09,
-                ease: "power3.out",
-                clearProps: "all",
-              },
-              "-=0.35",
-            )
-            .from(
-              ".js-bio",
-              { y: 18, opacity: 0, duration: 0.75, clearProps: "all", ease: SIGNATURE },
-              "-=.5",
-            );
-
           // Below the fold: each block waits until it is actually scrolled to.
           const reveal = (target: string, vars: gsap.TweenVars) => {
             for (const el of gsap.utils.toArray<HTMLElement>(target)) {
@@ -158,6 +114,7 @@ export default function PortfolioApp() {
             }
           };
 
+          reveal(".course", { y: 20, opacity: 0, duration: 0.55, ease: "power3.out" });
           reveal(".js-work", { y: 34, opacity: 0, duration: 0.7, ease: "power3.out" });
           reveal(".js-cards .card", { y: 26, opacity: 0, duration: 0.6, ease: "power3.out" });
           reveal(".js-cta", { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" });
@@ -172,8 +129,8 @@ export default function PortfolioApp() {
             scrollTrigger: { trigger: ".js-now", start: "top 85%", once: true },
           });
 
-          gsap.to(".js-cat", {
-            yPercent: -8,
+          gsap.to(".art-object", {
+            yPercent: -4,
             ease: "none",
             scrollTrigger: { trigger: ".js-hero", start: "top top", end: "bottom top", scrub: 0.6 },
           });
@@ -196,49 +153,36 @@ export default function PortfolioApp() {
             clearProps: "all",
             scrollTrigger: { trigger: ".js-cards", start: "top 80%", once: true },
           });
-
-          // Section labels decode themselves — reads as machine type, which is
-          // what the mono/pixel lettering is already suggesting.
-          for (const label of gsap.utils.toArray<HTMLElement>(".js-scramble")) {
-            const text = label.textContent ?? "";
-            gsap.to(label, {
-              duration: 1.1,
-              scrambleText: { text, chars: "upperCase", speed: 0.45, revealDelay: 0.15 },
-              scrollTrigger: { trigger: label, start: "top 92%", once: true },
-            });
-          }
         }, mainRef);
-
         cleanup = () => ctx.revert();
-      }
-    });
+      },
+    );
 
     return () => {
       cancelled = true;
       cleanup();
     };
-  }, [introReady]);
+  }, [mounted]);
 
   useEffect(() => {
-    if (!mounted || !introReady || location.hash !== "#proyectos") return;
+    const section = location.hash.slice(1);
+    if (!mounted || !["proyectos", "cursos"].includes(section)) return;
     let active = true;
     document.fonts.ready.then(() => {
-      if (active) document.getElementById("proyectos")?.scrollIntoView();
+      if (active) document.getElementById(section)?.scrollIntoView();
     });
     return () => {
       active = false;
     };
-  }, [mounted, introReady]);
+  }, [mounted]);
 
   const toggleLang = () => setLang((prev) => (prev === "es" ? "en" : "es"));
   const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
 
   return (
     <>
-      <Preloader onDone={() => setIntroReady(true)} />
-      {introReady ? <ScrollProgress /> : null}
-      <CursorFollower />
-      <main ref={mainRef} data-intro={introReady ? "ready" : "pending"} className="site">
+      {mounted && <ScrollProgress />}
+      <main className="site" ref={mainRef}>
         <TopBar
           handle={profile.handle}
           label={dictionary.label}
@@ -252,8 +196,9 @@ export default function PortfolioApp() {
 
         <ProjectsSection title={dictionary.projectsTitle} items={dictionary.projects} lang={lang} />
 
+        <CoursesSection lang={lang} />
+
         <WorkShowcase title={dictionary.workTitle} items={dictionary.workItems} />
-        <SkillsCarousel title={dictionary.skillsTitle} rows={dictionary.skillsRows} />
 
         <InfoCards
           aboutTitle={dictionary.aboutTitle}

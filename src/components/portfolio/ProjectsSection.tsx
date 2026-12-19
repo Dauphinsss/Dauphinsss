@@ -3,13 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Lang } from "../../data/portfolioContent";
 import { visualProjects } from "../../data/visualProjects";
+import ProjectStack, { type Technology } from "./ProjectStack";
+import { AnimatePresence, motion, useReducedMotion, useIsPresent } from "framer-motion";
 import FlowerMark from "./FlowerMark";
 import "../../styles/gallery.css";
 
 type Photo = { src: string; alt: string };
 type Mobile = {
   name: string;
-  tags: string;
+  tags: readonly Technology[];
   text: string;
   url: string;
   cta: string;
@@ -17,7 +19,7 @@ type Mobile = {
 };
 type Work = {
   name: string;
-  tech: string;
+  tech: readonly Technology[];
   text: string;
   url: string;
   video: string;
@@ -98,6 +100,7 @@ type FilmProps = {
 };
 function Film({ work, lang, preview, open, onScreen = false, select }: FilmProps) {
   const t = words[lang];
+  const present = useIsPresent();
   const video = useRef<HTMLVideoElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -124,10 +127,10 @@ function Film({ work, lang, preview, open, onScreen = false, select }: FilmProps
   useEffect(() => {
     const el = video.current;
     if (!el) return;
-    if (inView && preview && !onScreen && (manual ?? motion)) {
+    if (present && inView && preview && !onScreen && (manual ?? motion)) {
       void el.play().catch(() => {});
     } else el.pause();
-  }, [preview, inView, manual, motion, onScreen]);
+  }, [preview, inView, manual, motion, onScreen, present]);
   useEffect(() => {
     if (!preview) setManual(null);
   }, [preview]);
@@ -143,7 +146,7 @@ function Film({ work, lang, preview, open, onScreen = false, select }: FilmProps
     }
   };
   return (
-    <div className={`folio-film style-${work.style} film-${work.video}`}>
+    <div inert={!present} className={`folio-film style-${work.style} film-${work.video}`}>
       <button
         type="button"
         className="film-open"
@@ -287,11 +290,10 @@ function Viewer({ work, lang, close }: { work: Work | null; lang: Lang; close: (
                 </button>
               </div>
             </div>
+            <ProjectStack items={work.tech} lang={lang} />
             <p>{work.text}</p>
             <footer>
-              <span>
-                {work.tech} · {work.label}
-              </span>
+              <span>{work.label}</span>
               {work.url && (
                 <a href={work.url} target="_blank" rel="noreferrer">
                   {work.video === "informatica"
@@ -326,6 +328,7 @@ export default function ProjectsSection({
   const [narrow, setNarrow] = useState(false);
   const list = useRef<HTMLDivElement>(null);
   const current = works[selected];
+  const reduceMotion = useReducedMotion();
   const t = words[lang];
   useEffect(() => {
     const media = window.matchMedia("(max-width: 820px)");
@@ -389,20 +392,32 @@ export default function ProjectsSection({
       <div className="folio-layout">
         {!narrow && (
           <div className="folio-stage">
-            <Film
-              work={current}
-              lang={lang}
-              preview
-              key={current.video}
-              onScreen={modal !== null}
-              open={() => setModal(selected)}
-            />
-            <div className="folio-caption">
+            <div className="folio-caption" key={current.video}>
               <button type="button" onClick={() => setModal(selected)}>
                 {current.name}
                 <ArrowUpRight size={21} />
               </button>
-              <span>{current.tech}</span>
+              <ProjectStack items={current.tech} lang={lang} />
+            </div>
+            <div className="preview-window">
+              <AnimatePresence initial={false}>
+                <motion.div
+                  className="preview-layer"
+                  key={current.video}
+                  initial={reduceMotion ? false : { opacity: 0, scale: 1.035 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 0.75, 0.23, 1] }}
+                >
+                  <Film
+                    work={current}
+                    lang={lang}
+                    preview
+                    onScreen={modal !== null}
+                    open={() => setModal(selected)}
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         )}
@@ -437,7 +452,7 @@ export default function ProjectsSection({
                   <ArrowUpRight size={22} className="folio-up" />
                 </button>
               </h3>
-              {narrow && <span className="folio-tech">{w.tech}</span>}
+              {narrow && <ProjectStack items={w.tech} lang={lang} />}
             </article>
           ))}
         </div>

@@ -1,0 +1,170 @@
+.courses {
+  scroll-margin-top: var(--mast);
+  border-top: 1px solid var(--border);
+}
+.courses > header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 3vw var(--edge);
+}
+.courses h2 {
+  font: 580 11.7vw / 0.97 var(--font-body);
+  letter-spacing: -0.061em;
+  margin-left: -0.05em;
+}
+.courses h2 em {
+  font-weight: 340;
+}
+.courses > header span,
+.course-meta {
+  font: 450 max(0.8rem, 1.03vw) / 1.45 var(--font-mono);
+  letter-spacing: -0.025em;
+  color: var(--muted);
+}
+.courses > header span {
+  margin-bottom: 0.8vw;
+  text-transform: uppercase;
+}
+.course {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 19vw 1fr auto;
+  align-items: center;
+  grid-template-areas: "logo date action" "logo name action" "logo text action";
+  column-gap: 3.2vw;
+  padding-right: var(--edge);
+}
+.course-logo {
+  grid-area: logo;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  overflow: hidden;
+  min-height: 18vw;
+}
+.course-cub {
+  background: #edf1f7;
+}
+.course-cub img {
+  width: 72%;
+  clip-path: ellipse(48.6% 48% at 49.7% 49.3%);
+}
+.course-vuela {
+  background: #1f2845;
+}
+.course-vuela picture {
+  width: 86%;
+}
+.course-meta {
+  grid-area: date;
+  align-self: end;
+  padding: 2vw 0 0.8vw;
+}
+.course h3 {
+  grid-area: name;
+  font: 530 max(2rem, 3.35vw) / 1.04 var(--font-body);
+  text-wrap: balance;
+  letter-spacing: -0.052em;
+}
+.course p {
+  grid-area: text;
+  align-self: start;
+  font: 410 max(1rem, 1.32vw) / 1.42 var(--font-body);
+  color: var(--muted);
+  letter-spacing: -0.02em;
+  max-width: 68ch;
+  padding: 1vw 0 2vw;
+  text-wrap: pretty;
+}
+.course a {
+  grid-area: action;
+  display: flex;
+  justify-self: start;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  font: 520 max(1.1rem, 1.56vw) / 1.2 var(--font-body);
+  letter-spacing: -0.04em;
+}
+.course a svg:first-child {
+  color: #ff0033;
+  font-size: 1.32em;
+}
+.course a svg:last-child {
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: -0.35em;
+}
+.course a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .course a svg:last-child {
+    transition: transform 250ms;
+  }
+  .course a:is(:hover, :focus-visible) svg:last-child {
+    transform: translate(12%, -12%);
+  }
+}
+@media (max-width: 1020px) {
+  .course {
+    grid-template-columns: 24vw 1fr;
+    grid-template-areas: "logo date" "logo name" "logo text" "logo action";
+  }
+  .course-meta {
+    padding: 1.5rem 0 0.6rem;
+  }
+  .course p {
+    padding: 0.7rem 0 0.3rem;
+  }
+  .course a {
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 700px) {
+  .courses > header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding-block: 2rem 1.2rem;
+  }
+  .courses h2 {
+    font-size: 15.9vw;
+  }
+  .course {
+    grid-template-columns: 19vw 1fr;
+    grid-template-areas: "logo name" "date date" "text text" "action action";
+    padding: 1.5rem var(--edge) 1rem;
+  }
+  .course h3 {
+    font-size: clamp(1.4rem, 6.25vw, 2.35rem);
+  }
+  .course-logo {
+    aspect-ratio: 1;
+    align-self: center;
+    border-radius: 50%;
+    min-height: auto;
+    width: 100%;
+  }
+  .course-cub img {
+    width: 88%;
+  }
+  .course-vuela picture {
+    width: 100%;
+    max-width: none;
+    transform: translateY(3%) scale(1.38);
+  }
+  .course-vuela img {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .course-meta {
+    padding: 1rem 0 0;
+    font-size: clamp(0.69rem, 2.95vw, 0.86rem);
+  }
+  .course a {
+    margin-bottom: 0;
+  }
+}

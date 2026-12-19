@@ -1,6 +1,5 @@
 import { ArrowDownRight } from "lucide-react";
 import CatModel from "./CatModel";
-import FlowerMark from "./FlowerMark";
 
 type Props = { name: string; bio: string; projects: string };
 
@@ -10,15 +9,10 @@ export default function HeroSection({ name, bio, projects }: Props) {
   return (
     <section className="js-hero cover" id="inicio">
       <h1 aria-label={name}>
-        <span>
-          {first}
-          <FlowerMark className="cover-mark" />
-        </span>{" "}
-        <span>{rest.join(" ")}</span> <em>{last}</em>
+        <span>{first}</span> <span>{rest.join(" ")}</span> <em>{last}</em>
       </h1>
       <div className="cover-art">
-        <div className="cover-orbit" aria-hidden="true" />
-        <CatModel className="js-cat" />
+        <CatModel className="art-object" />
       </div>
       <p className="js-bio">{bio}</p>
       <a className="cover-link" href="#proyectos">

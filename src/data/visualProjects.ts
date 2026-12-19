@@ -2,7 +2,7 @@ export const visualProjects = [
   {
     name: "ZAHADID",
     group: ["3d", "web"],
-    tech: "Astro · Three.js · React",
+    tech: ["Astro", "React", "Three.js", "GSAP"] as const,
     shots: ["zaha", "zaha3", "golden"],
     video: "zaha",
     es: "Un recorrido inmobiliario que conecta la fachada en 3D con los planos. Al elegir un piso se puede explorar la distribución de los departamentos.",
@@ -13,7 +13,7 @@ export const visualProjects = [
   {
     name: "Bebras Bolivia",
     group: ["web", "edu"],
-    tech: "Astro · React · Express",
+    tech: ["Astro", "React", "Express", "Tailwind CSS"] as const,
     shots: ["bebras", "maestros", "ejemplo", "ejemplo2", "estudiantes", "blog", "cms"],
     video: "bebras",
     es: "El sitio del concurso guía a estudiantes y maestros desde la inscripción hasta los retos de práctica. El equipo publica las novedades desde un gestor propio.",
@@ -24,7 +24,7 @@ export const visualProjects = [
   {
     name: "Slash",
     group: ["web", "3d"],
-    tech: "Next.js · GSAP · Three.js",
+    tech: ["Next.js", "React", "Three.js", "GSAP"] as const,
     shots: ["slash", "slash3"],
     video: "slash",
     es: "Una galería en movimiento presenta los proyectos y servicios de un estudio de software a medida que avanzas por la página.",
@@ -35,7 +35,7 @@ export const visualProjects = [
   {
     name: "Valle Andino",
     group: ["web"],
-    tech: "Python · Flask · JavaScript",
+    tech: ["Python", "Flask", "JavaScript"] as const,
     shots: ["valle2", "valle3"],
     video: "valle",
     es: "Catálogo inmobiliario de Cochabamba con filtros de alquiler y venta, fichas de propiedades y un formulario para coordinar visitas.",
@@ -46,7 +46,7 @@ export const visualProjects = [
   {
     name: "Auxiliatura",
     group: ["edu", "web"],
-    tech: "Next.js · Firebase · Java",
+    tech: ["Next.js", "TypeScript", "Firebase", "Java"] as const,
     shots: ["lesson2", "lesson5", "lesson4", "lesson3", "lesson", "auxiliatura"],
     video: "sheet",
     es: "Un espacio para aprender Java con ejercicios interactivos, un editor de código y pistas. La demo usa una sesión simulada para mostrar las lecciones de arreglos y matrices.",
@@ -57,7 +57,7 @@ export const visualProjects = [
   {
     name: "Herbas",
     group: ["web"],
-    tech: "Astro · GSAP · Lenis",
+    tech: ["Astro", "GSAP", "Lenis"] as const,
     shots: ["herbas", "herbas3"],
     video: "herbas",
     es: "Propuesta web para un estudio de arquitectura. Las fotografías y el recorrido por los servicios muestran las etapas de una obra.",
@@ -68,7 +68,7 @@ export const visualProjects = [
   {
     name: "Desafío Bebras",
     group: ["edu", "web"],
-    tech: "React · Express · Prisma",
+    tech: ["Astro", "React", "Express", "Prisma"] as const,
     shots: ["contest2", "login", "contest3"],
     video: "contest",
     es: "Plataforma de competencias con acceso por código, categorías por edad y pruebas cronometradas. La demo muestra un desafío de práctica y los castores de cada departamento.",
@@ -79,7 +79,7 @@ export const visualProjects = [
   {
     name: "Departamento 3D",
     group: ["3d"],
-    tech: "Three.js · WebGL · Vite",
+    tech: ["Three.js", "WebGL", "Vite"] as const,
     shots: ["depa", "depa2"],
     video: "depa",
     es: "Visor de un departamento amueblado. Permite girar la maqueta, acercarse y cambiar entre tres perspectivas de cámara.",
@@ -90,7 +90,7 @@ export const visualProjects = [
   {
     name: "ZAHA Apartments",
     group: ["web"],
-    tech: "Astro · GSAP · Apps Script",
+    tech: ["Astro", "GSAP", "Apps Script"] as const,
     shots: ["invita4", "invita3", "invita2"],
     video: "invita",
     es: "Una invitación digital enlaza la presentación animada del edificio con la información del evento y la confirmación de asistencia.",
@@ -101,7 +101,7 @@ export const visualProjects = [
   {
     name: "Accessibleforces",
     group: ["web", "edu"],
-    tech: "Web · UI",
+    tech: ["Astro", "React", "Tailwind CSS"] as const,
     shots: ["code", "code2"],
     video: "code",
     es: "Un entorno de práctica para encontrar problemas por dificultad, revisar concursos y seguir el progreso con opciones de accesibilidad.",
@@ -112,7 +112,7 @@ export const visualProjects = [
   {
     name: "Ayni",
     group: ["mobile", "web"],
-    tech: "Gemini · Web",
+    tech: ["Astro", "React", "Gemini"] as const,
     shots: ["ayniN", "ayniM"],
     video: "ayni",
     es: "Una segunda opinión sobre gastos cotidianos. La demo usa un presupuesto de ejemplo para plantear preguntas en lenguaje natural.",
@@ -123,7 +123,7 @@ export const visualProjects = [
   {
     name: "webSISS",
     group: ["web", "edu"],
-    tech: "Web · UI",
+    tech: ["Astro", "React", "Tailwind CSS"] as const,
     shots: ["siss", "siss2"],
     video: "siss",
     es: "Propuesta de portal universitario con accesos para estudiantes, docentes y postulantes, avisos y enlaces a servicios académicos.",
@@ -134,7 +134,7 @@ export const visualProjects = [
   {
     name: "SansiStore",
     group: ["mobile", "web"],
-    tech: "Web · UI",
+    tech: ["Astro", "React", "Firebase", "TypeScript"] as const,
     shots: ["sansiN", "sansiM"],
     video: "sansi",
     es: "Interfaz móvil de una tienda con búsqueda, filtros y acceso de usuarios. La demostración se ejecutó en modo emulador, sin inventario cargado.",
@@ -145,7 +145,7 @@ export const visualProjects = [
   {
     name: "Audio Streamer",
     group: ["desktop", "mobile"],
-    tech: "Python · aiohttp · WASAPI",
+    tech: ["Python", "aiohttp", "WASAPI"] as const,
     shots: ["audio"],
     video: "audio",
     es: "El teléfono recibe el audio de la PC desde el navegador. El video muestra el reproductor conectado a una señal de prueba.",
@@ -156,7 +156,7 @@ export const visualProjects = [
   {
     name: "Damas",
     group: ["desktop"],
-    tech: "Java · Swing",
+    tech: ["Java", "Swing", "AWT"] as const,
     shots: ["damas"],
     video: "damas",
     es: "Tablero de damas con fichas, gestión de turnos y modos de juego local.",
@@ -167,7 +167,7 @@ export const visualProjects = [
   {
     name: "Snake",
     group: ["desktop"],
-    tech: "Java · AWT",
+    tech: ["Java", "Swing", "AWT"] as const,
     shots: ["snake"],
     video: "snake",
     es: "Juego de escritorio con control por teclado, detección de colisiones y marcador. Captura de una partida de demostración.",
@@ -178,7 +178,7 @@ export const visualProjects = [
   {
     name: "Tres en raya",
     group: ["desktop"],
-    tech: "Java · Swing",
+    tech: ["Java", "Swing", "AWT"] as const,
     shots: ["tres"],
     video: "tres",
     es: "Prototipo de tablero para dos jugadores. La versión de demostración alterna las marcas de cada turno.",
@@ -189,7 +189,7 @@ export const visualProjects = [
   {
     name: "Dauphinsss 2025",
     group: ["web"],
-    tech: "Next.js · Prisma · GSAP",
+    tech: ["Next.js", "Prisma", "GSAP"] as const,
     shots: ["old2"],
     video: "old",
     es: "La primera versión del portafolio exploraba tipografía de gran tamaño y animación de texto. El contador de la demo usa datos locales.",

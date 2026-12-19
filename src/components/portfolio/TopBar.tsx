@@ -26,6 +26,10 @@ export default function TopBar({ handle, label, lang, theme, onToggleLang, onTog
           {es ? "Proyectos" : "Projects"}
           <ArrowDownRight size={17} aria-hidden="true" />
         </a>
+        <a className="js-control mast-projects" href="#cursos">
+          {es ? "Cursos" : "Courses"}
+          <ArrowDownRight size={17} aria-hidden="true" />
+        </a>
         <button
           type="button"
           className="js-control"

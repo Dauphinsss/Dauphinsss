@@ -74,8 +74,6 @@
   height: 32%;
 }
 .reel-open small,
-.folio-tech,
-.folio-caption span,
 .folio-num,
 .project-inside footer,
 .project-step span {
@@ -83,9 +81,7 @@
   font: 0.76rem / 1.5 var(--font-mono);
   letter-spacing: -0.02em;
 }
-.reel-open small,
-.folio-tech,
-.folio-caption span {
+.reel-open small {
   font-size: max(0.8rem, 1.06vw);
 }
 .reel-open small {
@@ -115,7 +111,7 @@
   background: #111;
   aspect-ratio: 8 / 5;
   width: 100%;
-  max-height: max(220px, calc(100svh - var(--mast) - 7.5vw));
+  max-height: max(220px, calc(100svh - var(--mast) - max(7.5vw, 6.6rem)));
 }
 .folio .film-open {
   width: 100%;
@@ -198,18 +194,75 @@
   transition: transform 0.2s linear;
 }
 .folio-caption {
-  margin-top: 1vw;
-  padding-left: var(--edge);
-  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  align-items: center;
+  padding: 0 0 max(1rem, 1.35vw) var(--edge);
 }
 .folio .folio-caption button {
-  font-size: max(1.45rem, 2.35vw);
-  font-weight: 520;
-  letter-spacing: -0.045em;
-  gap: 0.5rem;
+  font: 530 max(1.38rem, 2.1vw) / 1.05 var(--font-body);
+  letter-spacing: -0.05em;
+  gap: 0.4em;
 }
-.folio-caption span {
-  text-align: right;
+.folio-caption button svg {
+  width: 0.74em;
+  height: 0.74em;
+  transition: transform 0.25s;
+}
+.folio-caption button:hover svg {
+  transform: translate(15%, -15%);
+}
+.project-stack {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.54em 1.07em;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font: 460 max(0.85rem, 1.1vw) / 1.35 var(--font-body);
+  letter-spacing: -0.018em;
+}
+.project-stack li {
+  display: inline-flex;
+  gap: 0.36em;
+  align-items: center;
+  white-space: nowrap;
+}
+.project-stack :is(svg, img) {
+  color: var(--brand-light, var(--fg));
+  width: 1.42em;
+  height: 1.42em;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+:root[data-theme="dark"] .project-stack svg {
+  color: var(--brand-dark, var(--brand-light, var(--fg)));
+}
+.project-stack .logo-inverse,
+:root[data-theme="dark"] .project-stack .logo-day {
+  display: none;
+}
+:root[data-theme="dark"] .project-stack .logo-inverse {
+  display: block;
+}
+.project-inside .project-stack {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+}
+.preview-window {
+  display: grid;
+  isolation: isolate;
+  overflow: hidden;
+}
+.preview-layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+  pointer-events: none;
+}
+.preview-layer:last-child {
+  pointer-events: auto;
 }
 .folio-index article {
   border-top: 1px solid var(--border);
@@ -376,26 +429,34 @@
   color: var(--fg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .folio-film video {
-    animation: film-in 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+  .folio-caption {
+    animation: stack-appear 0.36s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .folio-view[open] {
-    animation: open-film 0.3s ease-out;
+    animation: open-film 0.36s cubic-bezier(0.22, 0.75, 0.23, 1);
   }
-  @keyframes film-in {
+  .folio-view[open]::backdrop {
+    animation: fade-in 0.28s ease-out;
+  }
+  .project-media img {
+    animation: stack-appear 0.3s ease-out;
+  }
+  @keyframes stack-appear {
     from {
-      opacity: 0.68;
-      transform: scale(1.034);
+      opacity: 0;
+      transform: translateY(7px);
     }
-    to {
-      opacity: 1;
-      transform: scale(1);
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
     }
   }
   @keyframes open-film {
     from {
       opacity: 0;
-      translate: 0 10px;
+      translate: 0 16px;
+      scale: 0.975;
     }
     to {
       opacity: 1;
@@ -459,16 +520,16 @@
   .folio-flower {
     display: none;
   }
+  .folio-index .project-stack {
+    padding: 0.24rem var(--edge) 0;
+    font-size: clamp(0.8rem, 2.3vw, 1.03rem);
+    gap: 0.5em 0.92em;
+  }
   .folio-up {
     display: block;
   }
   .folio-num {
     display: none;
-  }
-  .folio-tech {
-    display: block;
-    padding-inline: var(--edge);
-    font-size: max(0.76rem, 2.1vw);
   }
   .film-controls {
     padding: 1.5rem 0.3rem 0;
@@ -527,5 +588,43 @@
   }
   .folio-heading sup {
     font-size: 3vw;
+  }
+}
+
+@media (min-width: 821px) and (hover: hover) and (pointer: fine) {
+  .folio-stage .film-controls {
+    opacity: 0;
+    transition: opacity 0.24s;
+  }
+  .folio-stage .folio-film:is(:hover, :focus-within) .film-controls {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-stage .film-controls {
+    opacity: 1;
+  }
+  .folio-name,
+  .folio-flower,
+  .film-line span {
+    transition: none;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1240px) {
+  .folio-caption {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .folio-row:is(:hover, :focus-visible) .folio-flower {
+    transform: rotate(36deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-link svg,
+  .reel-open span {
+    transition: none;
   }
 }

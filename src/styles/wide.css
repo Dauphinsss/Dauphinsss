@@ -108,14 +108,6 @@
   display: block;
   white-space: nowrap;
 }
-.cover-mark {
-  display: inline-block;
-  width: 0.61em;
-  height: 0.61em;
-  vertical-align: 0.09em;
-  margin-left: 0.112em;
-  color: var(--accent);
-}
 .cover h1 em {
   font-style: italic;
   font-weight: 330;
@@ -131,19 +123,11 @@
   aspect-ratio: 1.16;
   position: relative;
 }
-.cover-orbit {
+.art-object {
   position: absolute;
-  width: 83%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--fg) 0.88px, transparent 1.1px) center / 6px 6px;
-  opacity: 0.36;
-}
-.js-cat {
-  position: absolute;
-  width: 108%;
-  aspect-ratio: 1;
   pointer-events: none;
+  width: 106%;
+  aspect-ratio: 1;
 }
 .cover .js-bio {
   grid-area: 2 / 2 / 3 / 3;
@@ -176,16 +160,35 @@
   transform: translate(8%, 8%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cover-mark {
-    animation: flower-spin 32s linear infinite;
+  .cover h1 > * {
+    display: block;
+    width: fit-content;
+    animation: line-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
-  @keyframes flower-spin {
+  .cover h1 > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .cover h1 > :last-child {
+    animation-delay: 0.14s;
+  }
+  .cover .js-bio,
+  .cover-link {
+    animation: line-in 0.65s 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.32em);
+      clip-path: inset(0 -20% 100% -20%);
+    }
     to {
-      transform: rotate(360deg);
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(-30% -20% -30% -20%);
     }
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .mast-label {
     display: none;
   }
@@ -209,10 +212,6 @@
     top: 46vw;
     aspect-ratio: 1;
     grid-area: auto;
-  }
-  .cover-orbit {
-    width: 80%;
-    background-size: 5px 5px;
   }
   .cover .js-bio {
     grid-area: 2 / 1;
@@ -254,10 +253,31 @@
     height: 19px;
   }
 }
-@media (max-width: 365px) {
+@media (max-width: 490px) {
   .mast-projects svg {
     display: none;
   }
+  .mast-projects + .mast-projects {
+    margin-left: 0.55rem;
+  }
+}
+@media (max-width: 416px) {
+  .mast-brand .js-handle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .mast-brand .js-flower {
+    width: 26px;
+    height: 26px;
+  }
+  .mast nav {
+    gap: 2vw;
+  }
+}
+@media (max-width: 365px) {
   .mast nav {
     gap: 0.28rem;
   }
@@ -265,45 +285,72 @@
     font-size: 0.81rem;
   }
 }
-/* Marquees use the same geometry with three different pixel shapes. */
-.site .js-work {
-  margin: 0;
-  border-inline: 0;
-  background: var(--bg);
-  padding-block: 3vw 4vw;
-}
-.site .js-work .js-scramble {
-  font: 460 max(0.9rem, 1.24vw) / 1.3 var(--font-mono);
-  margin-inline-start: var(--edge);
-  letter-spacing: 0.01em;
-}
 .statement {
-  font: 400 max(3.65rem, 8.6vw) / 1.04 var(--pixel);
-  letter-spacing: -0.035em;
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+  padding-block: clamp(1.6rem, 3.75vw, 6rem);
+}
+.statement-track,
+.statement-track > div,
+.statement-track span {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.statement-track span {
+  font:
+    400 max(2.6rem, 5.5vw) / 1.12 var(--pixel),
+    var(--font-mono);
+  letter-spacing: -0.025em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
-.statement > div > span {
-  margin-right: 5vw;
+.statement-track span:nth-child(3n + 1) {
+  --pixel: "Geist Pixel Grid";
 }
-.statement > div > span:nth-child(odd) {
-  color: var(--fg);
+.statement-track span:nth-child(3n + 2) {
+  --pixel: "Geist Pixel Line";
 }
-.site .skills-glow {
-  border-top: 0;
+.statement-track span:nth-child(3n) {
+  --pixel: "Geist Pixel Triangle";
 }
-.site .skill-badge {
-  padding: 0.72em 1.1em;
-  font-size: max(1rem, 1.48vw);
-  letter-spacing: -0.045em;
-  border-radius: 3em;
+.statement-track svg {
+  width: 0.56em;
+  height: 0.56em;
+  color: var(--accent);
+  margin-inline: 0.68em;
 }
-.site .skill-badge span:last-child {
-  font-size: inherit;
+@media (prefers-reduced-motion: no-preference) {
+  .statement-track {
+    animation: statement-scroll 54s linear infinite;
+  }
+  .statement:hover .statement-track {
+    animation-play-state: paused;
+  }
+  @keyframes statement-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
-.site .skill-badge svg {
-  width: 1em;
-  height: 1em;
+@media (prefers-reduced-motion: reduce) {
+  .statement-track {
+    width: 100%;
+    justify-content: center;
+  }
+  .statement-track > div {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .statement-track > div[aria-hidden],
+  .statement-track svg {
+    display: none;
+  }
+  .statement-track span {
+    font-size: 6.1vw;
+  }
 }
+
 .js-cards .card {
   background: none;
   padding: 3.25vw var(--edge);
@@ -383,7 +430,6 @@
   border: 0;
 }
 @media (max-width: 740px) {
-  .site .js-work,
   .js-cards .card,
   .js-now,
   .js-cta {
@@ -407,17 +453,6 @@
   }
 }
 
-.statements > div:nth-child(1) {
-  --pixel: "Geist Pixel Grid", var(--font-mono);
-}
-
-.statements > div:nth-child(2) {
-  --pixel: "Geist Pixel Line", var(--font-mono);
-}
-
-.statements > div:nth-child(3) {
-  --pixel: "Geist Pixel Triangle", var(--font-mono);
-}
 .mast-audio {
   display: flex;
   align-items: center;
@@ -465,8 +500,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .music-bar,
-  .skill-rgb-icon,
-  .skills-glow::before,
   .song-marquee-track {
     animation: none;
   }

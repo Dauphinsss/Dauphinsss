@@ -26,12 +26,6 @@ export const copy = {
     aboutText:
       "Hi, I am Marko. Fullstack developer from Bolivia — I build real things for the web, mobile and desktop, and I care about making every interface feel alive. I also come from graphic design, so the visual side is mine end to end. And I teach: I have taught several classes in Computer Engineering, and explaining something forces you to really understand it. When a project calls for it, I automate processes with AI too.",
     linksTitle: "Contact",
-    skillsTitle: "Skills",
-    skillsRows: [
-      "JavaScript · TypeScript · React · React Native · Expo · Next.js · Angular · Astro · HTML5 · CSS3 · TailwindCSS",
-      "Node.js · Express · NestJS · Rust · Python · PostgreSQL · MySQL · Prisma · Firebase · REST APIs · Webhooks",
-      "GSAP · Framer Motion · Three.js · Tauri · Git · VS Code · Docker · Bun · LaTeX · n8n · MCP · LLMs",
-    ],
     github: "GitHub",
     youtube: "YouTube",
     email: "Email",
@@ -41,7 +35,7 @@ export const copy = {
       {
         name: "Informática Art",
         logo: "/projects/informatica/logo.png",
-        tags: "Expo · React Native · TypeScript · Firebase",
+        tags: ["Expo", "React Native", "TypeScript", "Firebase"],
         status: "Live on Google Play",
         text: "Mobile app for Computer Engineering students at UMSS, with over a thousand users. Study material lives organized by subject and section — notes, slides, past exams, recorded classes — so nobody has to dig through a chat group again. Students post documents, images, videos and PDFs, comment and react, and get a push notification when something new lands in a subject they follow. Google sign-in, light and dark themes, and an admin panel for managing subjects, teachers and moderation reports.",
         url: "https://play.google.com/store/apps/details?id=com.informatica.app",
@@ -92,16 +86,10 @@ export const copy = {
     bio: "Desarrollador fullstack, diseñador gráfico y educador. Construyo para web, mobile y desktop, diseño lo que construyo, y enseño lo que sé.",
     workTitle: "Manifiesto",
     workItems: ["CONSTRUYO COSAS REALES", "DISEÑO CÓMO SE SIENTEN", "Y ENSEÑO LO QUE SÉ"],
-    aboutTitle: "Sobre Mi",
+    aboutTitle: "Sobre mí",
     aboutText:
       "Hola, soy Marko. Desarrollador fullstack de Bolivia — construyo cosas reales para web, mobile y desktop, y me obsesiona que cada interfaz se sienta viva. También vengo del diseño gráfico, así que la parte visual la resuelvo de punta a punta. Y enseño: he dado varias clases en Ingeniería Informática, y explicar algo te obliga a entenderlo de verdad. Cuando el proyecto lo pide, también automatizo procesos con IA.",
     linksTitle: "Contacto",
-    skillsTitle: "Skills",
-    skillsRows: [
-      "JavaScript · TypeScript · React · React Native · Expo · Next.js · Angular · Astro · HTML5 · CSS3 · TailwindCSS",
-      "Node.js · Express · NestJS · Rust · Python · PostgreSQL · MySQL · Prisma · Firebase · APIs REST · Webhooks",
-      "GSAP · Framer Motion · Three.js · Tauri · Git · VS Code · Docker · Bun · LaTeX · n8n · MCP · LLMs",
-    ],
     github: "GitHub",
     youtube: "YouTube",
     email: "Email",
@@ -111,7 +99,7 @@ export const copy = {
       {
         name: "Informática Art",
         logo: "/projects/informatica/logo.png",
-        tags: "Expo · React Native · TypeScript · Firebase",
+        tags: ["Expo", "React Native", "TypeScript", "Firebase"],
         status: "Publicada en Google Play",
         text: "App móvil para estudiantes de Ingeniería Informática de la UMSS, con más de mil usuarios. El material de estudio vive ordenado por materia y sección — apuntes, diapositivas, exámenes pasados, clases grabadas — para que nadie tenga que volver a bucear en un grupo de WhatsApp. Los estudiantes suben documentos, imágenes, videos y PDFs, comentan y reaccionan, y reciben una notificación cuando llega algo nuevo a una materia que siguen. Login con Google, tema claro y oscuro, y un panel de administración para gestionar materias, docentes y moderar denuncias.",
         url: "https://play.google.com/store/apps/details?id=com.informatica.app",
