@@ -9,7 +9,10 @@ export default function HeroSection({ name, bio, projects }: Props) {
   return (
     <section className="js-hero cover" id="inicio">
       <h1 aria-label={name}>
-        <span>{first}</span> <span>{rest.join(" ")}</span> <em>{last}</em>
+        <span>{first}</span> <span>{rest.join(" ")}</span>{" "}
+        <span>
+          <span className="pixel-word">{last}</span>
+        </span>
       </h1>
       <div className="cover-art">
         <CatModel className="art-object" />

@@ -13,16 +13,13 @@
   letter-spacing: -0.061em;
   margin-left: -0.05em;
 }
-.courses h2 em {
-  font-weight: 340;
-}
-.courses > header span,
+.courses > header > span,
 .course-meta {
   font: 450 max(0.8rem, 1.03vw) / 1.45 var(--font-mono);
   letter-spacing: -0.025em;
   color: var(--muted);
 }
-.courses > header span {
+.courses > header > span {
   margin-bottom: 0.8vw;
   text-transform: uppercase;
 }

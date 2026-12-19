@@ -39,11 +39,11 @@ export default function CoursesSection({ lang }: { lang: Lang }) {
         <h2 id="courses-title">
           {es ? (
             <>
-              Cursos <em>de IA</em>
+              Cursos <span className="pixel-word">de IA</span>
             </>
           ) : (
             <>
-              AI <em>courses</em>
+              AI <span className="pixel-word">courses</span>
             </>
           )}
         </h2>

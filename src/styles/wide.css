@@ -108,10 +108,40 @@
   display: block;
   white-space: nowrap;
 }
-.cover h1 em {
-  font-style: italic;
-  font-weight: 330;
-  letter-spacing: -0.057em;
+.pixel-word {
+  font-family: var(--pixel, var(--font-display));
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.courses .pixel-word {
+  --pixel: var(--square);
+}
+.js-cta .pixel-word {
+  --pixel: "Geist Pixel Triangle", var(--font-body);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pixel-word:hover {
+    animation: pixel-scan 480ms steps(1, end);
+  }
+  @keyframes pixel-scan {
+    0% {
+      font-family: "Geist Pixel Line", var(--font-body);
+    }
+    28% {
+      font-family: "Geist Pixel Grid", var(--font-body);
+    }
+    56% {
+      font-family: "Geist Pixel Triangle", var(--font-body);
+    }
+    78% {
+      font-family: "Geist Pixel", var(--font-body);
+    }
+    100% {
+      font-family: var(--pixel, var(--font-display));
+    }
+  }
 }
 .cover-art {
   grid-area: 1 / 2 / 2 / 3;
@@ -412,9 +442,6 @@
   text-transform: none;
   margin-left: -0.045em;
 }
-.js-cta h2 em {
-  font-weight: 340;
-}
 .js-cta p {
   margin-top: 2vw;
 }
@@ -424,7 +451,7 @@
   border-radius: 4em;
 }
 .js-footer {
-  font: italic 440 max(0.84rem, 1.12vw) / 1.4 var(--font-mono);
+  font: 400 max(1rem, 1.36vw) / 1.4 var(--square);
   padding: 1.8rem var(--edge);
   margin: 0;
   border: 0;

@@ -82,10 +82,7 @@
   letter-spacing: -0.02em;
 }
 .reel-open small {
-  font-size: max(0.8rem, 1.06vw);
-}
-.reel-open small {
-  font-style: italic;
+  font: 400 max(1rem, 1.28vw) / 1 var(--square);
 }
 .reel-open:hover span {
   background: var(--fg);

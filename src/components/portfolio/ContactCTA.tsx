@@ -25,7 +25,7 @@ export default function ContactCTA({ title, text, labels, email, whatsapp, cv }:
       <div className="relative z-[2]">
         <h2>
           {title.slice(0, title.lastIndexOf(" "))}{" "}
-          <em>{title.slice(title.lastIndexOf(" ") + 1)}</em>
+          <span className="pixel-word">{title.slice(title.lastIndexOf(" ") + 1)}</span>
         </h2>
         <p className="mt-4 mb-7 max-w-[54ch] text-[1.02rem] leading-[1.6] text-[color:var(--muted)] max-[768px]:text-[0.95rem]">
           {text}
