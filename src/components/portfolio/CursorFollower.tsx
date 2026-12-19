@@ -10,7 +10,7 @@ export default function CursorFollower() {
     if (!dot || !shape) return;
 
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (!finePointer) {
+    if (!finePointer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       dot.style.display = "none";
       return;
     }
@@ -105,7 +105,7 @@ export default function CursorFollower() {
   return (
     <div
       ref={dotRef}
-      className="pointer-events-none invisible fixed left-0 top-0 z-9999 h-11 w-11 text-white opacity-0 mix-blend-difference will-change-transform"
+      className="pointer-events-none invisible fixed left-0 top-0 z-9999 h-5 w-5 text-white opacity-0 mix-blend-difference will-change-transform"
       aria-hidden="true"
     >
       <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden="true" focusable="false">

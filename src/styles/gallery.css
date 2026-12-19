@@ -1,0 +1,531 @@
+.folio {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--mast) + 2vw) 0 5vw;
+  scroll-margin-top: 0;
+}
+.folio button,
+.folio-view button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.folio button:focus-visible,
+.folio-view :focus-visible {
+  outline: 3px solid #547cff;
+  outline-offset: -3px;
+}
+.folio-heading,
+.folio-caption,
+.project-inside header,
+.project-tools,
+.project-inside footer,
+.project-step,
+.project-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.folio-heading {
+  padding-inline: var(--edge);
+  margin-bottom: 3.4vw;
+  align-items: flex-end;
+}
+.folio-heading h2 {
+  display: flex;
+  align-items: flex-start;
+  font: 590 14.7vw / 0.96 var(--font-body);
+  letter-spacing: -0.058em;
+  margin-left: -0.05em;
+}
+.folio-heading sup {
+  position: static;
+  margin: 0.28em 0 0 0.55em;
+  font: 400 2.85vw / 1 var(--square);
+  letter-spacing: -0.05em;
+}
+.folio .reel-open {
+  gap: 0.72rem;
+  font-size: max(1.24rem, 2.05vw);
+  font-weight: 520;
+  letter-spacing: -0.035em;
+  padding: 0 0 1.12vw;
+}
+.reel-open span {
+  display: grid;
+  place-items: center;
+  width: max(3.3rem, 5.7vw);
+  aspect-ratio: 1;
+  background: var(--accent);
+  color: #100d0a;
+  border-radius: 50%;
+  transition:
+    background 0.25s,
+    transform 0.25s,
+    color 0.25s;
+}
+.reel-open svg {
+  margin-left: 4%;
+  width: 32%;
+  height: 32%;
+}
+.reel-open small,
+.folio-tech,
+.folio-caption span,
+.folio-num,
+.project-inside footer,
+.project-step span {
+  color: var(--muted);
+  font: 0.76rem / 1.5 var(--font-mono);
+  letter-spacing: -0.02em;
+}
+.reel-open small,
+.folio-tech,
+.folio-caption span {
+  font-size: max(0.8rem, 1.06vw);
+}
+.reel-open small {
+  font-style: italic;
+}
+.reel-open:hover span {
+  background: var(--fg);
+  color: var(--bg);
+  transform: scale(1.09);
+}
+.folio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(325px, 1fr);
+  gap: 2.7vw;
+  padding-right: var(--edge);
+  align-items: start;
+}
+.folio-stage {
+  position: sticky;
+  top: calc(var(--mast) + 1.2vw);
+  min-width: 0;
+}
+.folio-film {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #111;
+  aspect-ratio: 8 / 5;
+  width: 100%;
+  max-height: max(220px, calc(100svh - var(--mast) - 7.5vw));
+}
+.folio .film-open {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.folio-film video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.folio-film.style-phone {
+  background: radial-gradient(ellipse farthest-corner at 10% 0%, #d4d4d4, #96999c);
+}
+.folio-film.film-ayni {
+  background: linear-gradient(150deg, #f5dcc9, #bd734d);
+}
+.folio-film.film-sansi {
+  background: linear-gradient(150deg, #e0e9ac, #8d9e71);
+}
+.folio-film.film-audio {
+  background: linear-gradient(150deg, #549c86, #12372b);
+}
+.folio-film.film-informatica {
+  background: linear-gradient(140deg, #c0d4fa, #8588b7);
+}
+.folio-film.style-square {
+  background: #252526;
+}
+.folio-film.style-phone video,
+.folio-film.style-square video {
+  width: auto;
+  height: 92%;
+  border-radius: 4% / 2%;
+  box-shadow: 0 1.25rem 2.7rem #0004;
+}
+.folio-film.style-square video {
+  border-radius: 0;
+  height: 85%;
+}
+.film-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 0.7rem 0.5rem;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.54));
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.film-controls button {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.film-controls button:hover {
+  background: #ffffff30;
+}
+.film-line {
+  height: 2px;
+  background: #ffffff50;
+  flex: 1;
+}
+.film-line span {
+  background: white;
+  display: block;
+  transform-origin: left;
+  transform: scaleX(0);
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s linear;
+}
+.folio-caption {
+  margin-top: 1vw;
+  padding-left: var(--edge);
+  align-items: baseline;
+}
+.folio .folio-caption button {
+  font-size: max(1.45rem, 2.35vw);
+  font-weight: 520;
+  letter-spacing: -0.045em;
+  gap: 0.5rem;
+}
+.folio-caption span {
+  text-align: right;
+}
+.folio-index article {
+  border-top: 1px solid var(--border);
+}
+.folio-index article:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.folio .folio-row {
+  display: flex;
+  text-align: left;
+  justify-content: start;
+  position: relative;
+  width: 100%;
+  gap: 1.48vw;
+  padding: 1.46vw 0;
+  font: 460 max(1.62rem, 2.96vw) / 1.1 var(--font-body);
+  letter-spacing: -0.046em;
+}
+.folio-name {
+  color: color-mix(in srgb, var(--fg) 60%, var(--bg));
+  transition:
+    color 0.25s,
+    translate 0.35s cubic-bezier(0.25, 0.9, 0.25, 1);
+}
+.is-current .folio-name {
+  color: var(--fg);
+  translate: 5px 0;
+}
+.folio-num {
+  font: 400 max(0.94rem, 1.25vw) / 1 var(--square);
+}
+.folio-flower,
+.folio-up {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.folio-flower {
+  width: 0.86em;
+  height: 0.86em;
+  color: var(--accent);
+  opacity: 0;
+  transform: rotate(-65deg) scale(0.6);
+  transition:
+    transform 0.48s,
+    opacity 0.3s;
+}
+.is-current .folio-flower {
+  opacity: 1;
+  transform: none;
+}
+.is-current .folio-num {
+  color: var(--accent);
+}
+.folio-up {
+  display: none;
+}
+.folio-view {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: none;
+  max-height: 94dvh;
+  width: min(96vw, 155dvh);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 12px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0;
+}
+.folio-view::backdrop {
+  background: #070709cc;
+  backdrop-filter: blur(12px);
+}
+.project-inside {
+  padding: 0 1.1rem 1.05rem;
+}
+.project-inside header {
+  position: sticky;
+  top: 0;
+  padding: 0.6rem 0;
+  z-index: 1;
+  background: var(--bg);
+}
+.project-inside h3 {
+  font-size: 1.4rem;
+  font-weight: 540;
+  letter-spacing: -0.045em;
+}
+.project-inside header button,
+.project-step button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.project-inside button:hover {
+  background: var(--card);
+}
+.project-media {
+  display: grid;
+  place-items: center;
+  background: #111;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.project-media a {
+  display: block;
+  cursor: zoom-in;
+}
+.project-media img,
+.project-media video {
+  width: auto;
+  max-width: 100%;
+  max-height: 57dvh;
+  object-fit: contain;
+  display: block;
+}
+.project-media video {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+}
+.project-media:last-child video {
+  max-height: 77dvh;
+}
+.project-tools {
+  padding: 0.67rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.project-tabs,
+.project-step {
+  gap: 0.6rem;
+  font-size: 0.83rem;
+}
+.project-tabs button {
+  height: 40px;
+  padding: 0 0.65rem;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.project-tabs button[aria-pressed="true"] {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+.project-step span {
+  white-space: nowrap;
+}
+.project-inside p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 90ch;
+  margin: 0.9rem 0;
+}
+.project-inside footer {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.project-inside footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  text-decoration: underline;
+  color: var(--fg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio-film video {
+    animation: film-in 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .folio-view[open] {
+    animation: open-film 0.3s ease-out;
+  }
+  @keyframes film-in {
+    from {
+      opacity: 0.68;
+      transform: scale(1.034);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes open-film {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+@media (max-width: 820px) {
+  .folio {
+    padding: calc(var(--mast) + 5vw) 0 3rem;
+  }
+  .folio-heading {
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .folio-heading h2 {
+    font-size: 13.72vw;
+  }
+  .folio-heading sup {
+    font-size: 3.28vw;
+  }
+  .folio .reel-open {
+    padding: 0;
+    gap: 0.3rem;
+    font-size: max(0.78rem, 2.75vw);
+  }
+  .reel-open span {
+    width: max(1.9rem, 6.6vw);
+  }
+  .reel-open small {
+    display: none;
+  }
+  .folio-stage {
+    display: none;
+  }
+  .folio-heading {
+    gap: 0.35rem;
+  }
+  .folio-film {
+    max-height: none;
+  }
+  .folio-layout {
+    padding: 0;
+    display: block;
+  }
+  .folio-index article,
+  .folio-index article:last-child {
+    border: 0;
+    margin-bottom: 2.3rem;
+  }
+  .folio .folio-row {
+    font-size: max(1.8rem, 6.4vw);
+    gap: 0.8rem;
+    padding: 0.82rem var(--edge) 0.34rem;
+  }
+  .folio-name,
+  .is-current .folio-name {
+    color: var(--fg);
+    translate: none;
+  }
+  .folio-flower {
+    display: none;
+  }
+  .folio-up {
+    display: block;
+  }
+  .folio-num {
+    display: none;
+  }
+  .folio-tech {
+    display: block;
+    padding-inline: var(--edge);
+    font-size: max(0.76rem, 2.1vw);
+  }
+  .film-controls {
+    padding: 1.5rem 0.3rem 0;
+    gap: 0.45rem;
+  }
+  .film-controls button {
+    width: 40px;
+    height: 40px;
+  }
+  .folio-film.style-phone {
+    aspect-ratio: 1.15;
+  }
+  .folio-film.style-phone video {
+    height: 88%;
+  }
+  .folio-view {
+    width: 96vw;
+  }
+  .project-inside {
+    padding: 0 0.72rem 0.85rem;
+  }
+  .project-inside h3 {
+    font-size: 1.15rem;
+  }
+  .project-step,
+  .project-tabs,
+  .project-tools {
+    gap: 0.28rem;
+  }
+  .project-tabs button {
+    padding: 0 0.36rem;
+  }
+  .project-step button {
+    width: 36px;
+    height: 36px;
+  }
+  .project-step span {
+    font-size: 0.68rem;
+  }
+  .project-inside p {
+    font-size: 0.9rem;
+  }
+  .project-media video {
+    aspect-ratio: auto;
+    max-height: 50dvh;
+  }
+}
+
+.folio .reel-open {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 365px) {
+  .folio-heading h2 {
+    font-size: 12.65vw;
+  }
+  .folio-heading sup {
+    font-size: 3vw;
+  }
+}

@@ -130,23 +130,6 @@ Tienda online de moda con catálogo, colecciones y carrito de compras.
 
 </td>
 </tr>
-<tr>
-<td width="50%" valign="top">
-
-<a href="https://cotizacion-lemon.vercel.app"><img width="100%" src="assets/projects/cotizacion.png" alt="Cotización"/></a>
-
-#### ▸ Cotización
-Página de propuesta comercial con diseño editorial elegante para captar clientes.
-
-<img src="https://img.shields.io/badge/Astro-020202?style=flat-square&logo=astro&logoColor=white"/>
-
-[↗ Demo](https://cotizacion-lemon.vercel.app) · [Repo](https://github.com/Dauphinsss/cotizacion)
-
-</td>
-<td width="50%" valign="top">
-&nbsp;
-</td>
-</tr>
 </table>
 
 <img src="https://raw.githubusercontent.com/Dauphinsss/Dauphinsss/output/github-contribution-grid-snake-dark.svg" width="100%" alt=""/>

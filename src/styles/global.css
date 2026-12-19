@@ -1,11 +1,61 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
-@import "@fontsource/geist-mono";
+@import "./wide.css";
 
+@font-face {
+  font-family: "Geist Variable";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Variable";
+  src: url("/fonts/Geist-Italic-Variable.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Italic-Variable.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
 @font-face {
   font-family: "Geist Pixel";
   src: url("/fonts/GeistPixel-Circle.woff2") format("woff2");
-  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Pixel Square";
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Pixel Line";
+  src: url("/fonts/GeistPixel-Line.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Pixel Grid";
+  src: url("/fonts/GeistPixel-Grid.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Pixel Triangle";
+  src: url("/fonts/GeistPixel-Triangle.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -46,7 +96,7 @@
   body {
     margin: 0;
     min-height: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-body);
@@ -88,12 +138,6 @@ body::-webkit-scrollbar {
    then yanks it back to zero, which reads as a flicker. */
 main[data-intro="pending"] .js-control,
 main[data-intro="pending"] .js-hero > * {
-  opacity: 0;
-}
-
-/* SplitText cannot run until the curtain lifts (it needs final line boxes), so
-   the bio stays hidden until then rather than flashing in unsplit. */
-main[data-intro="pending"] .js-bio {
   opacity: 0;
 }
 

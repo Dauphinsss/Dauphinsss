@@ -97,7 +97,7 @@ export default function CatModel({ className }: Props) {
 
       let frame = 0;
       let visible = true;
-      let entered = 0;
+      let entered = reduced ? 1 : 0;
       const started = performance.now();
 
       const tick = () => {
@@ -105,7 +105,7 @@ export default function CatModel({ className }: Props) {
         if (!visible) return;
 
         const t = (performance.now() - started) / 1000;
-        entered = Math.min(entered + 0.02, 1);
+        entered = reduced ? 1 : Math.min(t * 1.5, 1);
         const ease = 1 - (1 - entered) ** 3;
         pivot.scale.setScalar(ease);
 

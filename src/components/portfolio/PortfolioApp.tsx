@@ -4,7 +4,7 @@ import ContactCTA from "./ContactCTA";
 import CursorFollower from "./CursorFollower";
 import HeroSection from "./HeroSection";
 import InfoCards from "./InfoCards";
-import MusicWidget from "./MusicWidget";
+
 import NowSection from "./NowSection";
 import Preloader from "./Preloader";
 import ProjectsSection from "./ProjectsSection";
@@ -106,162 +106,129 @@ export default function PortfolioApp() {
     Promise.all([
       import("gsap"),
       import("gsap/ScrollTrigger"),
-      import("gsap/SplitText"),
       import("gsap/ScrambleTextPlugin"),
       import("gsap/CustomEase"),
-    ]).then(
-      ([{ gsap }, { ScrollTrigger }, { SplitText }, { ScrambleTextPlugin }, { CustomEase }]) => {
-        if (cancelled || !mainRef.current) return;
-        gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, CustomEase);
+    ]).then(([{ gsap }, { ScrollTrigger }, { ScrambleTextPlugin }, { CustomEase }]) => {
+      if (cancelled || !mainRef.current) return;
+      gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin, CustomEase);
 
-        const SIGNATURE = CustomEase.create("signature", "M0,0 C0.2,0 0.1,1 1,1");
+      const SIGNATURE = CustomEase.create("signature", "M0,0 C0.2,0 0.1,1 1,1");
 
-        {
-          const ctx = gsap.context(() => {
-            // Above the fold: runs on load.
-            // The header itself is delivered by the preloader handoff, so the
-            // intro only picks up from the controls onward.
-            const intro = gsap.timeline();
-            intro
-              .from(".js-control", {
-                y: -10,
-                opacity: 0,
-                duration: 0.5,
-                stagger: 0.08,
-                ease: "power2.out",
-                clearProps: "all",
-              })
-              .from(
-                ".js-hero > *:not(.js-bio)",
-                {
-                  y: 22,
-                  opacity: 0,
-                  duration: 0.75,
-                  stagger: 0.09,
-                  ease: "power3.out",
-                  clearProps: "all",
-                },
-                "-=0.35",
-              )
-              // SplitText measures real line boxes, so the bio rises line by
-              // line and reflows correctly instead of guessing at word wrap.
-              .from(
-                new SplitText(".js-bio", { type: "lines", mask: "lines" }).lines,
-                {
-                  yPercent: 110,
-                  rotateX: -55,
-                  duration: 1,
-                  stagger: 0.09,
-                  ease: SIGNATURE,
-                },
-                "-=0.5",
-              );
-
-            // Below the fold: each block waits until it is actually scrolled to.
-            const reveal = (target: string, vars: gsap.TweenVars) => {
-              for (const el of gsap.utils.toArray<HTMLElement>(target)) {
-                gsap.from(el, {
-                  ...vars,
-                  clearProps: "all",
-                  scrollTrigger: { trigger: el, start: "top 88%", once: true },
-                });
-              }
-            };
-
-            reveal(".js-work", { y: 34, opacity: 0, duration: 0.7, ease: "power3.out" });
-            reveal(".js-cards .card", { y: 26, opacity: 0, duration: 0.6, ease: "power3.out" });
-            reveal(".js-project", { y: 26, opacity: 0, duration: 0.6, ease: "power3.out" });
-            reveal(".js-cta", { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" });
-            reveal(".js-footer", { y: 10, opacity: 0, duration: 0.4 });
-
-            gsap.from(".js-now-line", {
-              yPercent: 115,
-              duration: 0.75,
-              stagger: 0.09,
-              ease: "power3.out",
-              clearProps: "all",
-              scrollTrigger: { trigger: ".js-now", start: "top 85%", once: true },
-            });
-
-            // Layers drift at different speeds so the hero gains depth on scroll.
-            // Only above 1100px: below that the cat sits in normal flow and any
-            // parallax would shove it into the paragraph above it.
-            const mm = gsap.matchMedia();
-
-            mm.add("(min-width: 1100px)", () => {
-              const drift = (target: string, yPercent: number) => {
-                const el = document.querySelector(target);
-                if (!el) return;
-                gsap.to(el, {
-                  yPercent,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: ".js-hero",
-                    start: "top top",
-                    end: "bottom top",
-                    scrub: 0.6,
-                  },
-                });
-              };
-
-              drift(".js-hero-ghost", 26);
-              drift(".js-cat", -12);
-            });
-
-            mm.add("(max-width: 1099px)", () => {
-              gsap.to(".js-hero-ghost", {
-                yPercent: 18,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: ".js-hero",
-                  start: "top top",
-                  end: "bottom top",
-                  scrub: 0.6,
-                },
-              });
-            });
-
-            gsap.from(".js-cta-action", {
-              y: 12,
+      {
+        const ctx = gsap.context(() => {
+          // Above the fold: runs on load.
+          // The header itself is delivered by the preloader handoff, so the
+          // intro only picks up from the controls onward.
+          const intro = gsap.timeline();
+          intro
+            .from(".js-control", {
+              y: -10,
               opacity: 0,
-              duration: 0.45,
+              duration: 0.5,
               stagger: 0.08,
               ease: "power2.out",
               clearProps: "all",
-              scrollTrigger: { trigger: ".js-cta", start: "top 78%", once: true },
-            });
+            })
+            .from(
+              ".js-hero > *:not(.js-bio)",
+              {
+                y: 22,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.09,
+                ease: "power3.out",
+                clearProps: "all",
+              },
+              "-=0.35",
+            )
+            .from(
+              ".js-bio",
+              { y: 18, opacity: 0, duration: 0.75, clearProps: "all", ease: SIGNATURE },
+              "-=.5",
+            );
 
-            gsap.from(".js-link", {
-              x: -10,
-              opacity: 0,
-              duration: 0.4,
-              stagger: 0.06,
-              clearProps: "all",
-              scrollTrigger: { trigger: ".js-cards", start: "top 80%", once: true },
-            });
-
-            // Section labels decode themselves — reads as machine type, which is
-            // what the mono/pixel lettering is already suggesting.
-            for (const label of gsap.utils.toArray<HTMLElement>(".js-scramble")) {
-              const text = label.textContent ?? "";
-              gsap.to(label, {
-                duration: 1.1,
-                scrambleText: { text, chars: "upperCase", speed: 0.45, revealDelay: 0.15 },
-                scrollTrigger: { trigger: label, start: "top 92%", once: true },
+          // Below the fold: each block waits until it is actually scrolled to.
+          const reveal = (target: string, vars: gsap.TweenVars) => {
+            for (const el of gsap.utils.toArray<HTMLElement>(target)) {
+              gsap.from(el, {
+                ...vars,
+                clearProps: "all",
+                scrollTrigger: { trigger: el, start: "top 88%", once: true },
               });
             }
-          }, mainRef);
+          };
 
-          cleanup = () => ctx.revert();
-        }
-      },
-    );
+          reveal(".js-work", { y: 34, opacity: 0, duration: 0.7, ease: "power3.out" });
+          reveal(".js-cards .card", { y: 26, opacity: 0, duration: 0.6, ease: "power3.out" });
+          reveal(".js-cta", { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" });
+          reveal(".js-footer", { y: 10, opacity: 0, duration: 0.4 });
+
+          gsap.from(".js-now-line", {
+            yPercent: 115,
+            duration: 0.75,
+            stagger: 0.09,
+            ease: "power3.out",
+            clearProps: "all",
+            scrollTrigger: { trigger: ".js-now", start: "top 85%", once: true },
+          });
+
+          gsap.to(".js-cat", {
+            yPercent: -8,
+            ease: "none",
+            scrollTrigger: { trigger: ".js-hero", start: "top top", end: "bottom top", scrub: 0.6 },
+          });
+
+          gsap.from(".js-cta-action", {
+            y: 12,
+            opacity: 0,
+            duration: 0.45,
+            stagger: 0.08,
+            ease: "power2.out",
+            clearProps: "all",
+            scrollTrigger: { trigger: ".js-cta", start: "top 78%", once: true },
+          });
+
+          gsap.from(".js-link", {
+            x: -10,
+            opacity: 0,
+            duration: 0.4,
+            stagger: 0.06,
+            clearProps: "all",
+            scrollTrigger: { trigger: ".js-cards", start: "top 80%", once: true },
+          });
+
+          // Section labels decode themselves — reads as machine type, which is
+          // what the mono/pixel lettering is already suggesting.
+          for (const label of gsap.utils.toArray<HTMLElement>(".js-scramble")) {
+            const text = label.textContent ?? "";
+            gsap.to(label, {
+              duration: 1.1,
+              scrambleText: { text, chars: "upperCase", speed: 0.45, revealDelay: 0.15 },
+              scrollTrigger: { trigger: label, start: "top 92%", once: true },
+            });
+          }
+        }, mainRef);
+
+        cleanup = () => ctx.revert();
+      }
+    });
 
     return () => {
       cancelled = true;
       cleanup();
     };
   }, [introReady]);
+
+  useEffect(() => {
+    if (!mounted || !introReady || location.hash !== "#proyectos") return;
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active) document.getElementById("proyectos")?.scrollIntoView();
+    });
+    return () => {
+      active = false;
+    };
+  }, [mounted, introReady]);
 
   const toggleLang = () => setLang((prev) => (prev === "es" ? "en" : "es"));
   const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
@@ -271,25 +238,19 @@ export default function PortfolioApp() {
       <Preloader onDone={() => setIntroReady(true)} />
       {introReady ? <ScrollProgress /> : null}
       <CursorFollower />
-      <main
-        ref={mainRef}
-        data-intro={introReady ? "ready" : "pending"}
-        className="relative mx-auto w-[min(1360px,92%)] overflow-x-hidden py-6 pb-14 [font-family:var(--font-body)] before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--fg)_2%,transparent)_0%,transparent_24%,transparent_76%,color-mix(in_srgb,var(--fg)_2%,transparent)_100%)] before:opacity-80 after:pointer-events-none after:absolute after:-top-[40%] after:left-1/2 after:h-[140%] after:w-[140%] after:-translate-x-1/2 after:rounded-full after:border after:border-[color:color-mix(in_srgb,var(--fg)_10%,transparent)]"
-      >
+      <main ref={mainRef} data-intro={introReady ? "ready" : "pending"} className="site">
         <TopBar
           handle={profile.handle}
+          label={dictionary.label}
           lang={lang}
           theme={theme}
           onToggleLang={toggleLang}
           onToggleTheme={toggleTheme}
         />
 
-        <HeroSection
-          label={dictionary.label}
-          name={profile.name}
-          handle={profile.handle}
-          bio={dictionary.bio}
-        />
+        <HeroSection name={profile.name} bio={dictionary.bio} projects={dictionary.projectsTitle} />
+
+        <ProjectsSection title={dictionary.projectsTitle} items={dictionary.projects} lang={lang} />
 
         <WorkShowcase title={dictionary.workTitle} items={dictionary.workItems} />
         <SkillsCarousel title={dictionary.skillsTitle} rows={dictionary.skillsRows} />
@@ -305,8 +266,6 @@ export default function PortfolioApp() {
             whatsapp: dictionary.whatsapp,
           }}
         />
-
-        <ProjectsSection title={dictionary.projectsTitle} items={dictionary.projects} />
 
         <NowSection title={dictionary.nowTitle} items={dictionary.nowItems} />
 
@@ -327,7 +286,6 @@ export default function PortfolioApp() {
           {dictionary.footer}
         </footer>
       </main>
-      <MusicWidget />
     </>
   );
 }

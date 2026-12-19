@@ -1,293 +1,450 @@
-import { motion, useAnimationFrame, useMotionValue } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ArrowLeft, ArrowRight, Pause, Play, Maximize2, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import type { Lang } from "../../data/portfolioContent";
+import { visualProjects } from "../../data/visualProjects";
+import FlowerMark from "./FlowerMark";
+import "../../styles/gallery.css";
 
-type Shot = {
-  src: string;
-  alt: string;
-};
-
-type Project = {
+type Photo = { src: string; alt: string };
+type Mobile = {
   name: string;
-  logo: string;
   tags: string;
-  status: string;
   text: string;
   url: string;
   cta: string;
-  siteUrl: string;
-  siteCta: string;
-  shots: readonly Shot[];
+  shots: readonly Photo[];
 };
-
-type Props = {
-  title: string;
-  items: readonly Project[];
+type Work = {
+  name: string;
+  tech: string;
+  text: string;
+  url: string;
+  video: string;
+  shots: readonly Photo[];
+  style: string;
+  label: string;
 };
-
-/**
- * Two identical tracks slide left; when the first has travelled its own width
- * the offset wraps, so the seam never shows and the loop reads as endless.
- */
-function ShotsMarquee({
-  shots,
-  onOpen,
-}: {
-  shots: readonly Shot[];
-  onOpen: (index: number) => void;
-}) {
-  const baseX = useMotionValue(0);
-  const velocityRef = useRef(-30);
-  const setRef = useRef<HTMLDivElement | null>(null);
-  const [setWidth, setSetWidth] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const measure = () => {
-      if (!setRef.current) return;
-      setSetWidth(setRef.current.offsetWidth);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  useAnimationFrame((_, delta) => {
-    if (!setWidth) return;
-    const target = paused ? 0 : -30;
-    velocityRef.current += (target - velocityRef.current) * 0.06;
-    let next = baseX.get() + velocityRef.current * (delta / 1000);
-
-    if (next <= -setWidth) next += setWidth;
-    if (next >= 0) next -= setWidth;
-
-    baseX.set(next);
+const base = "/projects/galeria/";
+const num = (i: number) => String(i).padStart(2, "0");
+const words = {
+  es: {
+    close: "Cerrar",
+    pause: "Pausar",
+    play: "Reproducir",
+    next: "Siguiente",
+    prev: "Anterior",
+    open: "Ampliar",
+    reel: "Ver reel",
+    media: "Video",
+    go: "Visitar",
+    more: "Ver proyecto",
+    stills: "Capturas",
+    montage: "Montaje de capturas",
+    tour: "Recorrido",
+    game: "Partida de muestra",
+  },
+  en: {
+    close: "Close",
+    pause: "Pause",
+    play: "Play",
+    next: "Next",
+    prev: "Previous",
+    open: "Expand",
+    reel: "Play reel",
+    media: "Video",
+    go: "Visit",
+    more: "View project",
+    stills: "Screenshots",
+    montage: "Screenshot montage",
+    tour: "Walkthrough",
+    game: "Demo game",
+  },
+};
+function catalog(lang: Lang, mobile: Mobile) {
+  const t = words[lang];
+  const list: Work[] = visualProjects.map((p) => ({
+    name: p.name,
+    tech: p.tech,
+    url: p.url,
+    style: p.style,
+    text: p[lang],
+    video: p.video,
+    label: p.group.includes("desktop") && p.video !== "audio" ? t.game : t.tour,
+    shots: p.shots.map((id, i) => ({
+      src: base + id + ".jpg",
+      alt: `${p.name} · ${t.stills} ${i + 1}`,
+    })),
+  }));
+  list.splice(3, 0, {
+    name: mobile.name,
+    tech: mobile.tags,
+    url: mobile.url,
+    style: "phone",
+    text: mobile.text,
+    video: "informatica",
+    label: t.montage,
+    shots: mobile.shots,
   });
-
-  const track = (keyPrefix: string, hidden: boolean) => (
-    <div ref={hidden ? undefined : setRef} className="flex" aria-hidden={hidden || undefined}>
-      {shots.map((shot, index) => (
-        <button
-          key={`${keyPrefix}-${shot.src}`}
-          type="button"
-          onClick={() => onOpen(index)}
-          tabIndex={hidden ? -1 : 0}
-          className="mr-4 shrink-0 cursor-zoom-in border-0 bg-transparent p-0"
-        >
-          <img
-            src={shot.src}
-            alt={shot.alt}
-            loading="lazy"
-            draggable={false}
-            className="h-[340px] w-auto rounded-[18px] border border-[var(--border)] opacity-95 transition duration-500 hover:-translate-y-1.5 hover:opacity-100 max-[768px]:h-[250px]"
-          />
-        </button>
-      ))}
-    </div>
-  );
-
-  return (
-    <section
-      // Breaks out of the centered column to span the full viewport.
-      className="relative mt-8 ml-[calc(50%-50vw)] w-screen overflow-hidden"
-      aria-label="Screenshots"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <motion.div style={{ x: baseX }} className="flex w-max">
-        {track("a", false)}
-        {track("b", true)}
-      </motion.div>
-
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-[linear-gradient(90deg,var(--bg),transparent)] max-[768px]:w-12" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-[linear-gradient(270deg,var(--bg),transparent)] max-[768px]:w-12" />
-    </section>
-  );
+  return list;
 }
-
-function Lightbox({
-  shots,
-  index,
-  onClose,
-  onStep,
-}: {
-  shots: readonly Shot[];
-  index: number;
-  onClose: () => void;
-  onStep: (delta: number) => void;
-}) {
+type FilmProps = {
+  work: Work;
+  lang: Lang;
+  preview: boolean;
+  open: () => void;
+  onScreen?: boolean;
+  select?: () => void;
+};
+function Film({ work, lang, preview, open, onScreen = false, select }: FilmProps) {
+  const t = words[lang];
+  const video = useRef<HTMLVideoElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [manual, setManual] = useState<boolean | null>(null);
+  const [motion, setMotion] = useState(false);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-      if (event.key === "ArrowRight") onStep(1);
-      if (event.key === "ArrowLeft") onStep(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    // The page keeps scrolling behind a fixed overlay otherwise.
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const el = video.current;
+    if (!el) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => setMotion(!mq.matches);
+    change();
+    mq.addEventListener("change", change);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      rootMargin: "0px 0px 0px 0px",
+      threshold: 0.12,
+    });
+    observer.observe(el);
     return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previous;
+      observer.disconnect();
+      mq.removeEventListener("change", change);
     };
-  }, [onClose, onStep]);
-
-  const shot = shots[index];
-  if (!shot) return null;
-
+  }, []);
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    if (inView && preview && !onScreen && (manual ?? motion)) {
+      void el.play().catch(() => {});
+    } else el.pause();
+  }, [preview, inView, manual, motion, onScreen]);
+  useEffect(() => {
+    if (!preview) setManual(null);
+  }, [preview]);
+  const toggle = () => {
+    if (!video.current) return;
+    if (video.current.paused) {
+      select?.();
+      setManual(true);
+      void video.current.play().catch(() => {});
+    } else {
+      setManual(false);
+      video.current.pause();
+    }
+  };
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[color:color-mix(in_srgb,var(--bg)_88%,transparent)] p-6 backdrop-blur-md max-[768px]:p-3"
-      role="dialog"
-      aria-modal="true"
-      aria-label={shot.alt}
-    >
-      {/* Click-anywhere-to-close, as a real button so it is keyboard reachable. */}
+    <div className={`folio-film style-${work.style} film-${work.video}`}>
       <button
         type="button"
-        onClick={onClose}
-        aria-label="Close"
-        tabIndex={-1}
-        className="absolute inset-0 h-full w-full cursor-zoom-out border-0 bg-transparent"
-      />
-
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close"
-        className="absolute top-5 right-5 z-10 border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 [font-family:var(--font-mono)] text-[0.8rem] text-[color:var(--fg)] transition duration-300 hover:bg-[var(--bg)]"
+        className="film-open"
+        onClick={open}
+        aria-label={`${t.more} · ${work.name}`}
       >
-        ESC ✕
-      </button>
-
-      <button
-        type="button"
-        onClick={() => onStep(-1)}
-        aria-label="Previous"
-        className="absolute left-5 z-10 border border-[var(--border)] bg-[var(--card)] px-3 py-2 [font-family:var(--font-mono)] text-[color:var(--fg)] transition duration-300 hover:bg-[var(--bg)] max-[768px]:left-2"
-      >
-        ←
-      </button>
-
-      <figure className="pointer-events-none relative m-0 flex max-h-full flex-col items-center gap-3">
-        <img
-          src={shot.src}
-          alt={shot.alt}
-          className="max-h-[82vh] w-auto rounded-[20px] border border-[var(--border)]"
+        <video
+          src={`${base}${work.video}.mp4`}
+          ref={video}
+          poster={work.shots[0].src}
+          muted
+          loop
+          playsInline
+          preload="none"
+          onPlaying={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onTimeUpdate={(e) => {
+            const el = e.currentTarget;
+            if (bar.current && el.duration)
+              bar.current.style.transform = `scaleX(${el.currentTime / el.duration})`;
+          }}
         />
-        <figcaption className="[font-family:var(--font-mono)] text-[0.78rem] tracking-[0.05em] text-[color:var(--muted)]">
-          {shot.alt} · {index + 1}/{shots.length}
-        </figcaption>
-      </figure>
-
-      <button
-        type="button"
-        onClick={() => onStep(1)}
-        aria-label="Next"
-        className="absolute right-5 z-10 border border-[var(--border)] bg-[var(--card)] px-3 py-2 [font-family:var(--font-mono)] text-[color:var(--fg)] transition duration-300 hover:bg-[var(--bg)] max-[768px]:right-2"
-      >
-        →
       </button>
+      <div className="film-controls">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={`${playing ? t.pause : t.play} · ${work.name}`}
+        >
+          {playing ? (
+            <Pause fill="currentColor" size={15} />
+          ) : (
+            <Play fill="currentColor" size={15} />
+          )}
+        </button>
+        <div className="film-line">
+          <span ref={bar} />
+        </div>
+        <button type="button" onClick={open} aria-label={`${t.open} · ${work.name}`}>
+          <Maximize2 size={16} />
+        </button>
+      </div>
     </div>
   );
 }
-
-export default function ProjectsSection({ title, items }: Props) {
-  const [open, setOpen] = useState<{ project: string; index: number } | null>(null);
-  const active = items.find((item) => item.name === open?.project);
-
-  const step = useCallback(
-    (delta: number) => {
-      setOpen((current) => {
-        if (!current) return current;
-        const project = items.find((item) => item.name === current.project);
-        if (!project) return current;
-        const total = project.shots.length;
-        return { ...current, index: (current.index + delta + total) % total };
-      });
-    },
-    [items],
-  );
-
-  return (
-    <section className="js-projects mt-8 border-t border-[var(--border)] pt-6">
-      <h2 className="js-scramble mb-7 [font-family:var(--font-mono)] text-[0.82rem] tracking-[0.1em] text-[color:var(--muted)] uppercase">
-        {title}
-      </h2>
-
-      <div className="grid gap-14">
-        {items.map((project) => (
-          <article key={project.name} className="js-project">
-            <header className="flex items-center gap-3.5">
-              <img
-                src={project.logo}
-                alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 shrink-0 rounded-[11px]"
-              />
-              <div className="min-w-0">
-                <h3 className="[font-family:var(--font-mono)] text-[1rem] tracking-[0.03em] text-[color:var(--fg)] uppercase">
-                  {project.name}
-                </h3>
-                <p className="mt-0.5 flex items-center gap-1.5 [font-family:var(--font-mono)] text-[0.7rem] tracking-[0.06em] text-[color:var(--muted)] uppercase">
-                  <span className="inline-block h-1 w-1 rounded-full bg-[color:var(--fg)] opacity-50" />
-                  {project.status}
-                </p>
-              </div>
-            </header>
-
-            <p className="mt-5 max-w-[62ch] leading-[1.65] text-[color:var(--muted)]">
-              {project.text}
-            </p>
-
-            <p className="mt-3 [font-family:var(--font-mono)] text-[0.74rem] tracking-[0.05em] text-[color:color-mix(in_srgb,var(--muted)_75%,var(--bg))]">
-              {project.tags}
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                className="js-link inline-flex items-center gap-2 border-b border-[var(--border)] pb-0.5 [font-family:var(--font-mono)] text-[0.85rem] text-[color:var(--fg)] no-underline transition duration-300 hover:-translate-y-px hover:border-[var(--fg)]"
-              >
-                <img
-                  src="/projects/google-play.webp"
-                  alt=""
-                  width={15}
-                  height={15}
-                  className="h-[15px] w-[15px] object-contain"
-                />
-                {project.cta}
-              </a>
-              <a
-                href={project.siteUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="js-link inline-flex items-center gap-1.5 border-b border-[var(--border)] pb-0.5 [font-family:var(--font-mono)] text-[0.85rem] text-[color:var(--muted)] no-underline transition duration-300 hover:-translate-y-px hover:border-[var(--fg)] hover:text-[color:var(--fg)]"
-              >
-                ↗ {project.siteCta}
-              </a>
-            </div>
-
-            <ShotsMarquee
-              shots={project.shots}
-              onOpen={(index) => setOpen({ project: project.name, index })}
+function Viewer({ work, lang, close }: { work: Work | null; lang: Lang; close: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [page, setPage] = useState(0);
+  const t = words[lang];
+  const count = (work?.shots.length ?? 0) + 1;
+  const step = (inc: number) => setPage((prev) => (prev + inc + count) % count);
+  const start = useRef<[number, number] | null>(null);
+  const photo = work?.shots[page - 1];
+  const name = work?.name ?? "Dauphinsss / Reel";
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      document.documentElement.style.overflow = previous;
+    };
+  }, []);
+  return createPortal(
+    <dialog
+      className="folio-view"
+      ref={ref}
+      aria-label={name}
+      data-lenis-prevent=""
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onClick={(e) => {
+        if (e.target === ref.current) close();
+      }}
+      onKeyDown={(e) => {
+        if (e.target instanceof HTMLVideoElement) return;
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      }}
+    >
+      <div className="project-inside">
+        <header>
+          <h3>{name}</h3>
+          <button type="button" onClick={close} aria-label={t.close}>
+            <X size={24} />
+          </button>
+        </header>
+        <div
+          className="project-media"
+          onTouchStart={(e) => {
+            start.current = [e.touches[0].clientX, e.touches[0].clientY];
+          }}
+          onTouchEnd={(e) => {
+            if (!start.current || !photo) return;
+            const x = e.changedTouches[0].clientX - start.current[0],
+              y = e.changedTouches[0].clientY - start.current[1];
+            if (Math.abs(x) > 55 && Math.abs(x) > Math.abs(y)) step(x < 0 ? 1 : -1);
+            start.current = null;
+          }}
+        >
+          {photo ? (
+            <a href={photo.src} target="_blank" rel="noreferrer">
+              <img alt={photo.alt} src={photo.src} />
+            </a>
+          ) : (
+            <video
+              src={base + (work?.video ?? "reel") + ".mp4"}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              aria-label={name}
             />
-          </article>
-        ))}
+          )}
+        </div>
+        {work && (
+          <>
+            <div className="project-tools">
+              <div className="project-tabs">
+                <button type="button" aria-pressed={!photo} onClick={() => setPage(0)}>
+                  {t.media}
+                </button>
+                <button type="button" aria-pressed={!!photo} onClick={() => setPage(1)}>
+                  {t.stills}
+                </button>
+              </div>
+              <div className="project-step">
+                <button type="button" aria-label={t.prev} onClick={() => step(-1)}>
+                  <ArrowLeft size={18} />
+                </button>
+                <span aria-live="polite">
+                  {num(page + 1)} / {num(count)}
+                </span>
+                <button type="button" aria-label={t.next} onClick={() => step(1)}>
+                  <ArrowRight size={18} />
+                </button>
+              </div>
+            </div>
+            <p>{work.text}</p>
+            <footer>
+              <span>
+                {work.tech} · {work.label}
+              </span>
+              {work.url && (
+                <a href={work.url} target="_blank" rel="noreferrer">
+                  {work.video === "informatica"
+                    ? "Google Play"
+                    : work.url.includes("github")
+                      ? "GitHub"
+                      : t.go}{" "}
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+            </footer>
+          </>
+        )}
       </div>
+    </dialog>,
+    document.body,
+  );
+}
 
-      {active && open ? (
-        <Lightbox
-          shots={active.shots}
-          index={open.index}
-          onClose={() => setOpen(null)}
-          onStep={step}
-        />
-      ) : null}
+export default function ProjectsSection({
+  title,
+  items,
+  lang,
+}: {
+  title: string;
+  items: readonly Mobile[];
+  lang: Lang;
+}) {
+  const works = catalog(lang, items[0]);
+  const [selected, setSelected] = useState(0);
+  const [modal, setModal] = useState<number | null>(null);
+  const [narrow, setNarrow] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  const current = works[selected];
+  const t = words[lang];
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 820px)");
+    const update = () => setNarrow(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    if (!list.current || modal !== null) return;
+    const root = list.current;
+    let id = 0;
+    const choose = () => {
+      id = 0;
+      const bounds = root.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+      if (!narrow) {
+        const active = root.querySelector(".is-current")?.getBoundingClientRect();
+        if (active && active.bottom > 90 && active.top < window.innerHeight) return;
+      }
+      let best = Infinity,
+        index = 0;
+      for (const [i, child] of Array.from(root.children).entries()) {
+        const r = child.getBoundingClientRect();
+        const center = narrow
+          ? r.top + (child.firstElementChild?.clientHeight ?? 0) / 2
+          : r.top + r.height / 2;
+        const delta = Math.abs(center - window.innerHeight * (narrow ? 0.46 : 0.42));
+        if (delta < best) {
+          best = delta;
+          index = i;
+        }
+      }
+      setSelected(index);
+    };
+    const scroll = () => {
+      if (!id) id = requestAnimationFrame(choose);
+    };
+    choose();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      cancelAnimationFrame(id);
+    };
+  }, [narrow, modal]);
+  return (
+    <section id="proyectos" className="folio" aria-label={title}>
+      <header className="folio-heading">
+        <h2>
+          {title}
+          <sup>({works.length})</sup>
+        </h2>
+        <button type="button" className="reel-open" onClick={() => setModal(-1)}>
+          <span>
+            <Play size={15} fill="currentColor" />
+          </span>
+          {t.reel}
+          <small>00:25</small>
+        </button>
+      </header>
+      <div className="folio-layout">
+        {!narrow && (
+          <div className="folio-stage">
+            <Film
+              work={current}
+              lang={lang}
+              preview
+              key={current.video}
+              onScreen={modal !== null}
+              open={() => setModal(selected)}
+            />
+            <div className="folio-caption">
+              <button type="button" onClick={() => setModal(selected)}>
+                {current.name}
+                <ArrowUpRight size={21} />
+              </button>
+              <span>{current.tech}</span>
+            </div>
+          </div>
+        )}
+        <div className="folio-index" ref={list}>
+          {works.map((w, i) => (
+            <article key={w.video} className={selected === i ? "is-current" : ""}>
+              {narrow && (
+                <Film
+                  work={w}
+                  lang={lang}
+                  preview={selected === i}
+                  select={() => setSelected(i)}
+                  onScreen={modal !== null}
+                  open={() => setModal(i)}
+                />
+              )}
+              <h3>
+                <button
+                  className="folio-row"
+                  type="button"
+                  onPointerEnter={(e) => {
+                    if (!narrow && e.pointerType === "mouse") setSelected(i);
+                  }}
+                  onFocus={() => {
+                    if (!narrow) setSelected(i);
+                  }}
+                  onClick={() => setModal(i)}
+                >
+                  <span className="folio-num">{num(i + 1)}</span>
+                  <span className="folio-name">{w.name}</span>
+                  <FlowerMark size={26} className="folio-flower" />
+                  <ArrowUpRight size={22} className="folio-up" />
+                </button>
+              </h3>
+              {narrow && <span className="folio-tech">{w.tech}</span>}
+            </article>
+          ))}
+        </div>
+      </div>
+      {modal !== null && (
+        <Viewer lang={lang} work={modal < 0 ? null : works[modal]} close={() => setModal(null)} />
+      )}
     </section>
   );
 }

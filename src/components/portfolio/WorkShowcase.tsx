@@ -1,5 +1,6 @@
 import {
   motion,
+  useReducedMotion,
   useAnimationFrame,
   useMotionValue,
   useScroll,
@@ -35,12 +36,14 @@ function ParallaxRow({ text, baseVelocity }: ParallaxRowProps) {
       setSetWidth(setRef.current.offsetWidth);
     };
     measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    const observer = new ResizeObserver(measure);
+    if (setRef.current) observer.observe(setRef.current);
+    return () => observer.disconnect();
   }, []);
 
+  const reduceMotion = useReducedMotion();
   useAnimationFrame((_, delta) => {
-    if (!setWidth) return;
+    if (!setWidth || reduceMotion) return;
     let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
 
     if (velocityFactor.get() < 0) directionFactor.current = -1;
@@ -57,10 +60,7 @@ function ParallaxRow({ text, baseVelocity }: ParallaxRowProps) {
 
   return (
     <div className="overflow-hidden whitespace-nowrap">
-      <motion.div
-        style={{ x: baseX }}
-        className="[font-family:var(--font-display)] text-[clamp(2rem,7.5vw,4.8rem)] leading-[0.88] tracking-[0.06em] uppercase"
-      >
+      <motion.div style={{ x: baseX }} className="statement">
         <div ref={setRef} className="inline-flex">
           <span className="mr-8 inline-block text-[color:color-mix(in_srgb,var(--fg)_26%,transparent)]">
             {text}
@@ -97,9 +97,6 @@ export default function WorkShowcase({ title, items }: Props) {
 
   return (
     <section className="js-work relative mt-8 mb-6 overflow-hidden border border-[var(--border)] bg-[var(--bg)] py-8 max-[768px]:py-6">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--fg)_34%,transparent)_1px,transparent_1.7px)] bg-[length:11px_11px] opacity-35" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,color-mix(in_srgb,var(--fg)_7%,transparent)_50%,transparent_100%)]" />
-
       <p className="js-scramble relative z-[2] mb-6 ml-4 [font-family:var(--font-mono)] text-[0.82rem] tracking-[0.1em] text-[color:var(--muted)] uppercase max-[768px]:mb-4">
         {title}
       </p>
@@ -107,16 +104,11 @@ export default function WorkShowcase({ title, items }: Props) {
         BO
       </span>
 
-      <div className="relative z-[2] space-y-1.5">
+      <div className="statements relative z-[2]">
         <ParallaxRow text={one} baseVelocity={-12} />
         <ParallaxRow text={two} baseVelocity={12} />
         <ParallaxRow text={three} baseVelocity={-10} />
       </div>
-
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-[2] w-16 bg-[linear-gradient(90deg,var(--bg),transparent)]" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-[2] w-16 bg-[linear-gradient(270deg,var(--bg),transparent)]" />
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-[2] h-16 bg-[linear-gradient(0deg,var(--bg),transparent)]" />
-      <div className="pointer-events-none absolute top-0 left-0 right-0 z-[2] h-12 bg-[linear-gradient(180deg,var(--bg),transparent)]" />
     </section>
   );
 }

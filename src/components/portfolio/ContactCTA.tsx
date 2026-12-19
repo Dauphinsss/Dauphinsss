@@ -23,10 +23,10 @@ export default function ContactCTA({ title, text, labels, email, whatsapp, cv }:
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--fg)_30%,transparent)_1px,transparent_1.7px)] bg-[length:13px_13px] opacity-25" />
 
       <div className="relative z-[2]">
-        <h2 className="m-0 max-w-[16ch] [font-family:var(--font-display)] text-[clamp(1.9rem,5vw,3.4rem)] leading-[0.98] tracking-[0.02em] uppercase">
-          {title}
+        <h2>
+          {title.slice(0, title.lastIndexOf(" "))}{" "}
+          <em>{title.slice(title.lastIndexOf(" ") + 1)}</em>
         </h2>
-
         <p className="mt-4 mb-7 max-w-[54ch] text-[1.02rem] leading-[1.6] text-[color:var(--muted)] max-[768px]:text-[0.95rem]">
           {text}
         </p>

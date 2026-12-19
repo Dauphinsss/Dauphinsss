@@ -1,4 +1,4 @@
-import { motion, useAnimationFrame, useMotionValue } from "framer-motion";
+import { motion, useReducedMotion, useAnimationFrame, useMotionValue } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { IconType } from "react-icons";
 import {
@@ -148,12 +148,14 @@ function InfiniteRow({ skills, baseVelocity }: RowProps) {
       setSetWidth(setRef.current.offsetWidth);
     };
     measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    const observer = new ResizeObserver(measure);
+    if (setRef.current) observer.observe(setRef.current);
+    return () => observer.disconnect();
   }, []);
 
+  const reduceMotion = useReducedMotion();
   useAnimationFrame((_, delta) => {
-    if (!setWidth) return;
+    if (!setWidth || reduceMotion) return;
     const targetVelocity = isHovered ? 0 : baseVelocity;
     velocityRef.current += (targetVelocity - velocityRef.current) * 0.08;
     const moveBy = velocityRef.current * (delta / 1000);

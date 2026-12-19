@@ -38,7 +38,7 @@ export default function Preloader({ onDone }: Props) {
     const headerFlower = document.querySelector(".js-flower");
     const headerName = document.querySelector(".js-handle");
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.location.hash === "#proyectos" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       root.style.display = "none";
       doneRef.current();
       return;
