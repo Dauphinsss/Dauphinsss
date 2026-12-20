@@ -38,7 +38,7 @@
 .folio-heading h2 {
   display: flex;
   align-items: flex-start;
-  font: 590 14.7vw / 0.96 var(--font-body);
+  font: 590 12.2vw / 0.96 var(--font-body);
   letter-spacing: -0.058em;
   margin-left: -0.05em;
 }
@@ -48,46 +48,12 @@
   font: 400 2.85vw / 1 var(--square);
   letter-spacing: -0.05em;
 }
-.folio .reel-open {
-  gap: 0.72rem;
-  font-size: max(1.24rem, 2.05vw);
-  font-weight: 520;
-  letter-spacing: -0.035em;
-  padding: 0 0 1.12vw;
-}
-.reel-open span {
-  display: grid;
-  place-items: center;
-  width: max(3.3rem, 5.7vw);
-  aspect-ratio: 1;
-  background: var(--accent);
-  color: #100d0a;
-  border-radius: 50%;
-  transition:
-    background 0.25s,
-    transform 0.25s,
-    color 0.25s;
-}
-.reel-open svg {
-  margin-left: 4%;
-  width: 32%;
-  height: 32%;
-}
-.reel-open small,
 .folio-num,
 .project-inside footer,
 .project-step span {
   color: var(--muted);
   font: 0.76rem / 1.5 var(--font-mono);
   letter-spacing: -0.02em;
-}
-.reel-open small {
-  font: 400 max(1rem, 1.28vw) / 1 var(--square);
-}
-.reel-open:hover span {
-  background: var(--fg);
-  color: var(--bg);
-  transform: scale(1.09);
 }
 .folio-layout {
   display: grid;
@@ -475,17 +441,6 @@
   .folio-heading sup {
     font-size: 3.28vw;
   }
-  .folio .reel-open {
-    padding: 0;
-    gap: 0.3rem;
-    font-size: max(0.78rem, 2.75vw);
-  }
-  .reel-open span {
-    width: max(1.9rem, 6.6vw);
-  }
-  .reel-open small {
-    display: none;
-  }
   .folio-stage {
     display: none;
   }
@@ -575,10 +530,6 @@
   }
 }
 
-.folio .reel-open {
-  white-space: nowrap;
-  flex-shrink: 0;
-}
 @media (max-width: 365px) {
   .folio-heading h2 {
     font-size: 12.65vw;
@@ -620,8 +571,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cover-link svg,
-  .reel-open span {
+  .cover-link svg {
     transition: none;
   }
 }

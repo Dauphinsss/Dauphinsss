@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://dauphinsss.vercel.app">
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=020202&height=220&section=header&text=Marcos%20Velaquez%20Vela&fontSize=52&fontColor=ffffff&fontAlignY=36&desc=%40Dauphinsss%20%C2%B7%20Fullstack%20Developer%20%C2%B7%20Bolivia&descSize=18&descAlignY=58&animation=twinkling"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=020202&height=220&section=header&text=Marcos%20Velasquez%20Vela&fontSize=52&fontColor=ffffff&fontAlignY=36&desc=%40Dauphinsss%20%C2%B7%20Fullstack%20Developer%20%C2%B7%20Bolivia&descSize=18&descAlignY=58&animation=twinkling"/>
 </a>
 
 <img src="https://readme-typing-svg.demolab.com?font=Geist+Mono&weight=500&size=18&pause=900&color=8A8A8A&center=true&vCenter=true&width=680&height=42&lines=Web%2C+mobile+y+desktop...+y+mucho+m%C3%A1s%2C+creo.;...soy+bueno%2C+lo+prometo.;Construyo+cosas+reales+para+Bolivia.;Obsesionado+con+que+todo+se+sienta+vivo." alt="typing"/>

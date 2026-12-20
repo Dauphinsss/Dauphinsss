@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { SiYoutube } from "react-icons/si";
 import type { Lang } from "../../data/portfolioContent";
+import KineticTitle from "./KineticTitle";
 
 const courses = [
   {
@@ -9,10 +10,9 @@ const courses = [
     month: "2025-03",
     date: { es: "Marzo 2025", en: "March 2025" },
     count: 8,
-    views: { es: "Más de 6.000 vistas", en: "Over 6,000 views" },
     description: {
-      es: "Enseñé a estudiantes universitarios los fundamentos de la IA y cómo usarla para ahorrar tiempo al estudiar. Dediqué dos sesiones a resolver dudas y guié al grupo en tres tareas y un proyecto final.",
-      en: "I taught university students the basics of AI and how to use it to save time while studying. I also held two Q&A sessions and guided the group through three assignments and a final project.",
+      es: "Instructor de IA aplicada al estudio.",
+      en: "Instructor in AI for study skills.",
     },
     playlist: "https://www.youtube.com/playlist?list=PLI2f3QBDg4JM",
   },
@@ -23,8 +23,8 @@ const courses = [
     date: { es: "Agosto 2025", en: "August 2025" },
     count: 5,
     description: {
-      es: "En este curso para Vuela Alto 360, una consultora de Sucre que impulsa proyectos y talentos, enseñé a usar herramientas de IA en tareas cotidianas del trabajo y los estudios.",
-      en: "I taught a hands-on course for Vuela Alto 360, a consultancy in Sucre that supports local talent and projects. We practiced using AI tools for everyday tasks at work and in school.",
+      es: "Instructor de IA para el trabajo y los estudios.",
+      en: "Instructor in AI for work and study.",
     },
     playlist: "https://www.youtube.com/playlist?list=PLC9efpZWfzog",
   },
@@ -34,20 +34,15 @@ export default function CoursesSection({ lang }: { lang: Lang }) {
   const es = lang === "es";
   const watch = es ? "Ver clases" : "Watch classes";
   return (
-    <section id="cursos" className="courses" aria-labelledby="courses-title">
+    <section id="trayectoria" className="courses" aria-labelledby="courses-title">
       <header>
         <h2 id="courses-title">
-          {es ? (
-            <>
-              Cursos <span className="pixel-word">de IA</span>
-            </>
-          ) : (
-            <>
-              AI <span className="pixel-word">courses</span>
-            </>
-          )}
+          <KineticTitle>{es ? "Trayectoria" : "Experience"}</KineticTitle>
         </h2>
-        <span>Instructor · {es ? "Virtual" : "Online"}</span>
+        <span className="teaching-count">
+          <span className="pixel-word">{courses.length + 1}</span>{" "}
+          {es ? "instituciones" : "institutions"}
+        </span>
       </header>
       {courses.map((course) => (
         <article className="course" key={course.id}>
@@ -71,7 +66,7 @@ export default function CoursesSection({ lang }: { lang: Lang }) {
             <time dateTime={course.month}>{course.date[lang]}</time>
             {" · "}
             {course.count} {es ? "clases" : "classes"}
-            {course.views && <> · {course.views[lang]}</>}
+            {course.id === "cub" && (es ? " · 6.000+ vistas" : " · 6,000+ views")}
           </div>
           <h3>{course.institution}</h3>
           <p>{course.description[lang]}</p>
@@ -89,6 +84,34 @@ export default function CoursesSection({ lang }: { lang: Lang }) {
           </a>
         </article>
       ))}
+      <article className="course assistantship">
+        <div className="course-logo course-umss">
+          <img src="/courses/umss.png" width="768" height="994" loading="lazy" alt="UMSS" />
+        </div>
+        <div className="course-meta">
+          <time dateTime="2025-01">{es ? "Enero" : "January"} 2025</time> –{" "}
+          <time dateTime="2026-12-19">{es ? "Diciembre" : "December"} 2026</time> ·{" "}
+          {es ? "2 años" : "2 years"}
+        </div>
+        <h3>Universidad Mayor de San Simón</h3>
+        <p>
+          {es
+            ? "Auxiliar de docencia en Ingeniería Informática."
+            : "Teaching assistant in Computer Engineering."}
+        </p>
+        <a
+          href="https://www.youtube.com/watch?v=8oy8B2z6SEE"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={
+            es ? "Ver clase de Introducción a la Programación" : "Watch Introduction to Programming"
+          }
+        >
+          <SiYoutube aria-hidden="true" />
+          {es ? "Ver clase" : "Watch class"}
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+      </article>
     </section>
   );
 }

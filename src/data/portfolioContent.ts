@@ -2,7 +2,7 @@ export type Lang = "en" | "es";
 export type ThemeMode = "light" | "dark";
 
 export const profile = {
-  name: "Marcos Velaquez Vela",
+  name: "Marcos Velasquez Vela",
   handle: "Dauphinsss",
   email: "marcosvelasquezvela123@gmail.com",
   github: "https://github.com/Dauphinsss",
@@ -17,19 +17,7 @@ export const profile = {
 
 export const copy = {
   en: {
-    label: "Dev · Design · Education",
-    name: "Marcos Velaquez Vela",
-    bio: "Fullstack developer, graphic designer and educator. I build for web, mobile and desktop, I design what I build, and I teach what I know.",
-    workTitle: "Manifesto",
-    workItems: ["I BUILD REAL THINGS", "I DESIGN HOW THEY FEEL", "AND I TEACH WHAT I KNOW"],
-    aboutTitle: "About",
-    aboutText:
-      "Hi, I am Marko. Fullstack developer from Bolivia — I build real things for the web, mobile and desktop, and I care about making every interface feel alive. I also come from graphic design, so the visual side is mine end to end. And I teach: I have taught several classes in Computer Engineering, and explaining something forces you to really understand it. When a project calls for it, I automate processes with AI too.",
-    linksTitle: "Contact",
-    github: "GitHub",
-    youtube: "YouTube",
-    email: "Email",
-    whatsapp: "WhatsApp",
+    bio: "Based in Bolivia, I design and build websites and apps for businesses and institutions.",
     projectsTitle: "Projects",
     projects: [
       {
@@ -37,7 +25,7 @@ export const copy = {
         logo: "/projects/informatica/logo.png",
         tags: ["Expo", "React Native", "TypeScript", "Firebase"],
         status: "Live on Google Play",
-        text: "Mobile app for Computer Engineering students at UMSS, with over a thousand users. Study material lives organized by subject and section — notes, slides, past exams, recorded classes — so nobody has to dig through a chat group again. Students post documents, images, videos and PDFs, comment and react, and get a push notification when something new lands in a subject they follow. Google sign-in, light and dark themes, and an admin panel for managing subjects, teachers and moderation reports.",
+        text: "UMSS students can find and share notes, past exams and videos by course. Available on Google Play.",
         url: "https://play.google.com/store/apps/details?id=com.informatica.app",
         cta: "Get it on Google Play",
         siteUrl: "https://informatica.art",
@@ -65,35 +53,13 @@ export const copy = {
         ],
       },
     ],
-    nowTitle: "Right now",
-    nowItems: [
-      "Building for web, mobile and desktop — and shipping it to production.",
-      "Designing every interface I build, end to end.",
-      "Teaching classes in Computer Engineering.",
-      "Automating processes with AI when a project calls for it.",
-    ],
     ctaTitle: "Let's build something",
-    ctaText:
-      "Open to work, freelance and collaborations. Tell me what you have in mind and I will answer.",
     ctaEmail: "Write to me",
     ctaWhatsapp: "WhatsApp",
     ctaCv: "Download CV",
-    footer: "Made with a lot of <3 and caffeine.",
   },
   es: {
-    label: "Dev · Diseño · Educación",
-    name: "Marcos Velaquez Vela",
-    bio: "Desarrollador fullstack, diseñador gráfico y educador. Construyo para web, mobile y desktop, diseño lo que construyo, y enseño lo que sé.",
-    workTitle: "Manifiesto",
-    workItems: ["CONSTRUYO COSAS REALES", "DISEÑO CÓMO SE SIENTEN", "Y ENSEÑO LO QUE SÉ"],
-    aboutTitle: "Sobre mí",
-    aboutText:
-      "Hola, soy Marko. Desarrollador fullstack de Bolivia — construyo cosas reales para web, mobile y desktop, y me obsesiona que cada interfaz se sienta viva. También vengo del diseño gráfico, así que la parte visual la resuelvo de punta a punta. Y enseño: he dado varias clases en Ingeniería Informática, y explicar algo te obliga a entenderlo de verdad. Cuando el proyecto lo pide, también automatizo procesos con IA.",
-    linksTitle: "Contacto",
-    github: "GitHub",
-    youtube: "YouTube",
-    email: "Email",
-    whatsapp: "WhatsApp",
+    bio: "Desde Bolivia, diseño y desarrollo webs y apps para empresas e instituciones.",
     projectsTitle: "Proyectos",
     projects: [
       {
@@ -101,7 +67,7 @@ export const copy = {
         logo: "/projects/informatica/logo.png",
         tags: ["Expo", "React Native", "TypeScript", "Firebase"],
         status: "Publicada en Google Play",
-        text: "App móvil para estudiantes de Ingeniería Informática de la UMSS, con más de mil usuarios. El material de estudio vive ordenado por materia y sección — apuntes, diapositivas, exámenes pasados, clases grabadas — para que nadie tenga que volver a bucear en un grupo de WhatsApp. Los estudiantes suben documentos, imágenes, videos y PDFs, comentan y reaccionan, y reciben una notificación cuando llega algo nuevo a una materia que siguen. Login con Google, tema claro y oscuro, y un panel de administración para gestionar materias, docentes y moderar denuncias.",
+        text: "Los estudiantes de la UMSS pueden buscar y compartir apuntes, exámenes y videos por materia.",
         url: "https://play.google.com/store/apps/details?id=com.informatica.app",
         cta: "Descargar en Google Play",
         siteUrl: "https://informatica.art",
@@ -138,19 +104,9 @@ export const copy = {
         ],
       },
     ],
-    nowTitle: "Ahora mismo",
-    nowItems: [
-      "Construyendo para web, mobile y desktop — y subiéndolo a producción.",
-      "Diseñando cada interfaz que construyo, de punta a punta.",
-      "Dando clases en Ingeniería Informática.",
-      "Automatizando procesos con IA cuando el proyecto lo pide.",
-    ],
     ctaTitle: "Construyamos algo",
-    ctaText:
-      "Abierto a trabajo, freelance y colaboraciones. Contame qué tenés en mente y te respondo.",
     ctaEmail: "Escribime",
     ctaWhatsapp: "WhatsApp",
     ctaCv: "Descargar CV",
-    footer: "Hecho con mucho <3 y cafeina.",
   },
 } as const;

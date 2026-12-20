@@ -1,0 +1,229 @@
+.cover {
+  overflow: clip;
+}
+.orbit {
+  position: absolute;
+  width: 104%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.orbit canvas,
+.orbit-line {
+  position: absolute;
+  width: 100%;
+  height: auto;
+}
+.orbit canvas {
+  width: 82%;
+}
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cover .cover-link svg {
+  color: var(--accent);
+  stroke-width: 1.8;
+}
+.cover .cover-link:hover svg {
+  translate: 10% 10%;
+}
+.kinetic {
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: inset(-0.12em -0.18em -0.22em -0.12em);
+}
+.kinetic > span {
+  display: inline-block;
+}
+.folio-index .folio-castor {
+  width: 1.35em;
+  height: 1.35em;
+  object-fit: contain;
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  transform: translateY(20%) rotate(12deg) scale(0.6);
+}
+.is-current .folio-castor {
+  opacity: 1;
+  transform: none;
+}
+.folio-index .folio-row:has(.folio-castor) {
+  padding-right: 1.6em;
+}
+.spindle {
+  overflow: visible;
+  color: var(--accent);
+  width: 77%;
+  height: auto;
+  margin: 2vw 0 0 5%;
+}
+.spindle ellipse {
+  transform: rotate(var(--phase));
+}
+.services:has(details:nth-child(2):is([open], :hover, :focus-within)) {
+  --spin: 60deg;
+}
+.services:has(details:nth-child(3):is([open], :hover, :focus-within)) {
+  --spin: 120deg;
+}
+.services:has(details:nth-child(4):is([open], :hover, :focus-within)) {
+  --spin: 180deg;
+}
+.services:has(details:nth-child(5):is([open], :hover, :focus-within)) {
+  --spin: 240deg;
+}
+.services:has(details:nth-child(6):is([open], :hover, :focus-within)) {
+  --spin: 300deg;
+}
+.js-cta {
+  --fg: #080808;
+  --bg: var(--accent);
+  --border: #080808;
+  background: transparent;
+  color: var(--fg);
+  border: none;
+}
+.curtain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+.curtain span {
+  flex: 1;
+  background: var(--accent);
+  transform-origin: center top;
+  margin-right: -1px;
+}
+.js-cta .js-cta-action {
+  transition-property: color, background-color, border-color;
+}
+.js-cta .js-cta-action:first-child {
+  color: white;
+  background: #080808;
+}
+.js-cta .js-cta-action:hover {
+  background: white;
+  color: black;
+}
+@media (max-width: 820px) {
+  .spindle {
+    display: none;
+  }
+  .folio-index .folio-castor {
+    display: none;
+  }
+  .folio-index .folio-row:has(.folio-castor) {
+    padding-right: var(--edge);
+  }
+}
+@media (max-width: 820px) and (orientation: portrait) {
+  .cover-art {
+    width: 57vw;
+    top: 42vw;
+    right: 1.5vw;
+  }
+  .cover .js-bio {
+    margin-top: 36vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit canvas {
+    animation: grow-disc 1.2s cubic-bezier(0.18, 0.85, 0.18, 1) both;
+  }
+  .orbit-line {
+    animation: orbit-in 1.35s cubic-bezier(0.18, 0.85, 0.18, 1) both;
+  }
+  .spark {
+    animation: pulse-star 3s ease-in-out infinite alternate;
+  }
+  .spark:last-child {
+    animation-delay: -2s;
+  }
+  .spindle ellipse {
+    rotate: var(--spin, 0deg);
+    transition: rotate 0.85s cubic-bezier(0.2, 0.74, 0.2, 1);
+    animation: spin-lines 14s linear infinite;
+  }
+  .services summary {
+    transition: padding-left 0.35s cubic-bezier(0.2, 0.74, 0.2, 1);
+  }
+  .services summary:is(:hover, :focus-visible) {
+    padding-left: 1.15vw;
+  }
+  .folio-index .folio-castor {
+    transition:
+      transform 0.56s cubic-bezier(0.14, 1.7, 0.36, 1),
+      opacity 0.22s;
+  }
+  .folio-caption {
+    animation: line-in 0.44s cubic-bezier(0.18, 0.85, 0.18, 1);
+  }
+  .folio-view[open] {
+    animation: open-view 0.45s cubic-bezier(0.22, 0.9, 0.23, 1);
+  }
+  .folio-view[open]::backdrop {
+    animation: veil 0.28s ease-out;
+  }
+  .mast-projects svg {
+    transition: transform 0.36s cubic-bezier(0.18, 0.85, 0.18, 1);
+  }
+  .mast-projects:hover svg {
+    transform: rotate(-90deg);
+  }
+  @keyframes grow-disc {
+    from {
+      transform: scale(0.08) rotate(-60deg);
+      opacity: 0;
+    }
+  }
+  @keyframes orbit-in {
+    from {
+      transform: rotate(-84deg) scale(0.5);
+      opacity: 0;
+    }
+  }
+  @keyframes pulse-star {
+    to {
+      transform: rotate(90deg) scale(0.65);
+    }
+  }
+  @keyframes spin-lines {
+    to {
+      transform: rotate(calc(var(--phase) + 360deg));
+    }
+  }
+  @keyframes open-view {
+    from {
+      opacity: 0;
+      transform: translateY(6vh) scale(0.94);
+    }
+  }
+  @keyframes veil {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 820px) {
+  @supports (animation-timeline: view()) {
+    .folio-index .folio-film {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes unfold {
+      from {
+        clip-path: inset(0 9% 0 9%);
+        transform: scale(0.94);
+      }
+      to {
+        clip-path: inset(0);
+        transform: scale(1);
+      }
+    }
+  }
+}

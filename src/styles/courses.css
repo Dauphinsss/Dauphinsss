@@ -26,7 +26,7 @@
 .course {
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: 19vw 1fr auto;
+  grid-template-columns: 15vw 1fr auto;
   align-items: center;
   grid-template-areas: "logo date action" "logo name action" "logo text action";
   column-gap: 3.2vw;
@@ -38,13 +38,13 @@
   place-items: center;
   align-self: stretch;
   overflow: hidden;
-  min-height: 18vw;
+  min-height: 13vw;
 }
 .course-cub {
   background: #edf1f7;
 }
 .course-cub img {
-  width: 72%;
+  width: 68%;
   clip-path: ellipse(48.6% 48% at 49.7% 49.3%);
 }
 .course-vuela {
@@ -56,22 +56,22 @@
 .course-meta {
   grid-area: date;
   align-self: end;
-  padding: 2vw 0 0.8vw;
+  padding: 1.6vw 0 0.65vw;
 }
 .course h3 {
   grid-area: name;
-  font: 530 max(2rem, 3.35vw) / 1.04 var(--font-body);
+  font: 530 max(2rem, 3.1vw) / 1.04 var(--font-body);
   text-wrap: balance;
   letter-spacing: -0.052em;
 }
 .course p {
   grid-area: text;
   align-self: start;
-  font: 410 max(1rem, 1.32vw) / 1.42 var(--font-body);
+  font: 410 max(1rem, 1.4vw) / 1.42 var(--font-body);
   color: var(--muted);
   letter-spacing: -0.02em;
   max-width: 68ch;
-  padding: 1vw 0 2vw;
+  padding: 0.7vw 0 1.6vw;
   text-wrap: pretty;
 }
 .course a {
@@ -107,7 +107,7 @@
 }
 @media (max-width: 1020px) {
   .course {
-    grid-template-columns: 24vw 1fr;
+    grid-template-columns: 22vw 1fr;
     grid-template-areas: "logo date" "logo name" "logo text" "logo action";
   }
   .course-meta {
@@ -128,7 +128,7 @@
     padding-block: 2rem 1.2rem;
   }
   .courses h2 {
-    font-size: 15.9vw;
+    font-size: 15.2vw;
   }
   .course {
     grid-template-columns: 19vw 1fr;
@@ -163,5 +163,33 @@
   }
   .course a {
     margin-bottom: 0;
+  }
+}
+.course-umss {
+  background: #fff;
+}
+.course-umss img {
+  width: 62%;
+}
+.courses .teaching-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65em;
+}
+.teaching-count .pixel-word {
+  font-size: 2.1em;
+  line-height: 1;
+  color: var(--fg);
+}
+
+@media (max-width: 700px) {
+  .course-umss {
+    border: 1px solid #e4e6ea;
+  }
+  .course-umss img {
+    width: 74%;
+  }
+  .courses .teaching-count .pixel-word {
+    font-size: 1.5em;
   }
 }

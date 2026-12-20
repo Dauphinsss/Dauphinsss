@@ -1,5 +1,6 @@
 import { ArrowDownRight } from "lucide-react";
 import CatModel from "./CatModel";
+import Orbit from "./Orbit";
 
 type Props = { name: string; bio: string; projects: string };
 
@@ -15,6 +16,7 @@ export default function HeroSection({ name, bio, projects }: Props) {
         </span>
       </h1>
       <div className="cover-art">
+        <Orbit />
         <CatModel className="art-object" />
       </div>
       <p className="js-bio">{bio}</p>

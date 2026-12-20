@@ -1,8 +1,9 @@
-import type { CSSProperties } from "react";
 import { AppWindow, ChevronsUpDown, PanelsTopLeft } from "lucide-react";
+import type { CSSProperties } from "react";
 import { FaWindows } from "react-icons/fa6";
 import {
   SiAiohttp,
+  SiCloudflare,
   SiExpo,
   SiExpress,
   SiFlask,
@@ -19,6 +20,7 @@ import type { Lang } from "../../data/portfolioContent";
 
 // Multicolor marks from @iconify-json/logos (CC0, github.com/gilbarbara/logos).
 const logos = {
+  Cloudflare: { icon: SiCloudflare, light: "#e76e09", dark: "#f48120" },
   Astro: { file: "astro-icon", inverse: "astro-icon-dark" },
   GSAP: { file: "greensock-icon" },
   Firebase: { file: "firebase-icon" },

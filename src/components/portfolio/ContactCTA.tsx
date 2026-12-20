@@ -2,7 +2,6 @@ import { ArrowUpRight, Download, Mail, MessageCircle } from "lucide-react";
 
 type Props = {
   title: string;
-  text: string;
   labels: {
     email: string;
     whatsapp: string;
@@ -17,21 +16,21 @@ type Props = {
 const ACTION =
   "js-cta-action group inline-flex items-center gap-2 border border-[var(--border)] px-5 py-3 [font-family:var(--font-mono)] text-[0.86rem] transition duration-300 hover:-translate-y-px";
 
-export default function ContactCTA({ title, text, labels, email, whatsapp, cv }: Props) {
+export default function ContactCTA({ title, labels, email, whatsapp, cv }: Props) {
   return (
     <section className="js-cta relative mt-10 overflow-hidden border border-[var(--border)] bg-[var(--card)] px-8 py-10 max-[768px]:px-5 max-[768px]:py-8">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--fg)_30%,transparent)_1px,transparent_1.7px)] bg-[length:13px_13px] opacity-25" />
+      <div className="curtain" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, i) => (
+          <span key={String(i * 20)} />
+        ))}
+      </div>
 
       <div className="relative z-[2]">
         <h2>
           {title.slice(0, title.lastIndexOf(" "))}{" "}
           <span className="pixel-word">{title.slice(title.lastIndexOf(" ") + 1)}</span>
         </h2>
-        <p className="mt-4 mb-7 max-w-[54ch] text-[1.02rem] leading-[1.6] text-[color:var(--muted)] max-[768px]:text-[0.95rem]">
-          {text}
-        </p>
-
-        <div className="flex flex-wrap gap-3">
+        <div className="mt-7 flex flex-wrap gap-3">
           <a
             href={`mailto:${email}`}
             className={`${ACTION} border-[var(--fg)] bg-[var(--fg)] text-[color:var(--bg)]`}

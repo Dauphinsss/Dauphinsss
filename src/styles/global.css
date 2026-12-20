@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./wide.css";
 @import "./courses.css";
+@import "./overview.css";
+@import "./motion.css";
 
 @font-face {
   font-family: "Geist Variable";

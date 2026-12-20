@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SiGithub, SiYoutube } from "react-icons/si";
 import { copy, type Lang, profile, type ThemeMode } from "../../data/portfolioContent";
+import { animatePortfolio } from "./animatePortfolio";
 import ContactCTA from "./ContactCTA";
 import CoursesSection from "./CoursesSection";
 import HeroSection from "./HeroSection";
-import InfoCards from "./InfoCards";
-import NowSection from "./NowSection";
 import ProjectsSection from "./ProjectsSection";
 import ScrollProgress from "./ScrollProgress";
+import Services from "./Services";
 import TopBar from "./TopBar";
-import WorkShowcase from "./WorkShowcase";
 
 function detectLang(): Lang {
   const stored = localStorage.getItem("lang");
@@ -90,6 +90,7 @@ export default function PortfolioApp() {
     };
   }, [mounted]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: changing lang replaces the animated letter nodes.
   useEffect(() => {
     if (!mounted) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -103,58 +104,14 @@ export default function PortfolioApp() {
         if (cancelled || !mainRef.current) return;
         gsap.registerPlugin(ScrollTrigger);
         const ctx = gsap.context(() => {
-          // Below the fold: each block waits until it is actually scrolled to.
-          const reveal = (target: string, vars: gsap.TweenVars) => {
-            for (const el of gsap.utils.toArray<HTMLElement>(target)) {
-              gsap.from(el, {
-                ...vars,
-                clearProps: "all",
-                scrollTrigger: { trigger: el, start: "top 88%", once: true },
-              });
-            }
-          };
-
-          reveal(".course", { y: 20, opacity: 0, duration: 0.55, ease: "power3.out" });
-          reveal(".js-work", { y: 34, opacity: 0, duration: 0.7, ease: "power3.out" });
-          reveal(".js-cards .card", { y: 26, opacity: 0, duration: 0.6, ease: "power3.out" });
-          reveal(".js-cta", { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" });
-          reveal(".js-footer", { y: 10, opacity: 0, duration: 0.4 });
-
-          gsap.from(".js-now-line", {
-            yPercent: 115,
-            duration: 0.75,
-            stagger: 0.09,
-            ease: "power3.out",
-            clearProps: "all",
-            scrollTrigger: { trigger: ".js-now", start: "top 85%", once: true },
-          });
-
-          gsap.to(".art-object", {
-            yPercent: -4,
-            ease: "none",
-            scrollTrigger: { trigger: ".js-hero", start: "top top", end: "bottom top", scrub: 0.6 },
-          });
-
-          gsap.from(".js-cta-action", {
-            y: 12,
-            opacity: 0,
-            duration: 0.45,
-            stagger: 0.08,
-            ease: "power2.out",
-            clearProps: "all",
-            scrollTrigger: { trigger: ".js-cta", start: "top 78%", once: true },
-          });
-
-          gsap.from(".js-link", {
-            x: -10,
-            opacity: 0,
-            duration: 0.4,
-            stagger: 0.06,
-            clearProps: "all",
-            scrollTrigger: { trigger: ".js-cards", start: "top 80%", once: true },
-          });
+          animatePortfolio(gsap);
         }, mainRef);
-        cleanup = () => ctx.revert();
+        const ro = new ResizeObserver(() => ScrollTrigger.refresh());
+        ro.observe(mainRef.current);
+        cleanup = () => {
+          ro.disconnect();
+          ctx.revert();
+        };
       },
     );
 
@@ -162,11 +119,16 @@ export default function PortfolioApp() {
       cancelled = true;
       cleanup();
     };
-  }, [mounted]);
+  }, [mounted, lang]);
 
   useEffect(() => {
-    const section = location.hash.slice(1);
-    if (!mounted || !["proyectos", "cursos"].includes(section)) return;
+    const section =
+      location.hash === "#cursos"
+        ? "trayectoria"
+        : location.hash === "#resultados"
+          ? "proyectos"
+          : location.hash.slice(1);
+    if (!mounted || !["proyectos", "trayectoria", "servicios"].includes(section)) return;
     let active = true;
     document.fonts.ready.then(() => {
       if (active) document.getElementById(section)?.scrollIntoView();
@@ -185,7 +147,6 @@ export default function PortfolioApp() {
       <main className="site" ref={mainRef}>
         <TopBar
           handle={profile.handle}
-          label={dictionary.label}
           lang={lang}
           theme={theme}
           onToggleLang={toggleLang}
@@ -196,27 +157,12 @@ export default function PortfolioApp() {
 
         <ProjectsSection title={dictionary.projectsTitle} items={dictionary.projects} lang={lang} />
 
+        <Services lang={lang} />
+
         <CoursesSection lang={lang} />
-
-        <WorkShowcase title={dictionary.workTitle} items={dictionary.workItems} />
-
-        <InfoCards
-          aboutTitle={dictionary.aboutTitle}
-          aboutText={dictionary.aboutText}
-          linksTitle={dictionary.linksTitle}
-          labels={{
-            github: dictionary.github,
-            youtube: dictionary.youtube,
-            email: dictionary.email,
-            whatsapp: dictionary.whatsapp,
-          }}
-        />
-
-        <NowSection title={dictionary.nowTitle} items={dictionary.nowItems} />
 
         <ContactCTA
           title={dictionary.ctaTitle}
-          text={dictionary.ctaText}
           labels={{
             email: dictionary.ctaEmail,
             whatsapp: dictionary.ctaWhatsapp,
@@ -227,8 +173,14 @@ export default function PortfolioApp() {
           cv={profile.cv}
         />
 
-        <footer className="js-footer mt-8 border-t border-[var(--border)] pt-4 [font-family:var(--font-mono)] text-sm text-[color:var(--muted)]">
-          {dictionary.footer}
+        <footer className="js-footer">
+          <span>© {profile.name}</span>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            <SiGithub aria-hidden="true" /> GitHub
+          </a>
+          <a href={profile.youtube} target="_blank" rel="noreferrer">
+            <SiYoutube aria-hidden="true" color="#ff0033" /> YouTube
+          </a>
         </footer>
       </main>
     </>

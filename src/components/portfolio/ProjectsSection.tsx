@@ -1,11 +1,14 @@
-import { ArrowUpRight, ArrowLeft, ArrowRight, Pause, Play, Maximize2, X } from "lucide-react";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Pause, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Lang } from "../../data/portfolioContent";
 import { visualProjects } from "../../data/visualProjects";
-import ProjectStack, { type Technology } from "./ProjectStack";
-import { AnimatePresence, motion, useReducedMotion, useIsPresent } from "framer-motion";
+import BebrasResults from "./BebrasResults";
+import DownloadLink from "./DownloadLink";
 import FlowerMark from "./FlowerMark";
+import KineticTitle from "./KineticTitle";
+import ProjectStack, { type Technology } from "./ProjectStack";
 import "../../styles/gallery.css";
 
 type Photo = { src: string; alt: string };
@@ -37,7 +40,6 @@ const words = {
     next: "Siguiente",
     prev: "Anterior",
     open: "Ampliar",
-    reel: "Ver reel",
     media: "Video",
     go: "Visitar",
     more: "Ver proyecto",
@@ -53,7 +55,6 @@ const words = {
     next: "Next",
     prev: "Previous",
     open: "Expand",
-    reel: "Play reel",
     media: "Video",
     go: "Visit",
     more: "View project",
@@ -63,6 +64,8 @@ const words = {
     game: "Demo game",
   },
 };
+const featuredOrder = ["informatica", "bebras", "zaha", "valle", "slash"];
+
 function catalog(lang: Lang, mobile: Mobile) {
   const t = words[lang];
   const list: Work[] = visualProjects.map((p) => ({
@@ -74,11 +77,11 @@ function catalog(lang: Lang, mobile: Mobile) {
     video: p.video,
     label: p.group.includes("desktop") && p.video !== "audio" ? t.game : t.tour,
     shots: p.shots.map((id, i) => ({
-      src: base + id + ".jpg",
+      src: base.concat(id, ".jpg"),
       alt: `${p.name} · ${t.stills} ${i + 1}`,
     })),
   }));
-  list.splice(3, 0, {
+  list.unshift({
     name: mobile.name,
     tech: mobile.tags,
     url: mobile.url,
@@ -192,15 +195,25 @@ function Film({ work, lang, preview, open, onScreen = false, select }: FilmProps
     </div>
   );
 }
-function Viewer({ work, lang, close }: { work: Work | null; lang: Lang; close: () => void }) {
+function Viewer({
+  work,
+  lang,
+  close,
+  switchProject,
+}: {
+  work: Work;
+  lang: Lang;
+  close: () => void;
+  switchProject: (video: string) => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const [page, setPage] = useState(0);
   const t = words[lang];
-  const count = (work?.shots.length ?? 0) + 1;
+  const count = work.shots.length + 1;
   const step = (inc: number) => setPage((prev) => (prev + inc + count) % count);
   const start = useRef<[number, number] | null>(null);
-  const photo = work?.shots[page - 1];
-  const name = work?.name ?? "Dauphinsss / Reel";
+  const photo = work.shots[page - 1];
+  const name = work.name;
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -257,7 +270,7 @@ function Viewer({ work, lang, close }: { work: Work | null; lang: Lang; close: (
             </a>
           ) : (
             <video
-              src={base + (work?.video ?? "reel") + ".mp4"}
+              src={base.concat(work.video, ".mp4")}
               autoPlay
               muted
               loop
@@ -267,46 +280,65 @@ function Viewer({ work, lang, close }: { work: Work | null; lang: Lang; close: (
             />
           )}
         </div>
-        {work && (
-          <>
-            <div className="project-tools">
-              <div className="project-tabs">
-                <button type="button" aria-pressed={!photo} onClick={() => setPage(0)}>
-                  {t.media}
-                </button>
-                <button type="button" aria-pressed={!!photo} onClick={() => setPage(1)}>
-                  {t.stills}
-                </button>
-              </div>
-              <div className="project-step">
-                <button type="button" aria-label={t.prev} onClick={() => step(-1)}>
-                  <ArrowLeft size={18} />
-                </button>
-                <span aria-live="polite">
-                  {num(page + 1)} / {num(count)}
-                </span>
-                <button type="button" aria-label={t.next} onClick={() => step(1)}>
-                  <ArrowRight size={18} />
-                </button>
-              </div>
-            </div>
-            <ProjectStack items={work.tech} lang={lang} />
-            <p>{work.text}</p>
-            <footer>
-              <span>{work.label}</span>
-              {work.url && (
-                <a href={work.url} target="_blank" rel="noreferrer">
-                  {work.video === "informatica"
-                    ? "Google Play"
-                    : work.url.includes("github")
-                      ? "GitHub"
-                      : t.go}{" "}
-                  <ArrowUpRight size={14} />
-                </a>
-              )}
-            </footer>
-          </>
-        )}
+        <div className="project-tools">
+          <div className="project-tabs">
+            <button type="button" aria-pressed={!photo} onClick={() => setPage(0)}>
+              {t.media}
+            </button>
+            <button type="button" aria-pressed={!!photo} onClick={() => setPage(1)}>
+              {t.stills}
+            </button>
+          </div>
+          <div className="project-step">
+            <button type="button" aria-label={t.prev} onClick={() => step(-1)}>
+              <ArrowLeft size={18} />
+            </button>
+            <span aria-live="polite">
+              {num(page + 1)} / {num(count)}
+            </span>
+            <button type="button" aria-label={t.next} onClick={() => step(1)}>
+              <ArrowRight size={18} />
+            </button>
+          </div>
+        </div>
+        <ProjectStack items={work.tech} lang={lang} />
+        <BebrasResults video={work.video} lang={lang} />
+        <p>{work.text}</p>
+        <footer>
+          <span>
+            {work.video === "bebras" || work.video === "contest"
+              ? lang === "es"
+                ? "Primera edición nacional · Noviembre 2026"
+                : "First national edition · November 2026"
+              : work.label}
+          </span>
+          {(work.video === "bebras" || work.video === "contest") && (
+            <button
+              type="button"
+              className="related-bebras"
+              onClick={() => switchProject(work.video === "bebras" ? "contest" : "bebras")}
+            >
+              {work.video === "bebras"
+                ? lang === "es"
+                  ? "Ver plataforma del desafío"
+                  : "View contest platform"
+                : lang === "es"
+                  ? "Ver sitio del concurso"
+                  : "View competition site"}{" "}
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          )}
+          {work.url && (
+            <a href={work.url} target="_blank" rel="noreferrer">
+              {work.video === "informatica"
+                ? "Google Play"
+                : work.url.includes("github")
+                  ? "GitHub"
+                  : t.go}{" "}
+              <ArrowUpRight size={14} />
+            </a>
+          )}
+        </footer>
       </div>
     </dialog>,
     document.body,
@@ -322,14 +354,20 @@ export default function ProjectsSection({
   items: readonly Mobile[];
   lang: Lang;
 }) {
-  const works = catalog(lang, items[0]);
+  const all = catalog(lang, items[0]);
+  const [archive, setArchive] = useState(false);
+  const featured = all
+    .filter((w) => featuredOrder.includes(w.video))
+    .sort((a, b) => featuredOrder.indexOf(a.video) - featuredOrder.indexOf(b.video));
+  const other = all.filter((w) => !featuredOrder.includes(w.video));
+  const works = archive ? other : featured;
   const [selected, setSelected] = useState(0);
-  const [modal, setModal] = useState<number | null>(null);
+  const [modal, setModal] = useState<string | null>(null);
+  const modalWork = all.find((work) => work.video === modal);
   const [narrow, setNarrow] = useState(false);
   const list = useRef<HTMLDivElement>(null);
   const current = works[selected];
   const reduceMotion = useReducedMotion();
-  const t = words[lang];
   useEffect(() => {
     const media = window.matchMedia("(max-width: 820px)");
     const update = () => setNarrow(media.matches);
@@ -378,22 +416,41 @@ export default function ProjectsSection({
     <section id="proyectos" className="folio" aria-label={title}>
       <header className="folio-heading">
         <h2>
-          {title}
-          <sup>({works.length})</sup>
+          <KineticTitle>{title}</KineticTitle>
+          <sup>({all.length})</sup>
         </h2>
-        <button type="button" className="reel-open" onClick={() => setModal(-1)}>
-          <span>
-            <Play size={15} fill="currentColor" />
-          </span>
-          {t.reel}
-          <small>00:25</small>
-        </button>
+        <fieldset className="project-filter" aria-label={title}>
+          <button
+            type="button"
+            aria-pressed={!archive}
+            onClick={() => {
+              if (archive) {
+                setSelected(0);
+                setArchive(false);
+              }
+            }}
+          >
+            {lang === "es" ? "Destacados" : "Featured"} <span>{num(featured.length)}</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={archive}
+            onClick={() => {
+              if (!archive) {
+                setSelected(0);
+                setArchive(true);
+              }
+            }}
+          >
+            {lang === "es" ? "Archivo" : "Archive"} <span>{num(other.length)}</span>
+          </button>
+        </fieldset>
       </header>
       <div className="folio-layout">
         {!narrow && (
           <div className="folio-stage">
             <div className="folio-caption" key={current.video}>
-              <button type="button" onClick={() => setModal(selected)}>
+              <button type="button" onClick={() => setModal(current.video)}>
                 {current.name}
                 <ArrowUpRight size={21} />
               </button>
@@ -404,17 +461,17 @@ export default function ProjectsSection({
                 <motion.div
                   className="preview-layer"
                   key={current.video}
-                  initial={reduceMotion ? false : { opacity: 0, scale: 1.035 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 0.75, 0.23, 1] }}
+                  initial={reduceMotion ? false : { clipPath: "inset(100% 0 0 0)", scale: 1.1 }}
+                  animate={{ clipPath: "inset(0% 0 0 0)", scale: 1 }}
+                  exit={{ scale: 0.96, y: "-8%" }}
+                  transition={{ duration: reduceMotion ? 0 : 0.54, ease: [0.76, 0, 0.18, 1] }}
                 >
                   <Film
                     work={current}
                     lang={lang}
                     preview
                     onScreen={modal !== null}
-                    open={() => setModal(selected)}
+                    open={() => setModal(current.video)}
                   />
                 </motion.div>
               </AnimatePresence>
@@ -431,7 +488,7 @@ export default function ProjectsSection({
                   preview={selected === i}
                   select={() => setSelected(i)}
                   onScreen={modal !== null}
-                  open={() => setModal(i)}
+                  open={() => setModal(w.video)}
                 />
               )}
               <h3>
@@ -444,21 +501,40 @@ export default function ProjectsSection({
                   onFocus={() => {
                     if (!narrow) setSelected(i);
                   }}
-                  onClick={() => setModal(i)}
+                  onClick={() => setModal(w.video)}
                 >
                   <span className="folio-num">{num(i + 1)}</span>
                   <span className="folio-name">{w.name}</span>
-                  <FlowerMark size={26} className="folio-flower" />
+                  {w.video === "bebras" || w.video === "contest" ? (
+                    <img
+                      className="folio-castor"
+                      src={base.concat(w.video === "bebras" ? "cochabamba.webp" : "la-paz.webp")}
+                      alt=""
+                      width="64"
+                      height="64"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <FlowerMark size={26} className="folio-flower" />
+                  )}
                   <ArrowUpRight size={22} className="folio-up" />
                 </button>
               </h3>
               {narrow && <ProjectStack items={w.tech} lang={lang} />}
+              {w.video === "informatica" && <DownloadLink url={w.url} lang={lang} />}
+              <BebrasResults video={w.video} lang={lang} compact />
             </article>
           ))}
         </div>
       </div>
-      {modal !== null && (
-        <Viewer lang={lang} work={modal < 0 ? null : works[modal]} close={() => setModal(null)} />
+      {modalWork && (
+        <Viewer
+          key={modalWork.video}
+          lang={lang}
+          work={modalWork}
+          switchProject={setModal}
+          close={() => setModal(null)}
+        />
       )}
     </section>
   );
