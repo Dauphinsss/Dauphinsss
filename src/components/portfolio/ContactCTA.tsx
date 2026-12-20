@@ -18,7 +18,10 @@ const ACTION =
 
 export default function ContactCTA({ title, labels, email, whatsapp, cv }: Props) {
   return (
-    <section className="js-cta relative mt-10 overflow-hidden border border-[var(--border)] bg-[var(--card)] px-8 py-10 max-[768px]:px-5 max-[768px]:py-8">
+    <section
+      id="contacto"
+      className="js-cta relative mt-10 overflow-hidden border border-[var(--border)] bg-[var(--card)] px-8 py-10 max-[768px]:px-5 max-[768px]:py-8"
+    >
       <div className="curtain" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => (
           <span key={String(i * 20)} />

@@ -1,0 +1,314 @@
+.mast .menu-toggle {
+  display: none;
+}
+.mobile-menu {
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  border: 0;
+  overscroll-behavior: contain;
+}
+html:has(.mobile-menu[open]) {
+  overflow: hidden;
+}
+.mobile-menu::backdrop {
+  background: transparent;
+}
+.mobile-menu[open] {
+  display: flex;
+}
+.menu-head,
+.mobile-menu footer,
+.mobile-menu footer a,
+.mobile-menu nav a,
+.menu-head button {
+  display: flex;
+  align-items: center;
+}
+.menu-head {
+  padding-inline: var(--edge);
+  min-height: var(--mast);
+  border-bottom: 1px solid var(--border);
+}
+.menu-head .mast-brand {
+  margin-right: auto;
+}
+.menu-head button {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font: 520 0.9rem var(--font-mono);
+  cursor: pointer;
+}
+.menu-toggle {
+  background: var(--accent);
+  color: #090909;
+  border-radius: 50%;
+  flex-direction: column;
+  gap: 5px;
+  margin-left: 0.25rem;
+}
+.menu-toggle span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  background: #090909;
+}
+.menu-head .menu-toggle span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.menu-head .menu-toggle span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+.mobile-menu nav {
+  margin: clamp(12px, 5dvh, 54px) var(--edge) 0;
+}
+.mobile-menu nav a {
+  border-bottom: 1px solid var(--border);
+  min-height: clamp(55px, 10.8dvh, 130px);
+  gap: 0.32em;
+  font: 540 min(12.8vw, 7.8dvh) / 1.05 var(--font-body);
+  letter-spacing: -0.056em;
+  padding-block: 0.15em;
+}
+.menu-num {
+  color: var(--muted);
+  font: 400 0.34em / 1 var(--square);
+  letter-spacing: -0.015em;
+  margin-right: 0.26em;
+}
+.mobile-menu nav svg {
+  width: 0.76em;
+  height: 0.76em;
+  margin-left: auto;
+  stroke-width: 1.25;
+}
+.mobile-menu nav a[aria-current] :is(.menu-num, svg),
+.mobile-menu nav a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.menu-art {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  overflow: clip;
+}
+.menu-art svg {
+  width: 116%;
+  grid-area: 1 / 1;
+  height: min(19dvh, 31vw);
+  max-height: 100%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.mobile-menu footer {
+  padding: 1rem var(--edge) max(1rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  justify-content: space-between;
+}
+.mobile-menu footer a {
+  font: 440 1.16rem / 1 var(--square);
+  gap: 0.4em;
+  min-height: 44px;
+}
+.mobile-menu footer a svg:last-child {
+  width: 1em;
+}
+@media (max-width: 820px) {
+  .mast .mast-projects {
+    display: none;
+  }
+  .mast nav {
+    gap: 0;
+  }
+  .mast .menu-toggle {
+    display: flex;
+  }
+  .mast nav .js-control,
+  .mast .menu-toggle {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    margin-right: 0;
+  }
+  .mast .music-credits {
+    right: -3rem;
+    width: min(290px, calc(100vw - var(--edge) * 2));
+  }
+  .mast-brand {
+    font-size: clamp(14px, 4.1vw, 21px);
+    gap: 0.42em;
+  }
+  .mast-brand .js-flower {
+    width: 25px;
+    height: 25px;
+  }
+  .mast .menu-toggle:hover {
+    color: #090909;
+  }
+  .mast nav .js-control svg {
+    width: 20px;
+    height: 20px;
+  }
+  .mast .lang-switch {
+    font-size: 0.88rem;
+  }
+}
+@media (max-width: 360px) {
+  .mast .js-handle {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+@media (max-height: 495px) {
+  .menu-art {
+    display: none;
+  }
+  .mobile-menu nav {
+    margin-block: 0 auto;
+  }
+  .mobile-menu nav a {
+    font-size: min(10.4vw, 7dvh);
+    min-height: 48px;
+  }
+  .mobile-menu footer {
+    padding-block: 4px;
+  }
+  .mobile-menu .menu-head {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.32s cubic-bezier(0.65, 0, 0.35, 1),
+      display 0.32s allow-discrete,
+      overlay 0.32s allow-discrete;
+  }
+  .mobile-menu[open] {
+    clip-path: inset(0);
+    transition-duration: 0.48s;
+  }
+  @starting-style {
+    .mobile-menu[open] {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+  .mobile-menu[open] nav a {
+    animation: menu-reveal 0.56s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .mobile-menu[open] .menu-current {
+    animation: orbit-in 1s cubic-bezier(0.22, 0.72, 0.25, 1) both;
+  }
+  .menu-art svg {
+    animation: menu-ripple 6s ease-in-out infinite alternate;
+  }
+  .menu-head .menu-toggle {
+    animation: menu-turn 0.52s cubic-bezier(0.22, 0.7, 0.35, 1);
+  }
+  @keyframes menu-turn {
+    from {
+      rotate: -135deg;
+    }
+  }
+  .menu-toggle:hover span {
+    width: 25px;
+  }
+  .menu-toggle span {
+    transition: width 0.25s ease;
+  }
+  .theme-switch svg {
+    animation: icon-in 0.45s cubic-bezier(0.25, 0.8, 0.35, 1);
+  }
+  .lang-switch span {
+    animation: label-in 0.35s ease-out;
+  }
+  @keyframes menu-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(35%);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(0);
+    }
+  }
+  @keyframes menu-ripple {
+    from {
+      transform: translateX(-4%) scaleY(0.84);
+    }
+    to {
+      transform: translateX(1%) scaleY(1.08);
+    }
+  }
+  @keyframes icon-in {
+    from {
+      transform: rotate(-80deg) scale(0.6);
+    }
+  }
+  @keyframes label-in {
+    from {
+      transform: translateY(0.45em);
+      opacity: 0;
+    }
+  }
+  :root[data-switch]::view-transition-group(root) {
+    animation-duration: 0.42s;
+  }
+  :root[data-switch]::view-transition-old(root),
+  :root[data-switch]::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+  :root[data-switch="theme"]::view-transition-old(root) {
+    animation: none;
+  }
+  :root[data-switch="theme"]::view-transition-new(root) {
+    animation: theme-wipe 0.62s cubic-bezier(0.65, 0, 0.2, 1) both;
+  }
+  @keyframes theme-wipe {
+    from {
+      clip-path: circle(0 at var(--wipe-center));
+    }
+    to {
+      clip-path: circle(var(--wipe-radius) at var(--wipe-center));
+    }
+  }
+  :root[data-switch="language"]::view-transition-old(root) {
+    animation: language-out 0.32s ease-in both;
+  }
+  :root[data-switch="language"]::view-transition-new(root) {
+    animation: language-in 0.4s cubic-bezier(0.22, 0.7, 0.25, 1) both;
+  }
+  @keyframes language-out {
+    to {
+      transform: translateY(-14px);
+      opacity: 0;
+    }
+  }
+  @keyframes language-in {
+    from {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  }
+}

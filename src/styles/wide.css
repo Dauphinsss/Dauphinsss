@@ -251,57 +251,7 @@
     height: 2.45rem;
   }
 }
-@media (max-width: 560px) {
-  .mast-brand {
-    font-size: clamp(13px, 4vw, 20px);
-    gap: 0.32em;
-  }
-  .mast-projects {
-    font-size: 0.9rem;
-  }
-  .mast nav {
-    gap: 1.2vw;
-  }
-  .mast button {
-    min-width: 32px;
-  }
-  .mast nav button svg {
-    width: 19px;
-    height: 19px;
-  }
-}
-@media (max-width: 650px) {
-  .mast-projects svg {
-    display: none;
-  }
-  .mast-projects + .mast-projects {
-    margin-left: 0.55rem;
-  }
-}
-@media (max-width: 585px) {
-  .mast-brand .js-handle {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    overflow: hidden;
-  }
-  .mast-brand .js-flower {
-    width: 26px;
-    height: 26px;
-  }
-  .mast nav {
-    gap: 2vw;
-  }
-}
-@media (max-width: 365px) {
-  .mast nav {
-    gap: 0.28rem;
-  }
-  .mast button {
-    font-size: 0.81rem;
-  }
-}
+
 .js-cta {
   margin: 0;
   border-inline: 0;
@@ -369,17 +319,6 @@
 .mast-audio .music-bar {
   height: 0.72rem;
   width: 2px;
-}
-@media (max-width: 370px) {
-  .mast nav {
-    gap: 0.1rem;
-  }
-  .mast-brand {
-    font-size: 13px;
-  }
-  .mast-projects {
-    font-size: 0.82rem;
-  }
 }
 @media (min-width: 821px) and (max-aspect-ratio: 6 / 5) {
   .cover {

@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 const SONG_SRC = "/Home (Extended Version) - Undertale.mp3";
 const AUTHOR_URL = "https://www.youtube.com/@SiIvaGunner";
 
-export default function MusicWidget() {
+export default function MusicWidget({ lang }: { lang: "es" | "en" }) {
+  const es = lang === "es";
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isMuted, setIsMuted] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -78,7 +79,7 @@ export default function MusicWidget() {
           />
           <div className="min-w-0">
             <p className="[font-family:var(--font-mono)] text-[0.65rem] tracking-[0.08em] text-[color:var(--muted)] uppercase">
-              Now Playing
+              {es ? "Sonando ahora" : "Now Playing"}
             </p>
             <div className="song-marquee [font-family:var(--font-body)] text-xs leading-tight">
               <div className="song-marquee-track">
@@ -99,7 +100,7 @@ export default function MusicWidget() {
             type="button"
             onClick={() => setIsExpanded(false)}
             className="ml-1 cursor-pointer border border-[var(--border)] px-1.5 py-0.5 [font-family:var(--font-mono)] text-[0.62rem] text-[color:var(--muted)] transition hover:text-[color:var(--fg)]"
-            aria-label="Close music credits"
+            aria-label={es ? "Cerrar créditos" : "Close music credits"}
           >
             X
           </button>
@@ -112,8 +113,16 @@ export default function MusicWidget() {
           void toggleMute();
         }}
         className="js-control"
-        aria-label={isMuted ? "Unmute background music" : "Mute background music"}
-        title={isMuted ? "Unmute" : "Mute"}
+        aria-label={
+          es
+            ? isMuted
+              ? "Activar música"
+              : "Silenciar música"
+            : isMuted
+              ? "Unmute background music"
+              : "Mute background music"
+        }
+        title={es ? (isMuted ? "Activar música" : "Silenciar música") : isMuted ? "Unmute" : "Mute"}
       >
         <span className="flex items-end gap-[2px]">
           {[0, 1, 2, 3].map((index) => (

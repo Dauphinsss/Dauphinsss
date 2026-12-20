@@ -128,7 +128,8 @@ export default function PortfolioApp() {
         : location.hash === "#resultados"
           ? "proyectos"
           : location.hash.slice(1);
-    if (!mounted || !["proyectos", "trayectoria", "servicios"].includes(section)) return;
+    if (!mounted || !["proyectos", "trayectoria", "servicios", "contacto"].includes(section))
+      return;
     let active = true;
     document.fonts.ready.then(() => {
       if (active) document.getElementById(section)?.scrollIntoView();

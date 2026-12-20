@@ -3,6 +3,7 @@
 @import "./courses.css";
 @import "./overview.css";
 @import "./motion.css";
+@import "./navigation.css";
 
 @font-face {
   font-family: "Geist Variable";

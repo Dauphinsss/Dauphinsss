@@ -144,29 +144,7 @@
     flex-basis: 100%;
   }
 }
-@media (max-width: 585px) {
-  .mast nav {
-    gap: 1vw;
-  }
-  .mast-projects + .mast-projects {
-    margin-left: 0.35rem;
-  }
-}
-@media (max-width: 359px) {
-  .mast nav {
-    gap: 0;
-  }
-  .mast-projects {
-    font-size: 0.76rem;
-  }
-  .mast button {
-    min-width: 28px;
-  }
-  .mast-brand .js-flower {
-    width: 21px;
-    height: 21px;
-  }
-}
+
 .mast {
   transition: transform 0.37s cubic-bezier(0.22, 0.76, 0.28, 1);
 }
@@ -206,40 +184,12 @@
     min-height: 32px;
   }
 }
-@media (max-width: 360px) {
-  .mast-projects + .mast-projects {
-    margin-left: 0.28rem;
-  }
-}
 
 .js-footer a {
   display: inline-flex;
   align-items: center;
   gap: 0.42em;
 }
-@media (max-width: 395px) {
-  .mast nav {
-    gap: 0.05rem;
-  }
-  .mast-projects {
-    font-size: clamp(0.7rem, 3.55vw, 0.86rem);
-  }
-  .mast button {
-    min-width: 27px;
-  }
-  .mast-projects + .mast-projects {
-    margin-left: 0.4rem;
-  }
-}
-@media (max-width: 340px) {
-  .mast button {
-    min-width: 24px;
-  }
-  .mast-projects + .mast-projects {
-    margin-left: 0.23rem;
-  }
-}
-
 .bebras-highlight svg,
 .bebras-results svg {
   width: 1.23em;
