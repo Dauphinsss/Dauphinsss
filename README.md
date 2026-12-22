@@ -45,7 +45,7 @@ const marko = {
 
 ###  ·  P R O Y E C T O S  ·
 
-<sub>todo lo que vive en producción · <a href="https://dauphinsss.vercel.app">dauphinsss.vercel.app</a></sub>
+<sub>selección de proyectos · <a href="https://dauphinsss.vercel.app">dauphinsss.vercel.app</a></sub>
 
 </div>
 
@@ -67,14 +67,14 @@ Sitio oficial del concurso boliviano de pensamiento computacional, con un CMS pr
 </td>
 <td width="50%" valign="top">
 
-<a href="https://informatica.art"><img width="100%" src="assets/projects/informatica.png" alt="Informática UMSS"/></a>
+<a href="https://dauphinsss.vercel.app/projects/galeria/infoweb.mp4"><img width="100%" src="assets/projects/informatica.png" alt="Informática UMSS"/></a>
 
-#### ▸ Informática &nbsp;<sub>`dominio propio`</sub>
-Plataforma web de Ingeniería Informática — UMSS, desplegada en su propio dominio.
+#### ▸ Informática &nbsp;<sub>`UMSS`</sub>
+Una guía interactiva de la carrera y su malla curricular.
 
 <img src="https://img.shields.io/badge/Next.js-020202?style=flat-square&logo=nextdotjs&logoColor=white"/> <img src="https://img.shields.io/badge/TypeScript-020202?style=flat-square&logo=typescript&logoColor=white"/>
 
-[↗ informatica.art](https://informatica.art) · [Repo](https://github.com/Dauphinsss/informatica-web)
+[↗ Ver video](https://dauphinsss.vercel.app/projects/galeria/infoweb.mp4) · [Repo](https://github.com/Dauphinsss/informatica-web)
 
 </td>
 </tr>
@@ -157,6 +157,26 @@ Plataforma de la primera edición nacional. 1.866 estudiantes de 51 colegios com
 </td>
 </tr>
 </table>
+
+### Más proyectos
+
+| Proyecto | Código | Video |
+| --- | --- | --- |
+| BanexReintegra · simulación de reintegros QR | [Astro y NestJS](https://github.com/Dauphinsss/banexcoin-two) | [Recorrido](https://dauphinsss.vercel.app/projects/galeria/banex.mp4) |
+| Flux · lector de PDF | [Tauri y React](https://github.com/Dauphinsss/flux) | [Recorrido](https://dauphinsss.vercel.app/projects/galeria/flux.mp4) |
+| Airbnb Semantic · búsqueda multilingüe | [Next.js y SPARQL](https://github.com/Dauphinsss/airbnb-semantic) | [Montaje](https://dauphinsss.vercel.app/projects/galeria/semantic.mp4) |
+| EcoRecicla · reciclaje y recompensas | [Next.js](https://github.com/Dauphinsss/ecorecicla) | [Recorrido](https://dauphinsss.vercel.app/projects/galeria/eco.mp4) |
+| Informática Art · apuntes universitarios | [React Native](https://github.com/Dauphinsss/informatica-mobile) | [Montaje](https://dauphinsss.vercel.app/projects/galeria/informatica.mp4) |
+
+<details>
+<summary>Otros repositorios de desarrollo y análisis de datos</summary>
+
+- Redibo · Alquiler de vehículos en equipo · [Web](https://github.com/Dauphinsss/Redibo-Frontend) · [API](https://github.com/Dauphinsss/Redibo-Backend)
+- Pyson · Aprendizaje de Python · [Web](https://github.com/Dauphinsss/genfront) · [API](https://github.com/Dauphinsss/genback)
+- [EcoXchange](https://github.com/Dauphinsss/ecoxchange) · Trueque con créditos verdes
+- [Clasificación de noticias](https://github.com/Dauphinsss/ClasificacionDeNoticias) · Agrupación de textos en Python
+
+</details>
 
 <img src="https://raw.githubusercontent.com/Dauphinsss/Dauphinsss/output/github-contribution-grid-snake-dark.svg" width="100%" alt=""/>
 

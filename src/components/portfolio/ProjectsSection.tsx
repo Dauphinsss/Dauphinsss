@@ -75,7 +75,11 @@ function catalog(lang: Lang, mobile: Mobile) {
     style: p.style,
     text: p[lang],
     video: p.video,
-    label: p.group.includes("desktop") && p.video !== "audio" ? t.game : t.tour,
+    label: p.group.includes("montage")
+      ? t.montage
+      : p.group.includes("desktop") && p.video !== "audio"
+        ? t.game
+        : t.tour,
     shots: p.shots.map((id, i) => ({
       src: base.concat(id, ".jpg"),
       alt: `${p.name} · ${t.stills} ${i + 1}`,

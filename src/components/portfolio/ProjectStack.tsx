@@ -9,9 +9,11 @@ import {
   SiFlask,
   SiGoogleappsscript,
   SiJavascript,
+  SiNestjs,
   SiNextdotjs,
   SiPrisma,
   SiReact,
+  SiTauri,
   SiThreedotjs,
   SiTypescript,
   SiWebgl,
@@ -20,6 +22,8 @@ import type { Lang } from "../../data/portfolioContent";
 
 // Multicolor marks from @iconify-json/logos (CC0, github.com/gilbarbara/logos).
 const logos = {
+  Tauri: { icon: SiTauri, light: "#167e90", dark: "#24c8db" },
+  NestJS: { icon: SiNestjs, light: "#e0234e", dark: "#ff5078" },
   Cloudflare: { icon: SiCloudflare, light: "#e76e09", dark: "#f48120" },
   Astro: { file: "astro-icon", inverse: "astro-icon-dark" },
   GSAP: { file: "greensock-icon" },
