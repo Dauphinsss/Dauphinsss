@@ -34,9 +34,7 @@ function change(button: HTMLButtonElement, kind: "theme" | "language", update: (
     const rect = button.getBoundingClientRect();
     const x = rect.left + rect.width / 2,
       y = rect.top + rect.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     root.style.setProperty("--wipe-center", `${x}px ${y}px`);
-    root.style.setProperty("--wipe-radius", `${Math.ceil(radius)}px`);
   }
   root.dataset.switch = kind;
   const transition = document.startViewTransition(() => flushSync(update));

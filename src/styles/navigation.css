@@ -272,25 +272,29 @@ html:has(.mobile-menu[open]) {
       opacity: 0;
     }
   }
-  :root[data-switch]::view-transition-group(root) {
+  :root[data-switch="language"]::view-transition-group(root) {
     animation-duration: 0.42s;
   }
   :root[data-switch]::view-transition-old(root),
   :root[data-switch]::view-transition-new(root) {
     mix-blend-mode: normal;
   }
+  :root[data-switch="theme"]::view-transition-group(root),
   :root[data-switch="theme"]::view-transition-old(root) {
     animation: none;
   }
   :root[data-switch="theme"]::view-transition-new(root) {
-    animation: theme-wipe 0.62s cubic-bezier(0.65, 0, 0.2, 1) both;
+    animation: theme-wipe 0.66s cubic-bezier(0.46, 0.05, 0.3, 1) both;
   }
   @keyframes theme-wipe {
     from {
-      clip-path: circle(0 at var(--wipe-center));
+      clip-path: circle(0% at var(--wipe-center));
     }
-    to {
-      clip-path: circle(var(--wipe-radius) at var(--wipe-center));
+    /* A circle percentage uses the snapshot diagonal divided by sqrt(2).
+       150% clears all four corners even as mobile browser chrome moves. */
+    94%,
+    100% {
+      clip-path: circle(150% at var(--wipe-center));
     }
   }
   :root[data-switch="language"]::view-transition-old(root) {

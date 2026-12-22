@@ -55,14 +55,14 @@ const marko = {
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://bebras-bolivia.vercel.app"><img width="100%" src="assets/projects/bebras.png" alt="Bebras Bolivia"/></a>
+<a href="https://bebras.org.bo"><img width="100%" src="assets/projects/bebras.png" alt="Bebras Bolivia"/></a>
 
 #### ★ Bebras Bolivia &nbsp;<sub>`proyecto principal`</sub>
 Sitio oficial del concurso boliviano de pensamiento computacional, con un CMS propio para administrar todo el contenido.
 
 <img src="https://img.shields.io/badge/Astro-020202?style=flat-square&logo=astro&logoColor=white"/> <img src="https://img.shields.io/badge/React-020202?style=flat-square&logo=react&logoColor=white"/> <img src="https://img.shields.io/badge/Tailwind-020202?style=flat-square&logo=tailwindcss&logoColor=white"/> <img src="https://img.shields.io/badge/Bun-020202?style=flat-square&logo=bun&logoColor=white"/>
 
-[↗ Demo](https://bebras-bolivia.vercel.app) · [Repo](https://github.com/Dauphinsss/bebras-bolivia)
+[↗ Demo](https://bebras.org.bo) · [Repo](https://github.com/Dauphinsss/bebras-bolivia-web)
 
 </td>
 <td width="50%" valign="top">
@@ -121,12 +121,38 @@ Clon de Codeforces para programación competitiva, reconstruido con foco real en
 
 <a href="https://sansistore.vercel.app"><img width="100%" src="assets/projects/sansistore.png" alt="Sansistore"/></a>
 
-#### ▸ Sansistore
+#### ▸ SansiStore
 Tienda online de moda con catálogo, colecciones y carrito de compras.
 
 <img src="https://img.shields.io/badge/TypeScript-020202?style=flat-square&logo=typescript&logoColor=white"/>
 
 [↗ Demo](https://sansistore.vercel.app) · [Repo](https://github.com/Dauphinsss/sansistore)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<a href="https://dauphinsss.vercel.app/projects/galeria/slash.mp4"><img width="100%" src="public/projects/galeria/slash.jpg" alt="Slash"/></a>
+
+#### ▸ Slash
+Sitio de un estudio de software con una galería animada de proyectos.
+
+<img src="https://img.shields.io/badge/Next.js-020202?style=flat-square&logo=nextdotjs&logoColor=white"/> <img src="https://img.shields.io/badge/Three.js-020202?style=flat-square&logo=threedotjs&logoColor=white"/> <img src="https://img.shields.io/badge/GSAP-020202?style=flat-square&logo=gsap&logoColor=white"/>
+
+[↗ Ver video](https://dauphinsss.vercel.app/projects/galeria/slash.mp4)
+
+</td>
+<td width="50%" valign="top">
+
+<a href="https://dauphinsss.vercel.app/projects/galeria/contest.mp4"><img width="100%" src="public/projects/galeria/contest2.jpg" alt="Desafío Bebras"/></a>
+
+#### ▸ Desafío Bebras
+Plataforma de la primera edición nacional. 1.866 estudiantes de 51 colegios completaron el desafío.
+
+<img src="https://img.shields.io/badge/React-020202?style=flat-square&logo=react&logoColor=white"/> <img src="https://img.shields.io/badge/Prisma-020202?style=flat-square&logo=prisma&logoColor=white"/> <img src="https://img.shields.io/badge/Cloudflare-020202?style=flat-square&logo=cloudflare&logoColor=white"/>
+
+[↗ Ver video](https://dauphinsss.vercel.app/projects/galeria/contest.mp4) · [Repo](https://github.com/Dauphinsss/bebras-contest)
 
 </td>
 </tr>
