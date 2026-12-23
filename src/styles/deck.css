@@ -1,0 +1,204 @@
+/* Featured projects on phones. ProjectDeck.tsx writes --enter and --shrink. */
+@property --step-px {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.deck {
+  --step: clamp(38px, 7svh, max(54px, 8.8vw));
+  position: relative;
+}
+.deck-card {
+  --step-px: var(--step);
+  --enter: 1;
+  --shrink: 0;
+  --paper: #ededea;
+  --ink: #0a0a0a;
+  position: sticky;
+  top: calc(var(--i) * var(--step));
+  display: flex;
+  flex-direction: column;
+  /* All the pinned cards end on the same line, just above the next name. */
+  height: calc(100svh - (var(--i) + 1) * var(--step));
+  min-height: 21rem;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+.deck-card:last-child {
+  height: calc(100svh - var(--i) * var(--step));
+}
+:is(.deck-informatica, .deck-bebras, .deck-valle, .deck-slash) {
+  --ink: #0a0a0a;
+}
+.deck-informatica {
+  --paper: #b4c4fb;
+}
+.deck-bebras {
+  --paper: #f7af2e;
+}
+.deck-zaha {
+  --paper: #2b241e;
+  --ink: #f6e9d5;
+}
+.deck-valle {
+  --paper: #ecebe7;
+}
+.deck-slash {
+  --paper: #58c8f8;
+}
+.deck-card h3 {
+  flex: none;
+}
+.folio .deck-card h3 button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.16em var(--edge) 0.2em;
+  font: 560 min(12.4vw, 5.4rem) / 1 var(--font-body);
+  letter-spacing: -0.056em;
+  text-align: left;
+}
+.deck-card h3 span {
+  margin-left: -0.04em;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transform: scale(calc(1 - 0.36 * var(--shrink)));
+}
+.deck-card h3 svg {
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  stroke-width: 1.7;
+  transform-origin: 100% 0;
+  transform: scale(calc(1 - 0.36 * var(--shrink)));
+}
+.deck-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.deck .folio-film {
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  background: none;
+}
+.deck .folio-film.style-wide video {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  will-change: transform;
+}
+.deck .folio-film.style-phone video {
+  height: 100%;
+  max-height: none;
+  margin: auto;
+  border-radius: 1.1rem;
+  box-shadow: 0 0 0 5px #0b0b0d;
+  transform: translateY(calc((1 - var(--enter)) * 22%));
+}
+.deck .style-phone .film-open {
+  height: 108%;
+  padding: 0.8rem 0 0;
+}
+.deck .film-controls {
+  padding-inline: calc(var(--edge) - 12px);
+}
+.deck .style-phone .film-controls {
+  background: linear-gradient(transparent, #0a0a1599);
+}
+.fan {
+  --turn: 9deg;
+  position: absolute;
+  top: 2.4rem;
+  left: 50%;
+  width: auto;
+  height: 98%;
+  max-width: none;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 4px #0b0b0d;
+  transform-origin: 50% 90%;
+}
+.fan-left {
+  transform: translateX(calc(-50% - 36vw * var(--enter)))
+    rotate(calc(-1 * var(--turn) * var(--enter)));
+}
+.fan-right {
+  transform: translateX(calc(-50% + 36vw * var(--enter))) rotate(calc(var(--turn) * var(--enter)));
+}
+.dot-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.dot-reveal canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  color: var(--paper);
+}
+.deck-notes {
+  flex: none;
+  display: grid;
+  gap: 0.62rem;
+  padding: 0.85rem var(--edge) 0.95rem;
+}
+.deck-notes p {
+  font: 450 clamp(0.95rem, 4vw, 1.4rem) / 1.32 var(--font-body);
+  letter-spacing: -0.024em;
+  text-wrap: pretty;
+}
+.deck .deck-notes :is(.download-link, .bebras-highlight, .project-stack) {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  color: inherit;
+}
+.deck .deck-notes :is(.download-link, .bebras-highlight) {
+  font: 540 clamp(0.92rem, 3.75vw, 1.3rem) / 1.25 var(--font-body);
+}
+.deck .bebras-highlight svg {
+  color: inherit;
+}
+.deck .deck-notes .project-stack {
+  gap: 0.4em 0.82em;
+  font: 480 clamp(0.74rem, 3.3vw, 1.2rem) / 1.3 var(--font-body);
+}
+/* The cards keep their own paper in both themes, and so do the logos. */
+:root .deck .deck-card .project-stack svg {
+  color: var(--brand-light, currentColor);
+}
+:root .deck .deck-card .project-stack .logo-day {
+  display: block;
+}
+:root .deck .deck-card .project-stack .logo-inverse {
+  display: none;
+}
+:root .deck .deck-card.deck-zaha .project-stack svg {
+  color: var(--brand-dark, currentColor);
+}
+:root .deck .deck-card.deck-zaha .project-stack .logo-day {
+  display: none;
+}
+:root .deck .deck-card.deck-zaha .project-stack .logo-inverse {
+  display: block;
+}
+@media (max-height: 600px) {
+  .deck-card:nth-child(n + 4) .deck-notes p {
+    display: none;
+  }
+}
+/* Taller touch area without moving the text. */
+.deck .deck-notes .download-link {
+  margin-block: -0.6rem;
+  padding-block: 0.6rem;
+}

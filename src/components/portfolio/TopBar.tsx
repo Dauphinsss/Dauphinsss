@@ -17,6 +17,7 @@ type Props = {
 function useHeaderVisibility() {
   const header = useRef<HTMLElement>(null);
   const [hidden, setHidden] = useState(false);
+  const [top, setTop] = useState(true);
   useEffect(() => {
     const element = header.current;
     if (!element) return;
@@ -28,6 +29,7 @@ function useHeaderVisibility() {
     };
     const scroll = () => {
       const y = Math.max(0, window.scrollY);
+      setTop(y < 24);
       if (
         y < element.offsetHeight ||
         nearEdge ||
@@ -35,6 +37,11 @@ function useHeaderVisibility() {
         document.querySelector("dialog[open]")
       ) {
         show();
+        return;
+      }
+      if (document.documentElement.dataset.jump !== undefined) {
+        pivot = y;
+        setHidden(true);
         return;
       }
       const delta = y - pivot;
@@ -62,7 +69,7 @@ function useHeaderVisibility() {
       element.removeEventListener("focusin", show);
     };
   }, []);
-  return { header, hidden };
+  return { header, hidden, top };
 }
 
 const sections = [
@@ -75,7 +82,7 @@ const sections = [
 const lines = Array.from({ length: 21 }, (_, i) => i);
 
 export default function TopBar({ handle, ...preferences }: Props) {
-  const { header, hidden } = useHeaderVisibility();
+  const { header, hidden, top } = useHeaderVisibility();
   const es = preferences.lang === "es";
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState("inicio");
@@ -111,7 +118,7 @@ export default function TopBar({ handle, ...preferences }: Props) {
   );
   return (
     <>
-      <header ref={header} data-hidden={hidden} className="js-topbar mast">
+      <header ref={header} data-hidden={hidden} data-top={top} className="js-topbar mast">
         <a className="mast-brand" href="#inicio">
           {brand}
         </a>

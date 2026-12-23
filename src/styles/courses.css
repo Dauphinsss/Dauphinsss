@@ -50,7 +50,7 @@
 .course-vuela {
   background: #1f2845;
 }
-.course-vuela picture {
+.course-vuela img {
   width: 86%;
 }
 .course-meta {
@@ -147,15 +147,6 @@
   }
   .course-cub img {
     width: 88%;
-  }
-  .course-vuela picture {
-    width: 100%;
-    max-width: none;
-    transform: translateY(3%) scale(1.38);
-  }
-  .course-vuela img {
-    aspect-ratio: 1;
-    object-fit: cover;
   }
   .course-meta {
     padding: 1rem 0 0;

@@ -1,4 +1,6 @@
 import { ArrowUpRight, Download, Mail, MessageCircle } from "lucide-react";
+import type { CSSProperties } from "react";
+import HalftoneField from "./HalftoneField";
 
 type Props = {
   title: string;
@@ -13,27 +15,44 @@ type Props = {
   cv: string;
 };
 
+// Width of each part of the title in em, to fill the column on phones.
+const widths: Record<string, number> = {
+  Construyamos: 6.3,
+  algo: 2.02,
+  "Let's build": 4.55,
+  something: 4.64,
+};
+const fit = (text: string) => ({ "--fit": widths[text] }) as CSSProperties;
+
 const ACTION =
   "js-cta-action group inline-flex items-center gap-2 border border-[var(--border)] px-5 py-3 [font-family:var(--font-mono)] text-[0.86rem] transition duration-300 hover:-translate-y-px";
 
 export default function ContactCTA({ title, labels, email, whatsapp, cv }: Props) {
+  const cut = title.lastIndexOf(" ");
+  const lead = title.slice(0, cut);
+  const word = title.slice(cut + 1);
   return (
     <section
       id="contacto"
       className="js-cta relative mt-10 overflow-hidden border border-[var(--border)] bg-[var(--card)] px-8 py-10 max-[768px]:px-5 max-[768px]:py-8"
     >
+      <HalftoneField className="cta-field" variant="tide" />
       <div className="curtain" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => (
           <span key={String(i * 20)} />
         ))}
       </div>
 
-      <div className="relative z-[2]">
+      <div className="cta-body relative z-[2]">
         <h2>
-          {title.slice(0, title.lastIndexOf(" "))}{" "}
-          <span className="pixel-word">{title.slice(title.lastIndexOf(" ") + 1)}</span>
+          <span className="cta-lead" style={fit(lead)}>
+            {lead}
+          </span>{" "}
+          <span className="pixel-word" style={fit(word)}>
+            {word}
+          </span>
         </h2>
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div className="cta-actions mt-7 flex flex-wrap gap-3">
           <a
             href={`mailto:${email}`}
             className={`${ACTION} border-[var(--fg)] bg-[var(--fg)] text-[color:var(--bg)]`}

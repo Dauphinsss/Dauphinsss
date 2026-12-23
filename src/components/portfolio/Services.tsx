@@ -1,6 +1,8 @@
 import { Box, Globe, GraduationCap, PanelsTopLeft, Plus, Smartphone, Workflow } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { Lang } from "../../data/portfolioContent";
 import KineticTitle from "./KineticTitle";
+import ServiceFigure from "./ServiceFigure";
 import Spindle from "./Spindle";
 
 const icons = [Globe, Smartphone, PanelsTopLeft, Box, Workflow, GraduationCap];
@@ -23,6 +25,39 @@ const services = {
   ],
 };
 export default function Services({ lang }: { lang: Lang }) {
+  const list = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [opened, setOpened] = useState(-1);
+  // On phones the row crossing the reading line drives the drawing above the list.
+  useEffect(() => {
+    const phone = matchMedia("(max-width: 820px)");
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const root = list.current;
+      if (!root || !phone.matches) return;
+      const { top, bottom } = root.getBoundingClientRect();
+      if (bottom < 0 || top > innerHeight) return;
+      const line = innerHeight * 0.68;
+      const rows = Array.from(root.children, (row) => row.getBoundingClientRect().top);
+      setActive(
+        Math.max(
+          0,
+          rows.findLastIndex((y) => y < line),
+        ),
+      );
+    };
+    const scroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
+    addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      removeEventListener("scroll", scroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  const shown = opened < 0 ? active : opened;
   return (
     <section id="servicios" className="services" aria-labelledby="services-title">
       <div className="service-art">
@@ -31,11 +66,20 @@ export default function Services({ lang }: { lang: Lang }) {
         </h2>
         <Spindle />
       </div>
-      <div>
+      <ServiceFigure active={shown} />
+      <div ref={list}>
         {services[lang].map(([name, detail], index) => {
           const Icon = icons[index];
           return (
-            <details key={name} name="service">
+            <details
+              key={name}
+              name="service"
+              data-active={shown === index}
+              onToggle={(event) => {
+                const { open } = event.currentTarget;
+                setOpened((was) => (open ? index : was === index ? -1 : was));
+              }}
+            >
               <summary>
                 <Icon className="service-symbol" aria-hidden="true" />
                 {name}

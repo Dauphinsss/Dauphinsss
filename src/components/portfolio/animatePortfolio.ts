@@ -48,12 +48,15 @@ export function animatePortfolio(gsap: typeof GSAP) {
       toggleActions: "play none none reverse",
     },
   });
-  gsap.from(".preview-window", {
-    clipPath: "inset(0 22% 0 0)",
-    xPercent: -7,
-    ease: "power2.out",
-    scrollTrigger: { trigger: ".folio-layout", start: "top bottom", end: "top 50%", scrub: 0.22 },
-  });
+  // Phones replace the preview window with the stacked cards.
+  for (const preview of elements(".preview-window")) {
+    gsap.from(preview, {
+      clipPath: "inset(0 22% 0 0)",
+      xPercent: -7,
+      ease: "power2.out",
+      scrollTrigger: { trigger: ".folio-layout", start: "top bottom", end: "top 50%", scrub: 0.22 },
+    });
+  }
   gsap.from(".services details", {
     x: 14,
     opacity: 0,

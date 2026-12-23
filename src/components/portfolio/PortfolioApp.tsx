@@ -46,6 +46,10 @@ export default function PortfolioApp() {
   useEffect(() => {
     if (!mounted) return;
     document.documentElement.dataset.theme = theme;
+    // Phones paint the browser bar with this colour.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#020202" : "#ffffff");
     localStorage.setItem("theme", theme);
   }, [theme, mounted]);
 

@@ -4,6 +4,7 @@
 @import "./overview.css";
 @import "./motion.css";
 @import "./navigation.css";
+@import "./mobile.css";
 
 @font-face {
   font-family: "Geist Variable";

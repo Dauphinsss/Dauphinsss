@@ -8,6 +8,22 @@ type Props = {
   className?: string;
 };
 
+const PHONE = "(max-width: 820px) and (orientation: portrait)";
+
+/** Rotates a bone around the model's own axes, whatever its local orientation is. */
+function poser(three: typeof THREE, bone: THREE.Object3D | undefined) {
+  if (!bone?.parent) return () => {};
+  const rest = bone.quaternion.clone();
+  const parent = bone.parent.getWorldQuaternion(new three.Quaternion());
+  const inverse = parent.clone().invert();
+  const turn = new three.Quaternion();
+  const euler = new three.Euler();
+  return (x: number, y: number, z: number) => {
+    turn.setFromEuler(euler.set(x, y, z));
+    bone.quaternion.copy(inverse).multiply(turn).multiply(parent).multiply(rest);
+  };
+}
+
 /**
  * Renders `public/cat.glb` with plain three.js — no react-three-fiber, since a
  * single static model does not need a reconciler. Everything is behind a
@@ -33,6 +49,7 @@ export default function CatModel({ className }: Props) {
       if (disposed || !hostRef.current) return;
 
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const phone = window.matchMedia(PHONE).matches;
 
       const scene = new three.Scene();
       const camera = new three.PerspectiveCamera(32, 1, 0.01, 100);
@@ -61,7 +78,8 @@ export default function CatModel({ className }: Props) {
       const loader = new GLTFLoader();
       loader.setMeshoptDecoder(MeshoptDecoder);
 
-      const gltf = await loader.loadAsync("/cat.glb").catch(() => null);
+      // Same mesh with 1K textures: 0.7 MB instead of 2.8 MB over mobile data.
+      const gltf = await loader.loadAsync(phone ? "/cat-lite.glb" : "/cat.glb").catch(() => null);
       if (disposed || !gltf) return;
 
       // Recentre on the origin so rotation spins around the model, not a corner.
@@ -95,6 +113,69 @@ export default function CatModel({ className }: Props) {
       };
       if (!reduced) window.addEventListener("pointermove", onPointer, { passive: true });
 
+      // On phones a finger replaces the cursor: drag to spin, tap to make it wave.
+      gltf.scene.updateMatrixWorld(true);
+      const pose = (name: string) => poser(three, gltf.scene.getObjectByName(name));
+      const head = pose("Head");
+      const chest = pose("Spine02");
+      const arm = pose("R_Upperarm");
+      const otherArm = pose("L_Upperarm");
+      let spin = reduced ? 0 : -4.4;
+      let velocity = 0;
+      let grip: { id: number; x: number; y: number; from: number } | null = null;
+      let greeted = -10;
+      const stretch = new three.Vector3();
+      const grab = (event: PointerEvent) => {
+        grip = { id: event.pointerId, x: event.clientX, y: event.clientY, from: event.clientX };
+        velocity = 0;
+      };
+      const drag = (event: PointerEvent) => {
+        if (grip?.id !== event.pointerId) return;
+        velocity = (event.clientX - grip.x) * 0.0125;
+        spin += velocity;
+        grip.x = event.clientX;
+      };
+      const release = (event: PointerEvent) => {
+        if (grip?.id !== event.pointerId) return;
+        const still =
+          Math.abs(event.clientX - grip.from) < 8 && Math.abs(event.clientY - grip.y) < 8;
+        if (still && event.type === "pointerup") greeted = performance.now() / 1000;
+        grip = null;
+      };
+      if (phone && !reduced) {
+        host.addEventListener("pointerdown", grab);
+        window.addEventListener("pointermove", drag, { passive: true });
+        window.addEventListener("pointerup", release);
+        window.addEventListener("pointercancel", release);
+      }
+      const animatePhone = (t: number) => {
+        if (!grip) {
+          velocity *= 0.95;
+          spin += velocity;
+          const front = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
+          if (Math.abs(velocity) < 0.03) spin += (front - spin) * 0.055;
+        }
+        const scrolled = Math.min(1, window.scrollY / window.innerHeight);
+        const since = performance.now() / 1000 - greeted;
+        const cheer = since < 1.7 ? Math.sin((since / 1.7) * Math.PI) : 0;
+        const hop = since < 0.62 ? Math.sin((since / 0.62) * Math.PI) : 0;
+        const landing = 1 - Math.min(t * 1.1, 1);
+        pivot.rotation.set(
+          targetY * 0.16,
+          spin + Math.sin(t * 0.5) * 0.12 + scrolled * 2.4,
+          Math.sin(t * 0.9) * 0.012,
+        );
+        pivot.position.y =
+          extent * (Math.sin(t * 1.6) * 0.008 + hop * 0.09 + landing ** 3 * 0.5) -
+          scrolled * extent * 0.06;
+        pivot.scale.multiply(stretch.set(1 - hop * 0.03, 1 + hop * 0.045, 1 - hop * 0.03));
+        head(targetY * 0.5, targetX * 0.75, Math.sin(t * 0.9) * 0.05 + cheer * 0.14);
+        chest(Math.sin(t * 1.6) * 0.018, targetX * 0.12, 0);
+        const wag = Math.sin(since * 15) * 0.16;
+        arm(0, 0, cheer * (0.62 + wag));
+        otherArm(0, 0, -cheer * (0.16 + wag * 0.4));
+      };
+
       let frame = 0;
       let visible = true;
       let entered = reduced ? 1 : 0;
@@ -102,7 +183,7 @@ export default function CatModel({ className }: Props) {
 
       const tick = () => {
         frame = requestAnimationFrame(tick);
-        if (!visible) return;
+        if (!visible || (phone && window.scrollY > window.innerHeight)) return;
 
         const t = (performance.now() - started) / 1000;
         entered = reduced ? 1 : Math.min(t * 1.5, 1);
@@ -110,7 +191,9 @@ export default function CatModel({ className }: Props) {
         pivot.scale.setScalar(ease);
 
         if (reduced) {
-          pivot.rotation.set(0, 0.5, 0);
+          pivot.rotation.set(0, phone ? 0.2 : 0.5, 0);
+        } else if (phone) {
+          animatePhone(t);
         } else {
           // Idle sway plus a gentle lean toward the cursor.
           pivot.rotation.y += (targetX + Math.sin(t * 0.35) * 0.28 - pivot.rotation.y) * 0.05;
@@ -136,6 +219,10 @@ export default function CatModel({ className }: Props) {
         io.disconnect();
         ro.disconnect();
         window.removeEventListener("pointermove", onPointer);
+        host.removeEventListener("pointerdown", grab);
+        window.removeEventListener("pointermove", drag);
+        window.removeEventListener("pointerup", release);
+        window.removeEventListener("pointercancel", release);
         scene.traverse((obj) => {
           const mesh = obj as THREE.Mesh;
           if (!mesh.isMesh) return;

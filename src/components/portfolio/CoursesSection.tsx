@@ -50,16 +50,7 @@ export default function CoursesSection({ lang }: { lang: Lang }) {
             {course.id === "cub" ? (
               <img src="/courses/cub.webp" alt="" loading="lazy" width="760" height="570" />
             ) : (
-              <picture>
-                <source media="(max-width: 700px)" srcSet="/courses/ave.png" />
-                <img
-                  src="/courses/vuela-alto.png"
-                  alt=""
-                  loading="lazy"
-                  width="1025"
-                  height="675"
-                />
-              </picture>
+              <img src="/courses/vuela-alto.png" alt="" loading="lazy" width="1025" height="675" />
             )}
           </div>
           <div className="course-meta">
