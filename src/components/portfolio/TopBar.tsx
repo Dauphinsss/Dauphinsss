@@ -5,6 +5,7 @@ import { type Lang, profile, type ThemeMode } from "../../data/portfolioContent"
 import FlowerMark from "./FlowerMark";
 import MusicWidget from "./MusicWidget";
 import PreferenceButtons from "./PreferenceButtons";
+import { COMPACT } from "./screens";
 
 type Props = {
   handle: string;
@@ -89,12 +90,12 @@ export default function TopBar({ handle, ...preferences }: Props) {
   const [open, setOpen] = useState(false);
   const label = es ? "Menú" : "Menu";
   useEffect(() => {
-    const wide = matchMedia("(min-width: 821px)");
+    const compact = matchMedia(COMPACT);
     const close = () => {
-      if (wide.matches) dialog.current?.close();
+      if (!compact.matches) dialog.current?.close();
     };
-    wide.addEventListener("change", close);
-    return () => wide.removeEventListener("change", close);
+    compact.addEventListener("change", close);
+    return () => compact.removeEventListener("change", close);
   }, []);
   const show = () => {
     const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;

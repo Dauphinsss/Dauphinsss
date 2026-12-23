@@ -69,16 +69,6 @@ export function animatePortfolio(gsap: typeof GSAP) {
       toggleActions: "play none none reverse",
     },
   });
-  gsap.fromTo(
-    ".spindle",
-    { xPercent: -5, rotation: 10 },
-    {
-      xPercent: 10,
-      rotation: -8,
-      ease: "none",
-      scrollTrigger: { trigger: ".services", start: "top bottom", end: "bottom top", scrub: 0.4 },
-    },
-  );
   for (const row of elements(".course")) {
     const reveal = gsap.timeline({
       scrollTrigger: { trigger: row, start: "clamp(top 101%)", end: "clamp(top 74%)", scrub: 0.2 },
@@ -98,17 +88,11 @@ export function animatePortfolio(gsap: typeof GSAP) {
   const closing = gsap.timeline({
     scrollTrigger: {
       trigger: ".js-cta",
-      start: "clamp(top 98%)",
+      start: "clamp(top 62%)",
       toggleActions: "play none none reverse",
     },
   });
   closing
-    .from(".curtain span", {
-      scaleY: 0,
-      stagger: { amount: 0.38, from: "center" },
-      duration: 0.48,
-      ease: "power2.inOut",
-    })
-    .from(".js-cta h2", { yPercent: 60, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.43)
-    .from(".js-cta-action", { y: 20, duration: 0.36, stagger: 0.055 }, 0.47);
+    .from(".js-cta h2", { yPercent: 60, opacity: 0, duration: 0.55, ease: "power3.out" }, 0)
+    .from(".js-cta-action", { y: 20, duration: 0.36, stagger: 0.055 }, 0.12);
 }

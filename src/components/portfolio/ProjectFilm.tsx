@@ -61,6 +61,24 @@ export const words = {
   },
 };
 
+/** Two more screens behind the recording of a phone app. */
+export function PhoneFan({ work }: { work: Work }) {
+  if (work.style !== "phone" || work.shots.length < 3) return null;
+  return work.shots
+    .slice(1, 3)
+    .map((shot, side) => (
+      <img
+        key={shot.src}
+        className={side ? "fan fan-right" : "fan fan-left"}
+        src={shot.src}
+        alt=""
+        width="480"
+        height="1039"
+        loading="lazy"
+      />
+    ));
+}
+
 type FilmProps = {
   work: Work;
   lang: Lang;

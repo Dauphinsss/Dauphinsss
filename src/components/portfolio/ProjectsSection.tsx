@@ -3,14 +3,17 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Lang } from "../../data/portfolioContent";
+import { onPaper, paperOf } from "../../data/projectPapers";
 import { visualProjects } from "../../data/visualProjects";
 import BebrasResults from "./BebrasResults";
 import DownloadLink from "./DownloadLink";
 import FlowerMark from "./FlowerMark";
 import KineticTitle from "./KineticTitle";
+import PaintField from "./PaintField";
 import ProjectDeck from "./ProjectDeck";
-import Film, { base, film, type Mobile, num, type Work, words } from "./ProjectFilm";
+import Film, { base, film, type Mobile, num, PhoneFan, type Work, words } from "./ProjectFilm";
 import ProjectStack from "./ProjectStack";
+import { COMPACT } from "./screens";
 import "../../styles/gallery.css";
 import "../../styles/deck.css";
 
@@ -79,7 +82,8 @@ function Viewer({
   }, []);
   return createPortal(
     <dialog
-      className={`folio-view deck-${work.video}`}
+      className={`folio-view ${onPaper(work.video).tone}`}
+      style={onPaper(work.video).style}
       ref={ref}
       aria-label={name}
       data-lenis-prevent=""
@@ -225,7 +229,7 @@ export default function ProjectsSection({
   const current = works[selected];
   const reduceMotion = useReducedMotion();
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 820px)");
+    const media = window.matchMedia(COMPACT);
     const upright = window.matchMedia("(orientation: portrait)");
     const update = () => {
       setNarrow(media.matches);
@@ -286,8 +290,41 @@ export default function ProjectsSection({
       cancelAnimationFrame(id);
     };
   }, [narrow, phone, archive, modal]);
+  // On wide screens the whole section takes the colour of the selected project,
+  // and the header borrows it while it is on top of the section.
+  const field = onPaper(current.video);
+  const section = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const mast = document.querySelector(".mast");
+    if (narrow || !mast || !section.current) return;
+    const top = new IntersectionObserver(
+      ([entry]) => {
+        mast.toggleAttribute("data-paper", entry.isIntersecting);
+      },
+      { rootMargin: "-1px 0px -98% 0px" },
+    );
+    top.observe(section.current);
+    return () => {
+      top.disconnect();
+      mast.removeAttribute("data-paper");
+    };
+  }, [narrow]);
+  const { "--paper": paper, "--ink": ink } = field.style as Record<string, string>;
+  useEffect(() => {
+    // On the header itself: a variable on the root would restyle the whole page.
+    const mast = document.querySelector<HTMLElement>(".mast");
+    mast?.style.setProperty("--mast-paper", paper);
+    mast?.style.setProperty("--mast-ink", ink);
+  }, [paper, ink]);
   return (
-    <section id="proyectos" className="folio" aria-label={title}>
+    <section
+      ref={section}
+      id="proyectos"
+      className={narrow ? "folio" : `folio is-tinted ${field.tone}`}
+      style={narrow ? undefined : field.style}
+      aria-label={title}
+    >
+      {!narrow && <PaintField paper={paperOf(current.video)} />}
       <header className="folio-heading">
         <h2>
           <KineticTitle>{title}</KineticTitle>
@@ -340,9 +377,14 @@ export default function ProjectsSection({
                     key={current.video}
                     initial={reduceMotion ? false : { clipPath: "inset(100% 0 0 0)", scale: 1.1 }}
                     animate={{ clipPath: "inset(0% 0 0 0)", scale: 1 }}
-                    exit={{ scale: 0.96, y: "-8%" }}
+                    exit={{
+                      opacity: 0,
+                      scale: 0.96,
+                      transition: { duration: reduceMotion ? 0 : 0.24 },
+                    }}
                     transition={{ duration: reduceMotion ? 0 : 0.54, ease: [0.76, 0, 0.18, 1] }}
                   >
+                    {!narrow && <PhoneFan work={current} />}
                     <Film
                       work={current}
                       lang={lang}

@@ -12,8 +12,6 @@
   --step-px: var(--step);
   --enter: 1;
   --shrink: 0;
-  --paper: #ededea;
-  --ink: #0a0a0a;
   position: sticky;
   top: calc(var(--i) * var(--step));
   display: flex;
@@ -27,25 +25,6 @@
 }
 .deck-card:last-child {
   height: calc(100svh - var(--i) * var(--step));
-}
-:is(.deck-informatica, .deck-bebras, .deck-valle, .deck-slash) {
-  --ink: #0a0a0a;
-}
-.deck-informatica {
-  --paper: #b4c4fb;
-}
-.deck-bebras {
-  --paper: #f7af2e;
-}
-.deck-zaha {
-  --paper: #2b241e;
-  --ink: #f6e9d5;
-}
-.deck-valle {
-  --paper: #ecebe7;
-}
-.deck-slash {
-  --paper: #58c8f8;
 }
 .deck-card h3 {
   flex: none;
@@ -173,24 +152,21 @@
   gap: 0.4em 0.82em;
   font: 480 clamp(0.74rem, 3.3vw, 1.2rem) / 1.3 var(--font-body);
 }
-/* The cards keep their own paper in both themes, and so do the logos. */
-:root .deck .deck-card .project-stack svg {
+/* A project keeps its own paper in both themes, and so do the logos on it. The
+   details open on the page background, so there they follow the theme. */
+:root :is(.deck-card, .folio).on-paper .project-stack.project-stack svg {
   color: var(--brand-light, currentColor);
 }
-:root .deck .deck-card .project-stack .logo-day {
+:root :is(.deck-card, .folio).on-night .project-stack.project-stack svg {
+  color: var(--brand-dark, var(--brand-light, currentColor));
+}
+:root :is(.deck-card, .folio).on-paper .project-stack.project-stack .logo-day,
+:root :is(.deck-card, .folio).on-night .project-stack.project-stack .logo-inverse {
   display: block;
 }
-:root .deck .deck-card .project-stack .logo-inverse {
+:root :is(.deck-card, .folio).on-paper .project-stack.project-stack .logo-inverse,
+:root :is(.deck-card, .folio).on-night .project-stack.project-stack .logo-day {
   display: none;
-}
-:root .deck .deck-card.deck-zaha .project-stack svg {
-  color: var(--brand-dark, currentColor);
-}
-:root .deck .deck-card.deck-zaha .project-stack .logo-day {
-  display: none;
-}
-:root .deck .deck-card.deck-zaha .project-stack .logo-inverse {
-  display: block;
 }
 @media (max-height: 600px) {
   .deck-card:nth-child(n + 4) .deck-notes p {

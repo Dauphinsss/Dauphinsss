@@ -1,6 +1,7 @@
 import { ArrowUpRight, Download, Mail, MessageCircle } from "lucide-react";
 import type { CSSProperties } from "react";
 import HalftoneField from "./HalftoneField";
+import PixelWord from "./PixelWord";
 
 type Props = {
   title: string;
@@ -37,20 +38,14 @@ export default function ContactCTA({ title, labels, email, whatsapp, cv }: Props
       className="js-cta relative mt-10 overflow-hidden border border-[var(--border)] bg-[var(--card)] px-8 py-10 max-[768px]:px-5 max-[768px]:py-8"
     >
       <HalftoneField className="cta-field" variant="tide" />
-      <div className="curtain" aria-hidden="true">
-        {Array.from({ length: 18 }, (_, i) => (
-          <span key={String(i * 20)} />
-        ))}
-      </div>
-
       <div className="cta-body relative z-[2]">
         <h2>
           <span className="cta-lead" style={fit(lead)}>
             {lead}
           </span>{" "}
-          <span className="pixel-word" style={fit(word)}>
+          <PixelWord from={2} style={fit(word)}>
             {word}
-          </span>
+          </PixelWord>
         </h2>
         <div className="cta-actions mt-7 flex flex-wrap gap-3">
           <a

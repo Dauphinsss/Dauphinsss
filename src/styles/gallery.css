@@ -427,7 +427,7 @@
     }
   }
 }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-width: 1100px) and (orientation: portrait) {
   .folio {
     padding: calc(var(--mast) + 5vw) 0 3rem;
   }

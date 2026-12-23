@@ -1,15 +1,9 @@
 /* Phone layout. The desktop composition does not shrink into a portrait screen,
-   so every section gets its own staging here. Nothing in this file applies
-   above 820px. */
-.cover-field,
-.service-figure,
-.cta-field {
-  display: none;
-}
+   so every section gets its own staging here. Upright tablets use it too. */
 
 /* Cover: the cat fills the screen in front of a field of dots. The section is
    pinned for one screen while the projects slide over it. */
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .opening {
     --cover-h: max(100svh, 33rem);
     height: calc(var(--cover-h) * 2);
@@ -111,7 +105,7 @@
 }
 
 /* Section titles span the whole column. --fit is the width of the word in em. */
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .title-fit {
     display: block;
     font-size: calc((100vw - var(--edge) * 2) / var(--fit, 4.71));
@@ -122,7 +116,7 @@
 }
 
 /* Projects: a sheet that slides over the cover. */
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .folio {
     padding: 2.4rem 0 0;
     background: var(--bg);
@@ -145,7 +139,7 @@
 }
 
 /* Archive: the preview stays pinned and the names roll underneath it. */
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .folio .folio-stage {
     display: block;
     position: sticky;
@@ -210,7 +204,7 @@
 }
 
 /* Services: the drawing stays in view and changes with the list. */
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .services {
     padding: 2.8rem 0 3rem;
     border: 0;
@@ -266,7 +260,7 @@
 }
 
 /* Experience: each institution opens with a full-width panel in its own colour. */
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-width: 1100px) and (orientation: portrait) {
   .courses {
     border: 0;
   }
@@ -352,14 +346,11 @@
 }
 
 /* Contact: the dots from the cover come back as a tide and fill the screen. */
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .js-cta {
     display: flex;
     min-height: 100svh;
     padding: 0;
-  }
-  .js-cta .curtain {
-    display: none;
   }
   .cta-field {
     display: block;
@@ -424,7 +415,7 @@
 }
 
 /* Project details: a sheet from the bottom edge, headed by the project colour. */
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .folio-view.folio-view {
     inset: auto 0 0;
     width: 100%;
@@ -494,7 +485,7 @@
     font-weight: 540;
   }
 }
-@media (max-width: 820px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 1100px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   .folio-view.folio-view[open] {
     animation: sheet-up 0.46s cubic-bezier(0.18, 0.9, 0.2, 1);
   }

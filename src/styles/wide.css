@@ -210,7 +210,7 @@
     }
   }
 }
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .cover {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto;
@@ -355,7 +355,7 @@
     left: 35%;
   }
 }
-@media (max-width: 820px) and (orientation: portrait) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .cover .js-bio {
     font-size: clamp(1.35rem, 5.85vw, 2.4rem);
   }

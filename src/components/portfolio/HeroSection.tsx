@@ -2,6 +2,7 @@ import { ArrowDownRight } from "lucide-react";
 import CatModel from "./CatModel";
 import HalftoneField from "./HalftoneField";
 import Orbit from "./Orbit";
+import PixelWord from "./PixelWord";
 
 type Props = { name: string; bio: string; projects: string };
 
@@ -17,7 +18,7 @@ export default function HeroSection({ name, bio, projects }: Props) {
         <h1 aria-label={name}>
           <span>{first}</span> <span>{rest.join(" ")}</span>{" "}
           <span>
-            <span className="pixel-word">{last}</span>
+            <PixelWord>{last ?? ""}</PixelWord>
           </span>
         </h1>
         <div className="cover-art">

@@ -1,10 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import type { Lang } from "../../data/portfolioContent";
+import { onPaper } from "../../data/projectPapers";
 import BebrasResults from "./BebrasResults";
 import DotReveal from "./DotReveal";
 import DownloadLink from "./DownloadLink";
-import Film, { type Work } from "./ProjectFilm";
+import Film, { PhoneFan, type Work } from "./ProjectFilm";
 import ProjectStack from "./ProjectStack";
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -133,8 +134,8 @@ export default function ProjectDeck({ works, lang, busy, open }: Props) {
       {works.map((work, i) => (
         <article
           key={work.video}
-          className={`deck-card deck-${work.video}`}
-          style={{ "--i": i } as CSSProperties}
+          className={`deck-card ${onPaper(work.video).tone}`}
+          style={{ ...onPaper(work.video).style, "--i": i } as CSSProperties}
           data-current={current === i}
         >
           <h3>
@@ -144,20 +145,7 @@ export default function ProjectDeck({ works, lang, busy, open }: Props) {
             </button>
           </h3>
           <div className="deck-media">
-            {work.style === "phone" &&
-              work.shots
-                .slice(1, 3)
-                .map((shot, side) => (
-                  <img
-                    key={shot.src}
-                    className={side ? "fan fan-right" : "fan fan-left"}
-                    src={shot.src}
-                    alt=""
-                    width="480"
-                    height="1039"
-                    loading="lazy"
-                  />
-                ))}
+            <PhoneFan work={work} />
             <Film
               work={work}
               lang={lang}

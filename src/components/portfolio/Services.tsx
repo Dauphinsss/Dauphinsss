@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Lang } from "../../data/portfolioContent";
 import KineticTitle from "./KineticTitle";
 import ServiceFigure from "./ServiceFigure";
-import Spindle from "./Spindle";
+import { COMPACT } from "./screens";
 
 const icons = [Globe, Smartphone, PanelsTopLeft, Box, Workflow, GraduationCap];
 const services = {
@@ -28,9 +28,10 @@ export default function Services({ lang }: { lang: Lang }) {
   const list = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [opened, setOpened] = useState(-1);
+  const [hovered, setHovered] = useState(-1);
   // On phones the row crossing the reading line drives the drawing above the list.
   useEffect(() => {
-    const phone = matchMedia("(max-width: 820px)");
+    const phone = matchMedia(COMPACT);
     let frame = 0;
     const read = () => {
       frame = 0;
@@ -57,14 +58,13 @@ export default function Services({ lang }: { lang: Lang }) {
       cancelAnimationFrame(frame);
     };
   }, []);
-  const shown = opened < 0 ? active : opened;
+  const shown = hovered >= 0 ? hovered : opened < 0 ? active : opened;
   return (
     <section id="servicios" className="services" aria-labelledby="services-title">
       <div className="service-art">
         <h2 id="services-title">
           <KineticTitle>{lang === "es" ? "Servicios" : "Services"}</KineticTitle>
         </h2>
-        <Spindle />
       </div>
       <ServiceFigure active={shown} />
       <div ref={list}>
@@ -75,6 +75,15 @@ export default function Services({ lang }: { lang: Lang }) {
               key={name}
               name="service"
               data-active={shown === index}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setHovered(index);
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType !== "mouse") return;
+                setHovered(-1);
+                setActive(index);
+              }}
+              onFocus={() => setActive(index)}
               onToggle={(event) => {
                 const { open } = event.currentTarget;
                 setOpened((was) => (open ? index : was === index ? -1 : was));

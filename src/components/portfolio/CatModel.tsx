@@ -3,12 +3,11 @@
 
 import { useEffect, useRef } from "react";
 import type * as THREE from "three";
+import { UPRIGHT } from "./screens";
 
 type Props = {
   className?: string;
 };
-
-const PHONE = "(max-width: 820px) and (orientation: portrait)";
 
 /** Rotates a bone around the model's own axes, whatever its local orientation is. */
 function poser(three: typeof THREE, bone: THREE.Object3D | undefined) {
@@ -49,7 +48,7 @@ export default function CatModel({ className }: Props) {
       if (disposed || !hostRef.current) return;
 
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const phone = window.matchMedia(PHONE).matches;
+      const phone = window.matchMedia(UPRIGHT).matches;
 
       const scene = new three.Scene();
       const camera = new three.PerspectiveCamera(32, 1, 0.01, 100);
@@ -113,7 +112,7 @@ export default function CatModel({ className }: Props) {
       };
       if (!reduced) window.addEventListener("pointermove", onPointer, { passive: true });
 
-      // On phones a finger replaces the cursor: drag to spin, tap to make it wave.
+      // It looks at the cursor or the finger. Drag to spin it, click to make it wave.
       gltf.scene.updateMatrixWorld(true);
       const pose = (name: string) => poser(three, gltf.scene.getObjectByName(name));
       const head = pose("Head");
@@ -142,13 +141,17 @@ export default function CatModel({ className }: Props) {
         if (still && event.type === "pointerup") greeted = performance.now() / 1000;
         grip = null;
       };
-      if (phone && !reduced) {
+      if (!reduced) {
         host.addEventListener("pointerdown", grab);
         window.addEventListener("pointermove", drag, { passive: true });
         window.addEventListener("pointerup", release);
         window.addEventListener("pointercancel", release);
       }
-      const animatePhone = (t: number) => {
+      let lookX = 0;
+      let lookY = 0;
+      const animate = (t: number) => {
+        lookX += (targetX - lookX) * 0.07;
+        lookY += (targetY - lookY) * 0.07;
         if (!grip) {
           velocity *= 0.95;
           spin += velocity;
@@ -161,20 +164,24 @@ export default function CatModel({ className }: Props) {
         const hop = since < 0.62 ? Math.sin((since / 0.62) * Math.PI) : 0;
         const landing = 1 - Math.min(t * 1.1, 1);
         pivot.rotation.set(
-          targetY * 0.16,
-          spin + Math.sin(t * 0.5) * 0.12 + scrolled * 2.4,
+          lookY * 0.16,
+          spin + Math.sin(t * 0.5) * 0.12 + lookX * (phone ? 0 : 0.7) + scrolled * 2.4,
           Math.sin(t * 0.9) * 0.012,
         );
         pivot.position.y =
           extent * (Math.sin(t * 1.6) * 0.008 + hop * 0.09 + landing ** 3 * 0.5) -
           scrolled * extent * 0.06;
         pivot.scale.multiply(stretch.set(1 - hop * 0.03, 1 + hop * 0.045, 1 - hop * 0.03));
-        head(targetY * 0.5, targetX * 0.75, Math.sin(t * 0.9) * 0.05 + cheer * 0.14);
-        chest(Math.sin(t * 1.6) * 0.018, targetX * 0.12, 0);
+        head(lookY * 0.5, lookX * 0.75, Math.sin(t * 0.9) * 0.05 + cheer * 0.14);
+        chest(Math.sin(t * 1.6) * 0.018, lookX * 0.12, 0);
         const wag = Math.sin(since * 15) * 0.16;
         arm(0, 0, cheer * (0.62 + wag));
         otherArm(0, 0, -cheer * (0.16 + wag * 0.4));
       };
+
+      // A pinned cover stays "visible" after the projects have slid over it.
+      const cover = host.closest(".cover");
+      const pinned = cover !== null && getComputedStyle(cover).position === "sticky";
 
       let frame = 0;
       let visible = true;
@@ -183,7 +190,7 @@ export default function CatModel({ className }: Props) {
 
       const tick = () => {
         frame = requestAnimationFrame(tick);
-        if (!visible || (phone && window.scrollY > window.innerHeight)) return;
+        if (!visible || (pinned && window.scrollY > window.innerHeight)) return;
 
         const t = (performance.now() - started) / 1000;
         entered = reduced ? 1 : Math.min(t * 1.5, 1);
@@ -192,14 +199,7 @@ export default function CatModel({ className }: Props) {
 
         if (reduced) {
           pivot.rotation.set(0, phone ? 0.2 : 0.5, 0);
-        } else if (phone) {
-          animatePhone(t);
-        } else {
-          // Idle sway plus a gentle lean toward the cursor.
-          pivot.rotation.y += (targetX + Math.sin(t * 0.35) * 0.28 - pivot.rotation.y) * 0.05;
-          pivot.rotation.x += (targetY * 0.4 - pivot.rotation.x) * 0.05;
-          pivot.position.y = Math.sin(t * 0.8) * extent * 0.02;
-        }
+        } else animate(t);
 
         renderer.render(scene, camera);
       };
