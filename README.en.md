@@ -91,15 +91,15 @@ Property catalogue for Cochabamba with sale and rental filters, listing details 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://dauphinsss.dev/projects/galeria/slash.mp4"><img src="assets/perfil/slash.webp" width="100%" alt="Slash: home page of the software studio"></a>
+<a href="https://dauphinsss.dev/projects/galeria/slash.mp4?v=2"><img src="assets/perfil/slash.webp" width="100%" alt="Slash: 3D ring of projects around the logo"></a>
 
 **Slash**
 
-Website for a software studio. A moving gallery introduces its projects and services as you scroll.
+Website for a software studio. A 3D scene changes shape as you scroll to introduce its projects and services.
 
 <sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Video](https://dauphinsss.dev/projects/galeria/slash.mp4)
+[Video](https://dauphinsss.dev/projects/galeria/slash.mp4?v=2)
 
 </td>
 </tr>

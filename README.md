@@ -91,15 +91,15 @@ Catálogo inmobiliario de Cochabamba con filtros de alquiler y venta, fichas de 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://dauphinsss.dev/projects/galeria/slash.mp4"><img src="assets/perfil/slash.webp" width="100%" alt="Slash: portada del estudio de software"></a>
+<a href="https://dauphinsss.dev/projects/galeria/slash.mp4?v=2"><img src="assets/perfil/slash.webp" width="100%" alt="Slash: anillo de proyectos en 3D alrededor del logotipo"></a>
 
 **Slash**
 
-Sitio de un estudio de software. Una galería en movimiento presenta sus proyectos y servicios a medida que se avanza.
+Sitio de un estudio de software. Una escena 3D cambia de forma al avanzar y presenta sus proyectos y servicios.
 
 <sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Video](https://dauphinsss.dev/projects/galeria/slash.mp4)
+[Video](https://dauphinsss.dev/projects/galeria/slash.mp4?v=2)
 
 </td>
 </tr>

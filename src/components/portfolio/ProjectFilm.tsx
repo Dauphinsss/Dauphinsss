@@ -24,6 +24,9 @@ export type Work = {
   label: string;
 };
 export const base = "/projects/galeria/";
+// Browsers keep the recordings for hours: raise the number when one is replaced.
+const takes: Record<string, number> = { slash: 2 };
+export const film = (id: string) => `${base}${id}.mp4${takes[id] ? `?v=${takes[id]}` : ""}`;
 export const num = (i: number) => String(i).padStart(2, "0");
 export const words = {
   es: {
@@ -122,7 +125,7 @@ export default function Film({ work, lang, preview, open, onScreen = false, sele
         aria-label={`${t.more} · ${work.name}`}
       >
         <video
-          src={`${base}${work.video}.mp4`}
+          src={film(work.video)}
           ref={video}
           poster={work.shots[0].src}
           muted

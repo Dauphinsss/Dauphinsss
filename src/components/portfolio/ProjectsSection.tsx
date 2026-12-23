@@ -9,7 +9,7 @@ import DownloadLink from "./DownloadLink";
 import FlowerMark from "./FlowerMark";
 import KineticTitle from "./KineticTitle";
 import ProjectDeck from "./ProjectDeck";
-import Film, { base, type Mobile, num, type Work, words } from "./ProjectFilm";
+import Film, { base, film, type Mobile, num, type Work, words } from "./ProjectFilm";
 import ProjectStack from "./ProjectStack";
 import "../../styles/gallery.css";
 import "../../styles/deck.css";
@@ -122,7 +122,7 @@ function Viewer({
             </a>
           ) : (
             <video
-              src={base.concat(work.video, ".mp4")}
+              src={film(work.video)}
               autoPlay
               muted
               loop
