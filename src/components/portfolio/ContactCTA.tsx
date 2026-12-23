@@ -43,9 +43,7 @@ export default function ContactCTA({ title, labels, email, whatsapp, cv }: Props
           <span className="cta-lead" style={fit(lead)}>
             {lead}
           </span>{" "}
-          <PixelWord from={2} style={fit(word)}>
-            {word}
-          </PixelWord>
+          <PixelWord style={fit(word)}>{word}</PixelWord>
         </h2>
         <div className="cta-actions mt-7 flex flex-wrap gap-3">
           <a
