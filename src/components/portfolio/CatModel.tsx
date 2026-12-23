@@ -112,13 +112,13 @@ export default function CatModel({ className }: Props) {
       };
       if (!reduced) window.addEventListener("pointermove", onPointer, { passive: true });
 
-      // It looks at the cursor or the finger. Drag to spin it, click to make it wave.
+      // It looks at the cursor or the finger. Drag to spin it, click to make it hop and sway.
+      // The arms stay still: they are modelled hugging the carrot, and turning them tears the
+      // shoulder and sinks the paw into it.
       gltf.scene.updateMatrixWorld(true);
       const pose = (name: string) => poser(three, gltf.scene.getObjectByName(name));
       const head = pose("Head");
       const chest = pose("Spine02");
-      const arm = pose("R_Upperarm");
-      const otherArm = pose("L_Upperarm");
       let spin = reduced ? 0 : -4.4;
       let velocity = 0;
       let grip: { id: number; x: number; y: number; from: number } | null = null;
@@ -162,21 +162,19 @@ export default function CatModel({ className }: Props) {
         const since = performance.now() / 1000 - greeted;
         const cheer = since < 1.7 ? Math.sin((since / 1.7) * Math.PI) : 0;
         const hop = since < 0.62 ? Math.sin((since / 0.62) * Math.PI) : 0;
+        const sway = cheer * Math.sin(since * 11);
         const landing = 1 - Math.min(t * 1.1, 1);
         pivot.rotation.set(
           lookY * 0.16,
           spin + Math.sin(t * 0.5) * 0.12 + lookX * (phone ? 0 : 0.7) + scrolled * 2.4,
-          Math.sin(t * 0.9) * 0.012,
+          Math.sin(t * 0.9) * 0.012 + sway * 0.055,
         );
         pivot.position.y =
           extent * (Math.sin(t * 1.6) * 0.008 + hop * 0.09 + landing ** 3 * 0.5) -
           scrolled * extent * 0.06;
         pivot.scale.multiply(stretch.set(1 - hop * 0.03, 1 + hop * 0.045, 1 - hop * 0.03));
-        head(lookY * 0.5, lookX * 0.75, Math.sin(t * 0.9) * 0.05 + cheer * 0.14);
+        head(lookY * 0.5, lookX * 0.75, Math.sin(t * 0.9) * 0.05 - sway * 0.09);
         chest(Math.sin(t * 1.6) * 0.018, lookX * 0.12, 0);
-        const wag = Math.sin(since * 15) * 0.16;
-        arm(0, 0, cheer * (0.62 + wag));
-        otherArm(0, 0, -cheer * (0.16 + wag * 0.4));
       };
 
       // A pinned cover stays "visible" after the projects have slid over it.
