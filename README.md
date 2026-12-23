@@ -1,7 +1,5 @@
-<a href="https://dauphinsss.vercel.app">
+<a href="https://dauphinsss.dev">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/perfil/portada-oscuro-fija.webp">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/perfil/portada-claro-fija.webp">
     <source media="(prefers-color-scheme: dark)" srcset="assets/perfil/portada-oscuro.webp">
     <img src="assets/perfil/portada-claro.webp" width="100%" alt="Marcos Velasquez Vela, con el gato de su portafolio sobre una trama de puntos naranja">
   </picture>
@@ -17,16 +15,16 @@ Diseño y construyo sitios web, aplicaciones y sistemas a medida, desde la inter
 
 **Estoy abierto a ofertas de trabajo y proyectos por encargo.** &nbsp;[English version](README.en.md)
 
-<a href="https://dauphinsss.vercel.app"><img src="assets/perfil/boton-portafolio.png" height="38" alt="Ver portafolio"></a> <a href="mailto:marcosvelasquezvela123@gmail.com"><img src="assets/perfil/boton-correo.png" height="38" alt="Correo"></a> <a href="https://www.linkedin.com/in/dauphinsss/"><img src="assets/perfil/boton-linkedin.png" height="38" alt="LinkedIn"></a> <a href="https://wa.me/59172776768"><img src="assets/perfil/boton-whatsapp.png" height="38" alt="WhatsApp"></a>
+<a href="https://dauphinsss.dev"><img src="assets/perfil/boton-portafolio.png" height="38" alt="Ver portafolio"></a> <a href="mailto:marcosvelasquezvela123@gmail.com"><img src="assets/perfil/boton-correo.png" height="38" alt="Correo"></a> <a href="https://www.linkedin.com/in/dauphinsss/"><img src="assets/perfil/boton-linkedin.png" height="38" alt="LinkedIn"></a> <a href="https://wa.me/59172776768"><img src="assets/perfil/boton-whatsapp.png" height="38" alt="WhatsApp"></a>
 
 ## En qué puedo ayudar
 
 | Servicio | Qué incluye | Ejemplo |
 | --- | --- | --- |
-| **Sitios web** | Páginas para captar clientes, catálogos y portafolios | [Valle Andino](https://dauphinsss.vercel.app/projects/galeria/valle.mp4) |
+| **Sitios web** | Páginas para captar clientes, catálogos y portafolios | [Valle Andino](https://dauphinsss.dev/projects/galeria/valle.mp4) |
 | **Apps móviles** | Aplicaciones con React Native, desde el diseño hasta la tienda | [Informática Art](https://play.google.com/store/apps/details?id=com.informatica.app) |
 | **Sistemas a medida** | Paneles para gestionar contenidos, usuarios y operaciones | [Bebras Bolivia](https://bebras.org.bo) |
-| **Experiencias 3D** | Recorridos interactivos de edificios y productos en el navegador | [ZAHADID](https://dauphinsss.vercel.app/projects/galeria/zaha.mp4) |
+| **Experiencias 3D** | Recorridos interactivos de edificios y productos en el navegador | [ZAHADID](https://dauphinsss.dev/projects/galeria/zaha.mp4) |
 | **Automatización con IA** | Flujos que clasifican datos, responden consultas y generan informes | [Ayni](https://cochatech.vercel.app) |
 | **Cursos y talleres** | Clases prácticas de IA y programación para equipos y estudiantes | [Lista de clases](https://www.youtube.com/playlist?list=PLI2f3QBDg4JM) |
 
@@ -46,7 +44,7 @@ Antes del concurso, la plataforma pasó de soportar 35 inicios simultáneos a 1.
 
 <sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/express.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Express&nbsp;&nbsp; <img src="assets/perfil/iconos/prisma.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Prisma&nbsp;&nbsp; <img src="assets/perfil/iconos/cloudflare.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Cloudflare&nbsp;&nbsp; <img src="assets/perfil/iconos/tailwind.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Tailwind&nbsp;CSS</sub>
 
-[Sitio](https://bebras.org.bo) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.vercel.app/projects/galeria/contest.mp4)
+[Sitio](https://bebras.org.bo) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.dev/projects/galeria/contest.mp4)
 
 <table>
 <tr>
@@ -60,12 +58,12 @@ App publicada en Google Play para que estudiantes de la UMSS encuentren y compar
 
 <sub><img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;Native&nbsp;&nbsp; <img src="assets/perfil/iconos/expo.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Expo&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/firebase.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Firebase</sub>
 
-[Google Play](https://play.google.com/store/apps/details?id=com.informatica.app) · [Código](https://github.com/Dauphinsss/informatica-mobile) · [Video](https://dauphinsss.vercel.app/projects/galeria/informatica.mp4)
+[Google Play](https://play.google.com/store/apps/details?id=com.informatica.app) · [Código](https://github.com/Dauphinsss/informatica-mobile) · [Video](https://dauphinsss.dev/projects/galeria/informatica.mp4)
 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://dauphinsss.vercel.app/projects/galeria/zaha.mp4"><img src="assets/perfil/zahadid.webp" width="100%" alt="ZAHADID: maqueta 3D de un edificio"></a>
+<a href="https://dauphinsss.dev/projects/galeria/zaha.mp4"><img src="assets/perfil/zahadid.webp" width="100%" alt="ZAHADID: maqueta 3D de un edificio"></a>
 
 **ZAHADID**
 
@@ -73,14 +71,14 @@ Experiencia inmobiliaria que conecta la fachada en 3D con los planos. Al elegir 
 
 <sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Video](https://dauphinsss.vercel.app/projects/galeria/zaha.mp4)
+[Video](https://dauphinsss.dev/projects/galeria/zaha.mp4)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://dauphinsss.vercel.app/projects/galeria/valle.mp4"><img src="assets/perfil/valle.webp" width="100%" alt="Valle Andino: portada del catálogo inmobiliario"></a>
+<a href="https://dauphinsss.dev/projects/galeria/valle.mp4"><img src="assets/perfil/valle.webp" width="100%" alt="Valle Andino: portada del catálogo inmobiliario"></a>
 
 **Valle Andino**
 
@@ -88,12 +86,12 @@ Catálogo inmobiliario de Cochabamba con filtros de alquiler y venta, fichas de 
 
 <sub><img src="assets/perfil/iconos/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Python&nbsp;&nbsp; <img src="assets/perfil/iconos/flask.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Flask&nbsp;&nbsp; <img src="assets/perfil/iconos/javascript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;JavaScript</sub>
 
-[Video](https://dauphinsss.vercel.app/projects/galeria/valle.mp4)
+[Video](https://dauphinsss.dev/projects/galeria/valle.mp4)
 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://dauphinsss.vercel.app/projects/galeria/slash.mp4"><img src="assets/perfil/slash.webp" width="100%" alt="Slash: portada del estudio de software"></a>
+<a href="https://dauphinsss.dev/projects/galeria/slash.mp4"><img src="assets/perfil/slash.webp" width="100%" alt="Slash: portada del estudio de software"></a>
 
 **Slash**
 
@@ -101,7 +99,7 @@ Sitio de un estudio de software. Una galería en movimiento presenta sus proyect
 
 <sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Video](https://dauphinsss.vercel.app/projects/galeria/slash.mp4)
+[Video](https://dauphinsss.dev/projects/galeria/slash.mp4)
 
 </td>
 </tr>
@@ -111,15 +109,15 @@ Sitio de un estudio de software. Una galería en movimiento presenta sus proyect
 
 | Proyecto | Descripción | Enlaces |
 | --- | --- | --- |
-| **BanexReintegra** | Simulador de reintegros por pagos QR<br><sub>Astro, NestJS, Prisma</sub> | [Código](https://github.com/Dauphinsss/banexcoin-two)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/banex.mp4) |
-| **Flux** | Lector de PDF con pestañas para Windows<br><sub>Tauri, React</sub> | [Código](https://github.com/Dauphinsss/flux)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/flux.mp4) |
-| **Airbnb&nbsp;Semantic** | Buscador que convierte preguntas en tres idiomas en consultas SPARQL<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/airbnb-semantic)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/semantic.mp4) |
+| **BanexReintegra** | Simulador de reintegros por pagos QR<br><sub>Astro, NestJS, Prisma</sub> | [Código](https://github.com/Dauphinsss/banexcoin-two)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/banex.mp4) |
+| **Flux** | Lector de PDF con pestañas para Windows<br><sub>Tauri, React</sub> | [Código](https://github.com/Dauphinsss/flux)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/flux.mp4) |
+| **Airbnb&nbsp;Semantic** | Buscador que convierte preguntas en tres idiomas en consultas SPARQL<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/airbnb-semantic)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/semantic.mp4) |
 | **Informática&nbsp;UMSS** | Recorrido interactivo por la carrera y su malla curricular<br><sub>Next.js, Three.js, GSAP</sub> | [Demo](https://infomatica.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/informatica-web) |
 | **Accessibleforces** | Entorno de programación competitiva con opciones de accesibilidad<br><sub>Astro, React</sub> | [Demo](https://codeforces-one.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/codeforces) |
 | **Ayni** | Consejero de gastos cotidianos en lenguaje natural<br><sub>Astro, React, Gemini</sub> | [Demo](https://cochatech.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/cochatech) |
 | **webSISS** | Propuesta de portal académico universitario<br><sub>Astro, React</sub> | [Demo](https://websiss.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/websiss) |
 | **SansiStore** | Interfaz móvil de una tienda con búsqueda y filtros<br><sub>Astro, React, Firebase</sub> | [Demo](https://sansistore.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/sansistore) |
-| **EcoRecicla** | Prototipo de reciclaje con ahorro de CO₂ y canje de puntos<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/ecorecicla)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/eco.mp4) |
+| **EcoRecicla** | Prototipo de reciclaje con ahorro de CO₂ y canje de puntos<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/ecorecicla)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/eco.mp4) |
 
 <details>
 <summary><b>Ver otros trabajos</b></summary>
@@ -127,16 +125,16 @@ Sitio de un estudio de software. Una galería en movimiento presenta sus proyect
 
 | Proyecto | Descripción | Enlaces |
 | --- | --- | --- |
-| **Auxiliatura** | Ejercicios interactivos de Java con editor y pistas<br><sub>Next.js, Firebase, Java</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/sheet.mp4) |
-| **ZAHA&nbsp;Apartments** | Invitación digital con confirmación de asistencia<br><sub>Astro, GSAP, Apps Script</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/invita.mp4) |
-| **Herbas** | Propuesta web para un estudio de arquitectura<br><sub>Astro, GSAP, Lenis</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/herbas.mp4) |
-| **Departamento&nbsp;3D** | Visor de un departamento amueblado<br><sub>Three.js, Vite</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/depa.mp4) |
-| **Audio&nbsp;Streamer** | Audio de la PC en el navegador del teléfono<br><sub>Python, aiohttp, WASAPI</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/audio.mp4) |
+| **Auxiliatura** | Ejercicios interactivos de Java con editor y pistas<br><sub>Next.js, Firebase, Java</sub> | [Video](https://dauphinsss.dev/projects/galeria/sheet.mp4) |
+| **ZAHA&nbsp;Apartments** | Invitación digital con confirmación de asistencia<br><sub>Astro, GSAP, Apps Script</sub> | [Video](https://dauphinsss.dev/projects/galeria/invita.mp4) |
+| **Herbas** | Propuesta web para un estudio de arquitectura<br><sub>Astro, GSAP, Lenis</sub> | [Video](https://dauphinsss.dev/projects/galeria/herbas.mp4) |
+| **Departamento&nbsp;3D** | Visor de un departamento amueblado<br><sub>Three.js, Vite</sub> | [Video](https://dauphinsss.dev/projects/galeria/depa.mp4) |
+| **Audio&nbsp;Streamer** | Audio de la PC en el navegador del teléfono<br><sub>Python, aiohttp, WASAPI</sub> | [Video](https://dauphinsss.dev/projects/galeria/audio.mp4) |
 | **Redibo** | Alquiler de vehículos, proyecto universitario en equipo<br><sub>TypeScript, JavaScript</sub> | [Web](https://github.com/Dauphinsss/Redibo-Frontend)&nbsp;· [API](https://github.com/Dauphinsss/Redibo-Backend) |
 | **Pyson** | Plataforma para aprender Python<br><sub>TypeScript</sub> | [Web](https://github.com/Dauphinsss/genfront)&nbsp;· [API](https://github.com/Dauphinsss/genback) |
 | **EcoXchange** | Trueque con créditos verdes<br><sub>TypeScript</sub> | [Código](https://github.com/Dauphinsss/ecoxchange) |
 | **Clasificación&nbsp;de&nbsp;noticias** | Agrupación de textos por tema<br><sub>Python</sub> | [Código](https://github.com/Dauphinsss/ClasificacionDeNoticias) |
-| **Portafolio&nbsp;2025** | Primera versión de mi portafolio<br><sub>Next.js, Prisma, GSAP</sub> | [Código](https://github.com/Dauphinsss/Portafolio-Dauphinsss)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/old.mp4) |
+| **Portafolio&nbsp;2025** | Primera versión de mi portafolio<br><sub>Next.js, Prisma, GSAP</sub> | [Código](https://github.com/Dauphinsss/Portafolio-Dauphinsss)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/old.mp4) |
 
 </details>
 
