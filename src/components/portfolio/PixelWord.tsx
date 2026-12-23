@@ -3,14 +3,16 @@ import { type CSSProperties, useEffect, useState } from "react";
 const VARIANTS = ["", " Square", " Triangle", " Grid", " Line"].map((name) => `Geist Pixel${name}`);
 
 /**
- * A word in Geist Pixel that blinks every few seconds and shows another cut for a
- * moment. All the cuts share the same widths, so nothing around it moves.
+ * A word whose letters take turns wearing every cut of Geist Pixel. All the cuts
+ * share the same widths, so nothing around it moves. `from` is the resting one.
  */
 export default function PixelWord({
   children,
+  from = 0,
   style,
 }: {
   children: string;
+  from?: number;
   style?: CSSProperties;
 }) {
   const [ready, setReady] = useState(false);
@@ -35,7 +37,7 @@ export default function PixelWord({
           <span
             key={children.slice(0, index + 1)}
             className="pixel-letter"
-            style={{ "--n": index } as CSSProperties}
+            style={{ "--n": index, "--from": from } as CSSProperties}
           >
             {letter}
           </span>
