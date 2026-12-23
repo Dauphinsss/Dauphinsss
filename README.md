@@ -1,257 +1,166 @@
-<div align="center">
-
 <a href="https://dauphinsss.vercel.app">
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=020202&height=220&section=header&text=Marcos%20Velasquez%20Vela&fontSize=52&fontColor=ffffff&fontAlignY=36&desc=%40Dauphinsss%20%C2%B7%20Fullstack%20Developer%20%C2%B7%20Bolivia&descSize=18&descAlignY=58&animation=twinkling"/>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/perfil/portada-oscuro-fija.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/perfil/portada-claro-fija.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/perfil/portada-oscuro.webp">
+    <img src="assets/perfil/portada-claro.webp" width="100%" alt="Marcos Velasquez Vela, con el gato de su portafolio sobre una trama de puntos naranja">
+  </picture>
 </a>
 
-<img src="https://readme-typing-svg.demolab.com?font=Geist+Mono&weight=500&size=18&pause=900&color=8A8A8A&center=true&vCenter=true&width=680&height=42&lines=Web%2C+mobile+y+desktop...+y+mucho+m%C3%A1s%2C+creo.;...soy+bueno%2C+lo+prometo.;Construyo+cosas+reales+para+Bolivia.;Obsesionado+con+que+todo+se+sienta+vivo." alt="typing"/>
+# Desarrollador full-stack web y móvil
 
-<br/>
+Diseño y construyo sitios web, aplicaciones y sistemas a medida, desde la interfaz hasta la base de datos y la puesta en producción. Trabajo desde Bolivia y estudio Ingeniería Informática.
 
-<img src="https://img.shields.io/badge/-Bolivia%20%F0%9F%87%A7%F0%9F%87%B4-020202?style=for-the-badge&labelColor=020202" alt="Bolivia"/>
-<img src="https://img.shields.io/badge/-Ing.%20Inform%C3%A1tica-020202?style=for-the-badge&labelColor=020202" alt="Ing Informatica"/>
-<img src="https://img.shields.io/badge/-Fullstack-020202?style=for-the-badge&labelColor=020202" alt="Fullstack"/>
-<br/>
-<img src="https://komarev.com/ghpvc/?username=Dauphinsss&style=flat-square&color=020202&label=visitas" alt="views"/>
-<a href="https://github.com/Dauphinsss?tab=followers"><img src="https://img.shields.io/github/followers/Dauphinsss?style=flat-square&color=020202&labelColor=020202&logo=github&label=seguidores" alt="followers"/></a>
+- **Más de 1.000 descargas** en Google Play con Informática Art, una app de apuntes para universitarios.
+- **1.866 estudiantes** rindieron en línea la primera edición nacional de Bebras Bolivia.
+- **2 años** como auxiliar de docencia universitaria y 13 clases de IA dictadas para dos instituciones.
 
-</div>
+**Estoy abierto a ofertas de trabajo y proyectos por encargo.** &nbsp;[English version](README.en.md)
 
-<img src="https://raw.githubusercontent.com/Dauphinsss/Dauphinsss/output/github-contribution-grid-snake-dark.svg" width="100%" alt=""/>
+<a href="https://dauphinsss.vercel.app"><img src="assets/perfil/boton-portafolio.png" height="38" alt="Ver portafolio"></a> <a href="mailto:marcosvelasquezvela123@gmail.com"><img src="assets/perfil/boton-correo.png" height="38" alt="Correo"></a> <a href="https://www.linkedin.com/in/dauphinsss/"><img src="assets/perfil/boton-linkedin.png" height="38" alt="LinkedIn"></a> <a href="https://wa.me/59172776768"><img src="assets/perfil/boton-whatsapp.png" height="38" alt="WhatsApp"></a>
 
-<div align="center">
+## En qué puedo ayudar
 
-###  ·  S O B R E   M Í  ·
+| Servicio | Qué incluye | Ejemplo |
+| --- | --- | --- |
+| **Sitios web** | Páginas para captar clientes, catálogos y portafolios | [Valle Andino](https://dauphinsss.vercel.app/projects/galeria/valle.mp4) |
+| **Apps móviles** | Aplicaciones con React Native, desde el diseño hasta la tienda | [Informática Art](https://play.google.com/store/apps/details?id=com.informatica.app) |
+| **Sistemas a medida** | Paneles para gestionar contenidos, usuarios y operaciones | [Bebras Bolivia](https://bebras.org.bo) |
+| **Experiencias 3D** | Recorridos interactivos de edificios y productos en el navegador | [ZAHADID](https://dauphinsss.vercel.app/projects/galeria/zaha.mp4) |
+| **Automatización con IA** | Flujos que clasifican datos, responden consultas y generan informes | [Ayni](https://cochatech.vercel.app) |
+| **Cursos y talleres** | Clases prácticas de IA y programación para equipos y estudiantes | [Lista de clases](https://www.youtube.com/playlist?list=PLI2f3QBDg4JM) |
 
-</div>
+## Proyectos destacados
 
-> Hola, soy **Marko**. Sé muchas cosas como desarrollador, por eso soy fullstack y, em…, mmm…, bueno —
-> quiero construir cosas que importen. Así que hago proyectos reales para mostrar lo que puedo hacer. 🇧🇴
+<a href="https://bebras.org.bo"><img src="assets/perfil/bebras.webp" width="100%" alt="Bebras Bolivia: sitio oficial y gestor de contenidos"></a>
 
-```ts
-const marko = {
-  base:        "Bolivia",
-  rol:         "Fullstack — web · mobile · desktop",
-  estudiando:  "Ingeniería Informática",
-  obsesión:    "que cada interfaz se sienta viva",
-  herramientas:["GSAP", "Framer Motion", "microinteracciones"],
-  offline:     ["gaming", "música", "anime"],
-} as const;
-```
+### Bebras Bolivia
 
-<img src="https://raw.githubusercontent.com/Dauphinsss/Dauphinsss/output/github-contribution-grid-snake-dark.svg" width="100%" alt=""/>
+Sitio oficial, gestor de contenidos propio y plataforma en línea para el concurso nacional de pensamiento computacional. La primera edición llegó a 8 departamentos del país.
 
-<div align="center">
+| Inscritos | Pruebas entregadas | Respuestas guardadas | Colegios |
+| :---: | :---: | :---: | :---: |
+| **2.360** | **1.866** | **24.761** | **51** |
 
-###  ·  P R O Y E C T O S  ·
+Antes del concurso, la plataforma pasó de soportar 35 inicios simultáneos a 1.500 en una prueba de carga con usuarios simulados. El cambio fue servir las preguntas desde Cloudflare R2 y añadir reintentos. En la segunda ejecución no falló ninguna de las 41.907 solicitudes.
 
-<sub>selección de proyectos · <a href="https://dauphinsss.vercel.app">dauphinsss.vercel.app</a></sub>
+<sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/express.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Express&nbsp;&nbsp; <img src="assets/perfil/iconos/prisma.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Prisma&nbsp;&nbsp; <img src="assets/perfil/iconos/cloudflare.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Cloudflare&nbsp;&nbsp; <img src="assets/perfil/iconos/tailwind.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Tailwind&nbsp;CSS</sub>
 
-</div>
+[Sitio](https://bebras.org.bo) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.vercel.app/projects/galeria/contest.mp4)
 
-<br/>
-
-<table width="100%">
+<table>
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://bebras.org.bo"><img width="100%" src="assets/projects/bebras.png" alt="Bebras Bolivia"/></a>
+<a href="https://play.google.com/store/apps/details?id=com.informatica.app"><img src="assets/perfil/informatica.webp" width="100%" alt="Informática Art: tres pantallas de la aplicación"></a>
 
-#### ★ Bebras Bolivia &nbsp;<sub>`proyecto principal`</sub>
-Sitio oficial del concurso boliviano de pensamiento computacional, con un CMS propio para administrar todo el contenido.
+**Informática Art**
 
-<img src="https://img.shields.io/badge/Astro-020202?style=flat-square&logo=astro&logoColor=white"/> <img src="https://img.shields.io/badge/React-020202?style=flat-square&logo=react&logoColor=white"/> <img src="https://img.shields.io/badge/Tailwind-020202?style=flat-square&logo=tailwindcss&logoColor=white"/> <img src="https://img.shields.io/badge/Bun-020202?style=flat-square&logo=bun&logoColor=white"/>
+App publicada en Google Play para que estudiantes de la UMSS encuentren y compartan apuntes, exámenes y videos por materia. Supera las 1.000 descargas.
 
-[↗ Demo](https://bebras.org.bo) · [Repo](https://github.com/Dauphinsss/bebras-bolivia-web)
+<sub><img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;Native&nbsp;&nbsp; <img src="assets/perfil/iconos/expo.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Expo&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/firebase.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Firebase</sub>
+
+[Google Play](https://play.google.com/store/apps/details?id=com.informatica.app) · [Código](https://github.com/Dauphinsss/informatica-mobile) · [Video](https://dauphinsss.vercel.app/projects/galeria/informatica.mp4)
 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://dauphinsss.vercel.app/projects/galeria/infoweb.mp4"><img width="100%" src="assets/projects/informatica.png" alt="Informática UMSS"/></a>
+<a href="https://dauphinsss.vercel.app/projects/galeria/zaha.mp4"><img src="assets/perfil/zahadid.webp" width="100%" alt="ZAHADID: maqueta 3D de un edificio"></a>
 
-#### ▸ Informática &nbsp;<sub>`UMSS`</sub>
-Una guía interactiva de la carrera y su malla curricular.
+**ZAHADID**
 
-<img src="https://img.shields.io/badge/Next.js-020202?style=flat-square&logo=nextdotjs&logoColor=white"/> <img src="https://img.shields.io/badge/TypeScript-020202?style=flat-square&logo=typescript&logoColor=white"/>
+Experiencia inmobiliaria que conecta la fachada en 3D con los planos. Al elegir un piso se explora la distribución de sus departamentos.
 
-[↗ Ver video](https://dauphinsss.vercel.app/projects/galeria/infoweb.mp4) · [Repo](https://github.com/Dauphinsss/informatica-web)
+<sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
+
+[Video](https://dauphinsss.vercel.app/projects/galeria/zaha.mp4)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://websiss.vercel.app"><img width="100%" src="assets/projects/websiss.png" alt="webSISS UMSS"/></a>
+<a href="https://dauphinsss.vercel.app/projects/galeria/valle.mp4"><img src="assets/perfil/valle.webp" width="100%" alt="Valle Andino: portada del catálogo inmobiliario"></a>
 
-#### ▸ webSISS
-Portal académico de la UMSS Cochabamba: inscripciones, calificaciones, horarios y gestión, con acceso para estudiantes, docentes y postulantes.
+**Valle Andino**
 
-<img src="https://img.shields.io/badge/Astro-020202?style=flat-square&logo=astro&logoColor=white"/> <img src="https://img.shields.io/badge/TypeScript-020202?style=flat-square&logo=typescript&logoColor=white"/>
+Catálogo inmobiliario de Cochabamba con filtros de alquiler y venta, fichas de propiedades y formulario para coordinar visitas.
 
-[↗ Demo](https://websiss.vercel.app) · [Repo](https://github.com/Dauphinsss/websiss)
+<sub><img src="assets/perfil/iconos/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Python&nbsp;&nbsp; <img src="assets/perfil/iconos/flask.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Flask&nbsp;&nbsp; <img src="assets/perfil/iconos/javascript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;JavaScript</sub>
 
-</td>
-<td width="50%" valign="top">
-
-<a href="https://cochatech.vercel.app"><img width="100%" src="assets/projects/ayni.png" alt="Ayni"/></a>
-
-#### ▸ Ayni
-Consejero financiero con IA (Gemini): preguntas en lenguaje natural y recibes un veredicto claro. Todo vive en tu navegador.
-
-<img src="https://img.shields.io/badge/Astro-020202?style=flat-square&logo=astro&logoColor=white"/> <img src="https://img.shields.io/badge/Gemini-020202?style=flat-square&logo=googlegemini&logoColor=white"/>
-
-[↗ Demo](https://cochatech.vercel.app) · [Repo](https://github.com/Dauphinsss/cochatech)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<a href="https://codeforces-one.vercel.app"><img width="100%" src="assets/projects/accessibleforces.png" alt="Accessibleforces"/></a>
-
-#### ▸ Accessibleforces
-Clon de Codeforces para programación competitiva, reconstruido con foco real en accesibilidad (WCAG 2.2 AA).
-
-<img src="https://img.shields.io/badge/Astro-020202?style=flat-square&logo=astro&logoColor=white"/> <img src="https://img.shields.io/badge/React-020202?style=flat-square&logo=react&logoColor=white"/>
-
-[↗ Demo](https://codeforces-one.vercel.app) · [Repo](https://github.com/Dauphinsss/codeforces)
+[Video](https://dauphinsss.vercel.app/projects/galeria/valle.mp4)
 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://sansistore.vercel.app"><img width="100%" src="assets/projects/sansistore.png" alt="Sansistore"/></a>
+<a href="https://dauphinsss.vercel.app/projects/galeria/slash.mp4"><img src="assets/perfil/slash.webp" width="100%" alt="Slash: portada del estudio de software"></a>
 
-#### ▸ SansiStore
-Tienda online de moda con catálogo, colecciones y carrito de compras.
+**Slash**
 
-<img src="https://img.shields.io/badge/TypeScript-020202?style=flat-square&logo=typescript&logoColor=white"/>
+Sitio de un estudio de software. Una galería en movimiento presenta sus proyectos y servicios a medida que se avanza.
 
-[↗ Demo](https://sansistore.vercel.app) · [Repo](https://github.com/Dauphinsss/sansistore)
+<sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<a href="https://dauphinsss.vercel.app/projects/galeria/slash.mp4"><img width="100%" src="public/projects/galeria/slash.jpg" alt="Slash"/></a>
-
-#### ▸ Slash
-Sitio de un estudio de software con una galería animada de proyectos.
-
-<img src="https://img.shields.io/badge/Next.js-020202?style=flat-square&logo=nextdotjs&logoColor=white"/> <img src="https://img.shields.io/badge/Three.js-020202?style=flat-square&logo=threedotjs&logoColor=white"/> <img src="https://img.shields.io/badge/GSAP-020202?style=flat-square&logo=gsap&logoColor=white"/>
-
-[↗ Ver video](https://dauphinsss.vercel.app/projects/galeria/slash.mp4)
-
-</td>
-<td width="50%" valign="top">
-
-<a href="https://dauphinsss.vercel.app/projects/galeria/contest.mp4"><img width="100%" src="public/projects/galeria/contest2.jpg" alt="Desafío Bebras"/></a>
-
-#### ▸ Desafío Bebras
-Plataforma de la primera edición nacional. 1.866 estudiantes de 51 colegios completaron el desafío.
-
-<img src="https://img.shields.io/badge/React-020202?style=flat-square&logo=react&logoColor=white"/> <img src="https://img.shields.io/badge/Prisma-020202?style=flat-square&logo=prisma&logoColor=white"/> <img src="https://img.shields.io/badge/Cloudflare-020202?style=flat-square&logo=cloudflare&logoColor=white"/>
-
-[↗ Ver video](https://dauphinsss.vercel.app/projects/galeria/contest.mp4) · [Repo](https://github.com/Dauphinsss/bebras-contest)
+[Video](https://dauphinsss.vercel.app/projects/galeria/slash.mp4)
 
 </td>
 </tr>
 </table>
 
-### Más proyectos
+## Más proyectos con código público
 
-| Proyecto | Código | Video |
+| Proyecto | Descripción | Enlaces |
 | --- | --- | --- |
-| BanexReintegra · simulación de reintegros QR | [Astro y NestJS](https://github.com/Dauphinsss/banexcoin-two) | [Recorrido](https://dauphinsss.vercel.app/projects/galeria/banex.mp4) |
-| Flux · lector de PDF | [Tauri y React](https://github.com/Dauphinsss/flux) | [Recorrido](https://dauphinsss.vercel.app/projects/galeria/flux.mp4) |
-| Airbnb Semantic · búsqueda multilingüe | [Next.js y SPARQL](https://github.com/Dauphinsss/airbnb-semantic) | [Montaje](https://dauphinsss.vercel.app/projects/galeria/semantic.mp4) |
-| EcoRecicla · reciclaje y recompensas | [Next.js](https://github.com/Dauphinsss/ecorecicla) | [Recorrido](https://dauphinsss.vercel.app/projects/galeria/eco.mp4) |
-| Informática Art · apuntes universitarios | [React Native](https://github.com/Dauphinsss/informatica-mobile) | [Montaje](https://dauphinsss.vercel.app/projects/galeria/informatica.mp4) |
+| **BanexReintegra** | Simulador de reintegros por pagos QR<br><sub>Astro, NestJS, Prisma</sub> | [Código](https://github.com/Dauphinsss/banexcoin-two)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/banex.mp4) |
+| **Flux** | Lector de PDF con pestañas para Windows<br><sub>Tauri, React</sub> | [Código](https://github.com/Dauphinsss/flux)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/flux.mp4) |
+| **Airbnb&nbsp;Semantic** | Buscador que convierte preguntas en tres idiomas en consultas SPARQL<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/airbnb-semantic)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/semantic.mp4) |
+| **Informática&nbsp;UMSS** | Recorrido interactivo por la carrera y su malla curricular<br><sub>Next.js, Three.js, GSAP</sub> | [Demo](https://infomatica.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/informatica-web) |
+| **Accessibleforces** | Entorno de programación competitiva con opciones de accesibilidad<br><sub>Astro, React</sub> | [Demo](https://codeforces-one.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/codeforces) |
+| **Ayni** | Consejero de gastos cotidianos en lenguaje natural<br><sub>Astro, React, Gemini</sub> | [Demo](https://cochatech.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/cochatech) |
+| **webSISS** | Propuesta de portal académico universitario<br><sub>Astro, React</sub> | [Demo](https://websiss.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/websiss) |
+| **SansiStore** | Interfaz móvil de una tienda con búsqueda y filtros<br><sub>Astro, React, Firebase</sub> | [Demo](https://sansistore.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/sansistore) |
+| **EcoRecicla** | Prototipo de reciclaje con ahorro de CO₂ y canje de puntos<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/ecorecicla)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/eco.mp4) |
 
 <details>
-<summary>Otros repositorios de desarrollo y análisis de datos</summary>
+<summary><b>Ver otros trabajos</b></summary>
+<br>
 
-- Redibo · Alquiler de vehículos en equipo · [Web](https://github.com/Dauphinsss/Redibo-Frontend) · [API](https://github.com/Dauphinsss/Redibo-Backend)
-- Pyson · Aprendizaje de Python · [Web](https://github.com/Dauphinsss/genfront) · [API](https://github.com/Dauphinsss/genback)
-- [EcoXchange](https://github.com/Dauphinsss/ecoxchange) · Trueque con créditos verdes
-- [Clasificación de noticias](https://github.com/Dauphinsss/ClasificacionDeNoticias) · Agrupación de textos en Python
+| Proyecto | Descripción | Enlaces |
+| --- | --- | --- |
+| **Auxiliatura** | Ejercicios interactivos de Java con editor y pistas<br><sub>Next.js, Firebase, Java</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/sheet.mp4) |
+| **ZAHA&nbsp;Apartments** | Invitación digital con confirmación de asistencia<br><sub>Astro, GSAP, Apps Script</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/invita.mp4) |
+| **Herbas** | Propuesta web para un estudio de arquitectura<br><sub>Astro, GSAP, Lenis</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/herbas.mp4) |
+| **Departamento&nbsp;3D** | Visor de un departamento amueblado<br><sub>Three.js, Vite</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/depa.mp4) |
+| **Audio&nbsp;Streamer** | Audio de la PC en el navegador del teléfono<br><sub>Python, aiohttp, WASAPI</sub> | [Video](https://dauphinsss.vercel.app/projects/galeria/audio.mp4) |
+| **Redibo** | Alquiler de vehículos, proyecto universitario en equipo<br><sub>TypeScript, JavaScript</sub> | [Web](https://github.com/Dauphinsss/Redibo-Frontend)&nbsp;· [API](https://github.com/Dauphinsss/Redibo-Backend) |
+| **Pyson** | Plataforma para aprender Python<br><sub>TypeScript</sub> | [Web](https://github.com/Dauphinsss/genfront)&nbsp;· [API](https://github.com/Dauphinsss/genback) |
+| **EcoXchange** | Trueque con créditos verdes<br><sub>TypeScript</sub> | [Código](https://github.com/Dauphinsss/ecoxchange) |
+| **Clasificación&nbsp;de&nbsp;noticias** | Agrupación de textos por tema<br><sub>Python</sub> | [Código](https://github.com/Dauphinsss/ClasificacionDeNoticias) |
+| **Portafolio&nbsp;2025** | Primera versión de mi portafolio<br><sub>Next.js, Prisma, GSAP</sub> | [Código](https://github.com/Dauphinsss/Portafolio-Dauphinsss)&nbsp;· [Video](https://dauphinsss.vercel.app/projects/galeria/old.mp4) |
 
 </details>
 
-<img src="https://raw.githubusercontent.com/Dauphinsss/Dauphinsss/output/github-contribution-grid-snake-dark.svg" width="100%" alt=""/>
+## Experiencia docente
 
-<div align="center">
+| Periodo | Experiencia | Clases |
+| --- | --- | --- |
+| 2025&nbsp;–&nbsp;2026 | **Auxiliar de docencia en Ingeniería Informática**<br>Universidad Mayor de San Simón. Dos años, de enero de 2025 a diciembre de 2026. | [Ver&nbsp;clase](https://www.youtube.com/watch?v=8oy8B2z6SEE) |
+| Agosto&nbsp;2025 | **Instructor de IA para el trabajo y los estudios**<br>Vuela Alto 360. Cinco clases prácticas. | [Ver&nbsp;clases](https://www.youtube.com/playlist?list=PLC9efpZWfzog) |
+| Marzo&nbsp;2025 | **Instructor de IA aplicada al estudio**<br>Confederación Universitaria Boliviana. Ocho clases y un proyecto final, con más de 6.000 vistas. | [Ver&nbsp;clases](https://www.youtube.com/playlist?list=PLI2f3QBDg4JM) |
 
-###  ·  S K I L L S  ·
+## Tecnologías
 
-</div>
+| Área | Con qué trabajo |
+| --- | --- |
+| **Lenguajes** | <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/javascript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;JavaScript&nbsp;&nbsp; <img src="assets/perfil/iconos/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Python&nbsp;&nbsp; <img src="assets/perfil/iconos/rust.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Rust |
+| **Frontend** | <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/angular.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Angular&nbsp;&nbsp; <img src="assets/perfil/iconos/tailwind.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Tailwind&nbsp;CSS |
+| **Móvil y escritorio** | <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;Native&nbsp;&nbsp; <img src="assets/perfil/iconos/expo.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Expo&nbsp;&nbsp; <img src="assets/perfil/iconos/tauri.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Tauri |
+| **Backend** | <img src="assets/perfil/iconos/nodejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Node.js&nbsp;&nbsp; <img src="assets/perfil/iconos/express.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Express&nbsp;&nbsp; <img src="assets/perfil/iconos/nestjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;NestJS&nbsp;&nbsp; <img src="assets/perfil/iconos/flask.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Flask |
+| **Datos e infraestructura** | <img src="assets/perfil/iconos/postgresql.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;PostgreSQL&nbsp;&nbsp; <img src="assets/perfil/iconos/mysql.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;MySQL&nbsp;&nbsp; <img src="assets/perfil/iconos/prisma.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Prisma&nbsp;&nbsp; <img src="assets/perfil/iconos/firebase.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Firebase&nbsp;&nbsp; <img src="assets/perfil/iconos/cloudflare.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Cloudflare&nbsp;&nbsp; <img src="assets/perfil/iconos/docker.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Docker |
+| **3D y animación** | <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/webgl.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;WebGL&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP&nbsp;&nbsp; <img src="assets/perfil/iconos/motion.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Framer&nbsp;Motion |
+| **IA y automatización** | <img src="assets/perfil/iconos/gemini.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Gemini&nbsp;&nbsp; <img src="assets/perfil/iconos/claude.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Claude&nbsp;&nbsp; <img src="assets/perfil/iconos/openai.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;OpenAI&nbsp;&nbsp; <img src="assets/perfil/iconos/mcp.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;MCP&nbsp;&nbsp; <img src="assets/perfil/iconos/n8n.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;n8n |
+| **Herramientas** | <img src="assets/perfil/iconos/git.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Git&nbsp;&nbsp; <img src="assets/perfil/iconos/bun.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Bun&nbsp;&nbsp; <img src="assets/perfil/iconos/vite.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Vite&nbsp;&nbsp; <img src="assets/perfil/iconos/latex.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;LaTeX |
 
-```
-Frontend          JavaScript · TypeScript · React · React Native · Expo · Next.js · Angular · Astro · TailwindCSS
-Backend           Node.js · Express · NestJS · Rust · Python
-Datos             PostgreSQL · MySQL · Prisma · Firebase
-Automatización    n8n · MCP · APIs REST · Webhooks
-IA & Agentes      LLMs · Agentes de IA · Gemini · Claude · OpenAI
-Animación         GSAP · Framer Motion · Tauri
-Tooling           Git · VS Code · LaTeX · Bun · Docker
-```
+## Contacto
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,astro,angular,tailwind,nodejs,nest,rust,python,postgres,prisma,firebase,git,latex,docker&theme=dark&perline=17" alt="skills"/>
-
-<br/><br/>
-
-<img src="https://img.shields.io/badge/n8n-020202?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n"/>
-<img src="https://img.shields.io/badge/MCP-020202?style=for-the-badge&logo=anthropic&logoColor=white" alt="MCP"/>
-<img src="https://img.shields.io/badge/APIs%20REST-020202?style=for-the-badge&logo=fastapi&logoColor=white" alt="REST APIs"/>
-<img src="https://img.shields.io/badge/Agentes%20de%20IA-020202?style=for-the-badge&logo=langchain&logoColor=white" alt="AI Agents"/>
-<img src="https://img.shields.io/badge/Gemini-020202?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini"/>
-<img src="https://img.shields.io/badge/Claude-020202?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude"/>
-<img src="https://img.shields.io/badge/OpenAI-020202?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI"/>
-
-</div>
-
-<img src="https://raw.githubusercontent.com/Dauphinsss/Dauphinsss/output/github-contribution-grid-snake-dark.svg" width="100%" alt=""/>
-
-<div align="center">
-
-###  ·  A C T I V I D A D  ·
-
-<img height="160em" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Dauphinsss&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=00000000&title_color=8A8A8A&icon_color=8A8A8A&text_color=8A8A8A&hide_title=true"/>
-&nbsp;&nbsp;
-<img height="160em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=Dauphinsss&layout=compact&langs_count=8&hide_border=true&bg_color=00000000&title_color=8A8A8A&text_color=8A8A8A"/>
-
-<br/><br/>
-
-<img width="48%" src="https://github-readme-streak-stats-eight.vercel.app/?user=Dauphinsss&hide_border=true&background=00000000&stroke=8A8A8A&ring=FFFFFF&fire=FFFFFF&currStreakLabel=8A8A8A&sideLabels=8A8A8A&dates=8A8A8A&currStreakNum=FFFFFF&sideNums=FFFFFF" alt="streak"/>
-
-<br/><br/>
-
-<img width="92%" src="https://github-readme-activity-graph.vercel.app/graph?username=Dauphinsss&hide_border=true&bg_color=00000000&color=ffffff&line=ffffff&point=8A8A8A&area=true&area_color=1a1a1a&custom_title=Pulso%20de%20commits" alt="activity graph"/>
-
-<br/><br/>
-
-<img src="https://github-profile-trophy.vercel.app/?username=Dauphinsss&theme=matrix&no-frame=true&no-bg=true&margin-w=6&row=1&column=7&title_color=8A8A8A&text_color=8A8A8A" alt="trophies"/>
-
-</div>
-
-<img src="https://raw.githubusercontent.com/Dauphinsss/Dauphinsss/output/github-contribution-grid-snake-dark.svg" width="100%" alt=""/>
-
-<div align="center">
-
-###  ·  C O N T A C T O  ·
-
-<a href="https://github.com/Dauphinsss"><img src="https://img.shields.io/badge/GitHub-020202?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-<a href="https://www.linkedin.com/in/dauphinsss/"><img src="https://img.shields.io/badge/LinkedIn-020202?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="mailto:marcosvelasquezvela123@gmail.com"><img src="https://img.shields.io/badge/Email-020202?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-<a href="https://wa.me/59172776768"><img src="https://img.shields.io/badge/WhatsApp-020202?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/></a>
-<a href="https://www.youtube.com/@dauphinsss"><img src="https://img.shields.io/badge/YouTube-020202?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"/></a>
-
-<br/><br/>
-
-<sub><i>Hecho con mucho ❤ y cafeína.</i></sub>
-
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=020202&height=120&section=footer&animation=twinkling"/>
+Si buscas a alguien para tu equipo o tienes un proyecto en mente, escríbeme a [marcosvelasquezvela123@gmail.com](mailto:marcosvelasquezvela123@gmail.com) o por [WhatsApp](https://wa.me/59172776768). También estoy en [LinkedIn](https://www.linkedin.com/in/dauphinsss/) y [YouTube](https://www.youtube.com/@dauphinsss).
