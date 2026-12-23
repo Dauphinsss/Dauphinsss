@@ -1,7 +1,7 @@
 <a href="https://dauphinsss.dev">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/perfil/portada-oscuro.webp">
-    <img src="assets/perfil/portada-claro.webp" width="100%" alt="Marcos Velasquez Vela, con el gato de su portafolio sobre una trama de puntos naranja">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/perfil/portada-oscuro.svg">
+    <img src="assets/perfil/portada-claro.svg" width="100%" alt="Marcos Velasquez Vela, con el gato de su portafolio sobre una trama de puntos naranja">
   </picture>
 </a>
 
