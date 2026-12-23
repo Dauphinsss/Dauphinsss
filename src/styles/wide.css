@@ -117,6 +117,10 @@
   .pixel-word:hover {
     animation: pixel-scan 480ms steps(1, end);
   }
+  /* The letters let go of their own cycle so the whole word can jump at once. */
+  .pixel-word:hover .pixel-letter {
+    animation: none;
+  }
   @keyframes pixel-scan {
     0% {
       font-family: "Geist Pixel Line", var(--font-body);
