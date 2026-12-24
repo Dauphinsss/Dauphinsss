@@ -7,7 +7,7 @@
 
 # Desarrollador full-stack web y móvil
 
-Diseño y construyo sitios web, aplicaciones y sistemas a medida, desde la interfaz hasta la base de datos y la puesta en producción. Trabajo desde Bolivia y estudio Ingeniería Informática.
+Diseño y construyo sitios web, aplicaciones y sistemas a medida, desde la interfaz hasta la base de datos y la puesta en producción. Trabajo desde Bolivia y soy Ingeniero Informático, con el título en trámite.
 
 - **Más de 1.000 descargas** en Google Play con Informática Art, una app de apuntes para universitarios.
 - **1.866 estudiantes** rindieron en línea la primera edición nacional de Bebras Bolivia.
@@ -21,10 +21,10 @@ Diseño y construyo sitios web, aplicaciones y sistemas a medida, desde la inter
 
 | Servicio | Qué incluye | Ejemplo |
 | --- | --- | --- |
-| **Sitios web** | Páginas para captar clientes, catálogos y portafolios | [Valle Andino](https://dauphinsss.dev/projects/galeria/valle.mp4) |
+| **Sitios web** | Páginas para captar clientes, catálogos y portafolios | [Valle Andino](https://valle-andino-leads.vercel.app) |
 | **Apps móviles** | Aplicaciones con React Native, desde el diseño hasta la tienda | [Informática Art](https://play.google.com/store/apps/details?id=com.informatica.app) |
 | **Sistemas a medida** | Paneles para gestionar contenidos, usuarios y operaciones | [Bebras Bolivia](https://bebras.org.bo) |
-| **Experiencias 3D** | Recorridos interactivos de edificios y productos en el navegador | [ZAHADID](https://dauphinsss.dev/projects/galeria/zaha.mp4) |
+| **Experiencias 3D** | Recorridos interactivos de edificios y productos en el navegador | [ZAHADID](https://zahadid.com) |
 | **Automatización con IA** | Flujos que clasifican datos, responden consultas y generan informes | [Ayni](https://cochatech.vercel.app) |
 | **Cursos y talleres** | Clases prácticas de IA y programación para equipos y estudiantes | [Lista de clases](https://www.youtube.com/playlist?list=PLI2f3QBDg4JM) |
 
@@ -40,11 +40,13 @@ Sitio oficial, gestor de contenidos propio y plataforma en línea para el concur
 | :---: | :---: | :---: | :---: |
 | **2.360** | **1.866** | **24.761** | **51** |
 
-Antes del concurso, la plataforma pasó de soportar 35 inicios simultáneos a 1.500 en una prueba de carga con usuarios simulados. El cambio fue servir las preguntas desde Cloudflare R2 y añadir reintentos. En la segunda ejecución no falló ninguna de las 41.907 solicitudes.
+Antes del concurso, la plataforma pasó de soportar 35 inicios simultáneos a 1.500 en una prueba de carga con usuarios simulados. El cambio fue servir las preguntas desde Cloudflare R2 y añadir reintentos. En la segunda ejecución no falló ninguna de las 41.907 solicitudes. [**Leer el caso completo**](https://www.dauphinsss.dev/bebras)
+
+**Mi rol:** desarrollador full-stack en un equipo de dos. Me ocupé del recorrido del estudiante, el editor de tareas interactivas, los paneles y la corrección de la prueba de carga.
 
 <sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/express.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Express&nbsp;&nbsp; <img src="assets/perfil/iconos/prisma.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Prisma&nbsp;&nbsp; <img src="assets/perfil/iconos/cloudflare.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Cloudflare&nbsp;&nbsp; <img src="assets/perfil/iconos/tailwind.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Tailwind&nbsp;CSS</sub>
 
-[Sitio](https://bebras.org.bo) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.dev/projects/galeria/contest.mp4)
+[Sitio](https://bebras.org.bo) · [Plataforma](https://bebrasbolivia.org) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.dev/projects/galeria/contest.mp4)
 
 <table>
 <tr>
@@ -54,7 +56,7 @@ Antes del concurso, la plataforma pasó de soportar 35 inicios simultáneos a 1.
 
 **Informática Art**
 
-App publicada en Google Play para que estudiantes de la UMSS encuentren y compartan apuntes, exámenes y videos por materia. Supera las 1.000 descargas.
+App publicada en Google Play para que estudiantes de la UMSS encuentren y compartan apuntes, exámenes y videos por materia. Supera las 1.000 descargas. Hecha en un equipo de cuatro.
 
 <sub><img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;Native&nbsp;&nbsp; <img src="assets/perfil/iconos/expo.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Expo&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/firebase.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Firebase</sub>
 
@@ -71,7 +73,7 @@ Experiencia inmobiliaria que conecta la fachada en 3D con los planos. Al elegir 
 
 <sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Video](https://dauphinsss.dev/projects/galeria/zaha.mp4)
+[Sitio](https://zahadid.com) · [Video](https://dauphinsss.dev/projects/galeria/zaha.mp4)
 
 </td>
 </tr>
@@ -86,7 +88,7 @@ Catálogo inmobiliario de Cochabamba con filtros de alquiler y venta, fichas de 
 
 <sub><img src="assets/perfil/iconos/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Python&nbsp;&nbsp; <img src="assets/perfil/iconos/flask.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Flask&nbsp;&nbsp; <img src="assets/perfil/iconos/javascript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;JavaScript</sub>
 
-[Video](https://dauphinsss.dev/projects/galeria/valle.mp4)
+[Sitio](https://valle-andino-leads.vercel.app) · [Video](https://dauphinsss.dev/projects/galeria/valle.mp4)
 
 </td>
 <td width="50%" valign="top">
@@ -99,7 +101,7 @@ Sitio de un estudio de software. Una escena 3D cambia de forma al avanzar y pres
 
 <sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Video](https://dauphinsss.dev/projects/galeria/slash.mp4?v=2)
+[Sitio](https://slash-landing-tau.vercel.app) · [Video](https://dauphinsss.dev/projects/galeria/slash.mp4?v=2)
 
 </td>
 </tr>
@@ -109,14 +111,14 @@ Sitio de un estudio de software. Una escena 3D cambia de forma al avanzar y pres
 
 | Proyecto | Descripción | Enlaces |
 | --- | --- | --- |
-| **BanexReintegra** | Simulador de reintegros por pagos QR<br><sub>Astro, NestJS, Prisma</sub> | [Código](https://github.com/Dauphinsss/banexcoin-two)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/banex.mp4) |
+| **BanexReintegra** | Simulador de reintegros por pagos QR, en un equipo de cinco<br><sub>Astro, NestJS, Prisma</sub> | [Código](https://github.com/Dauphinsss/banexcoin-two)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/banex.mp4) |
 | **Flux** | Lector de PDF con pestañas para Windows<br><sub>Tauri, React</sub> | [Código](https://github.com/Dauphinsss/flux)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/flux.mp4) |
-| **Airbnb&nbsp;Semantic** | Buscador que convierte preguntas en tres idiomas en consultas SPARQL<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/airbnb-semantic)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/semantic.mp4) |
+| **Airbnb&nbsp;Semantic** | Buscador que convierte preguntas en tres idiomas en consultas SPARQL, en un equipo de dos<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/airbnb-semantic)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/semantic.mp4) |
 | **Informática&nbsp;UMSS** | Recorrido interactivo por la carrera y su malla curricular<br><sub>Next.js, Three.js, GSAP</sub> | [Demo](https://infomatica.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/informatica-web) |
 | **Accessibleforces** | Entorno de programación competitiva con opciones de accesibilidad<br><sub>Astro, React</sub> | [Demo](https://codeforces-one.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/codeforces) |
 | **Ayni** | Consejero de gastos cotidianos en lenguaje natural<br><sub>Astro, React, Gemini</sub> | [Demo](https://cochatech.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/cochatech) |
-| **webSISS** | Propuesta de portal académico universitario<br><sub>Astro, React</sub> | [Demo](https://websiss.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/websiss) |
-| **SansiStore** | Interfaz móvil de una tienda con búsqueda y filtros<br><sub>Astro, React, Firebase</sub> | [Demo](https://sansistore.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/sansistore) |
+| **webSISS** | Propuesta de portal académico universitario, en un equipo de tres<br><sub>Astro, React</sub> | [Demo](https://websiss.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/websiss) |
+| **SansiStore** | Interfaz móvil de una tienda con búsqueda y filtros, proyecto universitario de 37 personas<br><sub>Astro, React, Firebase</sub> | [Demo](https://sansistore.vercel.app)&nbsp;· [Código](https://github.com/Dauphinsss/sansistore) |
 | **EcoRecicla** | Prototipo de reciclaje con ahorro de CO₂ y canje de puntos<br><sub>Next.js, TypeScript</sub> | [Código](https://github.com/Dauphinsss/ecorecicla)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/eco.mp4) |
 
 <details>
@@ -161,4 +163,4 @@ Sitio de un estudio de software. Una escena 3D cambia de forma al avanzar y pres
 
 ## Contacto
 
-Si buscas a alguien para tu equipo o tienes un proyecto en mente, escríbeme a [marcosvelasquezvela123@gmail.com](mailto:marcosvelasquezvela123@gmail.com) o por [WhatsApp](https://wa.me/59172776768). También estoy en [LinkedIn](https://www.linkedin.com/in/dauphinsss/) y [YouTube](https://www.youtube.com/@dauphinsss).
+Si buscas a alguien para tu equipo o tienes un proyecto en mente, escríbeme a [marcosvelasquezvela123@gmail.com](mailto:marcosvelasquezvela123@gmail.com) o por [WhatsApp](https://wa.me/59172776768). Aquí está mi CV en [español](https://www.dauphinsss.dev/cv) y en [inglés](https://www.dauphinsss.dev/en/cv). También estoy en [LinkedIn](https://www.linkedin.com/in/dauphinsss/) y [YouTube](https://www.youtube.com/@dauphinsss).

@@ -7,7 +7,7 @@
 
 # Full-stack web and mobile developer
 
-I design and build websites, apps and custom software, from the interface to the database and deployment. I am based in Bolivia and study Computer Engineering.
+I design and build websites, apps and custom software, from the interface to the database and deployment. I am based in Bolivia and hold a Computer Engineering degree, with the diploma in process.
 
 - **1,000+ downloads** on Google Play with Informática Art, a study notes app for university students.
 - **1,866 students** took the first national edition of Bebras Bolivia online.
@@ -21,10 +21,10 @@ I design and build websites, apps and custom software, from the interface to the
 
 | Service | What it covers | Example |
 | --- | --- | --- |
-| **Websites** | Landing pages, catalogues and portfolios | [Valle Andino](https://dauphinsss.dev/projects/galeria/valle.mp4) |
+| **Websites** | Landing pages, catalogues and portfolios | [Valle Andino](https://valle-andino-leads.vercel.app) |
 | **Mobile apps** | React Native apps, from design to the store | [Informática Art](https://play.google.com/store/apps/details?id=com.informatica.app) |
 | **Custom software** | Dashboards to manage content, users and operations | [Bebras Bolivia](https://bebras.org.bo) |
-| **3D experiences** | Interactive tours of buildings and products in the browser | [ZAHADID](https://dauphinsss.dev/projects/galeria/zaha.mp4) |
+| **3D experiences** | Interactive tours of buildings and products in the browser | [ZAHADID](https://zahadid.com) |
 | **AI automation** | Workflows that classify data, answer questions and generate reports | [Ayni](https://cochatech.vercel.app) |
 | **Courses and workshops** | Hands-on AI and programming classes for teams and students | [Class playlist](https://www.youtube.com/playlist?list=PLI2f3QBDg4JM) |
 
@@ -40,11 +40,13 @@ Official website, custom content manager and online platform for the national co
 | :---: | :---: | :---: | :---: |
 | **2,360** | **1,866** | **24,761** | **51** |
 
-Before the contest, the platform went from handling 35 simultaneous starts to 1,500 in a load test with simulated users. The change was to serve the questions from Cloudflare R2 and add retries. In the second run, none of the 41,907 requests failed.
+Before the contest, the platform went from handling 35 simultaneous starts to 1,500 in a load test with simulated users. The change was to serve the questions from Cloudflare R2 and add retries. In the second run, none of the 41,907 requests failed. [**Read the full case**](https://www.dauphinsss.dev/en/bebras)
+
+**My role:** full-stack developer in a team of two. I worked on the student journey, the interactive task editor, the panels and the load test fix.
 
 <sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/express.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Express&nbsp;&nbsp; <img src="assets/perfil/iconos/prisma.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Prisma&nbsp;&nbsp; <img src="assets/perfil/iconos/cloudflare.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Cloudflare&nbsp;&nbsp; <img src="assets/perfil/iconos/tailwind.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Tailwind&nbsp;CSS</sub>
 
-[Website](https://bebras.org.bo) · [Website code](https://github.com/Dauphinsss/bebras-bolivia-web) · [Platform code](https://github.com/Dauphinsss/bebras-contest) · [Platform video](https://dauphinsss.dev/projects/galeria/contest.mp4)
+[Website](https://bebras.org.bo) · [Platform](https://bebrasbolivia.org) · [Website code](https://github.com/Dauphinsss/bebras-bolivia-web) · [Platform code](https://github.com/Dauphinsss/bebras-contest) · [Platform video](https://dauphinsss.dev/projects/galeria/contest.mp4)
 
 <table>
 <tr>
@@ -54,7 +56,7 @@ Before the contest, the platform went from handling 35 simultaneous starts to 1,
 
 **Informática Art**
 
-App on Google Play where UMSS students find and share notes, past exams and videos by course. It has passed 1,000 downloads.
+App on Google Play where UMSS students find and share notes, past exams and videos by course. It has passed 1,000 downloads. Built in a team of four.
 
 <sub><img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;Native&nbsp;&nbsp; <img src="assets/perfil/iconos/expo.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Expo&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/firebase.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Firebase</sub>
 
@@ -71,7 +73,7 @@ Real estate experience that connects the 3D building to its floor plans. Pick a 
 
 <sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Video](https://dauphinsss.dev/projects/galeria/zaha.mp4)
+[Website](https://zahadid.com) · [Video](https://dauphinsss.dev/projects/galeria/zaha.mp4)
 
 </td>
 </tr>
@@ -86,7 +88,7 @@ Property catalogue for Cochabamba with sale and rental filters, listing details 
 
 <sub><img src="assets/perfil/iconos/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Python&nbsp;&nbsp; <img src="assets/perfil/iconos/flask.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Flask&nbsp;&nbsp; <img src="assets/perfil/iconos/javascript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;JavaScript</sub>
 
-[Video](https://dauphinsss.dev/projects/galeria/valle.mp4)
+[Website](https://valle-andino-leads.vercel.app) · [Video](https://dauphinsss.dev/projects/galeria/valle.mp4)
 
 </td>
 <td width="50%" valign="top">
@@ -99,7 +101,7 @@ Website for a software studio. A 3D scene changes shape as you scroll to introdu
 
 <sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Video](https://dauphinsss.dev/projects/galeria/slash.mp4?v=2)
+[Website](https://slash-landing-tau.vercel.app) · [Video](https://dauphinsss.dev/projects/galeria/slash.mp4?v=2)
 
 </td>
 </tr>
@@ -109,14 +111,14 @@ Website for a software studio. A 3D scene changes shape as you scroll to introdu
 
 | Project | Description | Links |
 | --- | --- | --- |
-| **BanexReintegra** | Cashback simulator for QR payments<br><sub>Astro, NestJS, Prisma</sub> | [Code](https://github.com/Dauphinsss/banexcoin-two)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/banex.mp4) |
+| **BanexReintegra** | Cashback simulator for QR payments, in a team of five<br><sub>Astro, NestJS, Prisma</sub> | [Code](https://github.com/Dauphinsss/banexcoin-two)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/banex.mp4) |
 | **Flux** | Tabbed PDF reader for Windows<br><sub>Tauri, React</sub> | [Code](https://github.com/Dauphinsss/flux)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/flux.mp4) |
-| **Airbnb&nbsp;Semantic** | Search engine that turns questions in three languages into SPARQL queries<br><sub>Next.js, TypeScript</sub> | [Code](https://github.com/Dauphinsss/airbnb-semantic)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/semantic.mp4) |
+| **Airbnb&nbsp;Semantic** | Search engine that turns questions in three languages into SPARQL queries, in a team of two<br><sub>Next.js, TypeScript</sub> | [Code](https://github.com/Dauphinsss/airbnb-semantic)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/semantic.mp4) |
 | **Informática&nbsp;UMSS** | Interactive tour of a degree and its course plan<br><sub>Next.js, Three.js, GSAP</sub> | [Demo](https://infomatica.vercel.app)&nbsp;· [Code](https://github.com/Dauphinsss/informatica-web) |
 | **Accessibleforces** | Competitive programming practice with accessibility options<br><sub>Astro, React</sub> | [Demo](https://codeforces-one.vercel.app)&nbsp;· [Code](https://github.com/Dauphinsss/codeforces) |
 | **Ayni** | Everyday spending advisor in plain language<br><sub>Astro, React, Gemini</sub> | [Demo](https://cochatech.vercel.app)&nbsp;· [Code](https://github.com/Dauphinsss/cochatech) |
-| **webSISS** | University portal concept<br><sub>Astro, React</sub> | [Demo](https://websiss.vercel.app)&nbsp;· [Code](https://github.com/Dauphinsss/websiss) |
-| **SansiStore** | Mobile storefront with search and filters<br><sub>Astro, React, Firebase</sub> | [Demo](https://sansistore.vercel.app)&nbsp;· [Code](https://github.com/Dauphinsss/sansistore) |
+| **webSISS** | University portal concept, in a team of three<br><sub>Astro, React</sub> | [Demo](https://websiss.vercel.app)&nbsp;· [Code](https://github.com/Dauphinsss/websiss) |
+| **SansiStore** | Mobile storefront with search and filters, a 37-person university project<br><sub>Astro, React, Firebase</sub> | [Demo](https://sansistore.vercel.app)&nbsp;· [Code](https://github.com/Dauphinsss/sansistore) |
 | **EcoRecicla** | Recycling prototype with CO₂ savings and reward points<br><sub>Next.js, TypeScript</sub> | [Code](https://github.com/Dauphinsss/ecorecicla)&nbsp;· [Video](https://dauphinsss.dev/projects/galeria/eco.mp4) |
 
 <details>
@@ -161,4 +163,4 @@ Website for a software studio. A 3D scene changes shape as you scroll to introdu
 
 ## Contact
 
-If you are hiring or have a project in mind, write to [marcosvelasquezvela123@gmail.com](mailto:marcosvelasquezvela123@gmail.com) or message me on [WhatsApp](https://wa.me/59172776768). You can also find me on [LinkedIn](https://www.linkedin.com/in/dauphinsss/) and [YouTube](https://www.youtube.com/@dauphinsss).
+If you are hiring or have a project in mind, write to [marcosvelasquezvela123@gmail.com](mailto:marcosvelasquezvela123@gmail.com) or message me on [WhatsApp](https://wa.me/59172776768). My CV is available in [English](https://www.dauphinsss.dev/en/cv) and [Spanish](https://www.dauphinsss.dev/cv). You can also find me on [LinkedIn](https://www.linkedin.com/in/dauphinsss/) and [YouTube](https://www.youtube.com/@dauphinsss).
