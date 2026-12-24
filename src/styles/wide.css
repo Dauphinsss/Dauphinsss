@@ -4,9 +4,6 @@
   --mast: clamp(64px, 5.2vw, 6rem);
   --accent: #fc522b;
   --square: "Geist Pixel Square", var(--font-mono);
-  /* No hairlines anywhere: what is worth separating gets this weight. */
-  --line: clamp(3px, 0.28vw, 5px);
-  --rule: var(--line) solid var(--border);
 }
 .site {
   position: relative;
@@ -28,6 +25,7 @@
   align-items: center;
   justify-content: space-between;
   background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-bottom: 1px solid var(--border);
   backdrop-filter: blur(14px);
 }
 .mast-brand,
@@ -86,6 +84,7 @@
   grid-template-columns: 62fr 38fr;
   grid-template-rows: 1fr auto;
   padding: 2.4vw var(--edge) 3vw;
+  border-bottom: 1px solid var(--border);
 }
 .cover h1 {
   position: relative;
@@ -179,6 +178,7 @@
 .cover-link svg {
   width: 4.65vw;
   height: 4.65vw;
+  stroke-width: 1.4;
   margin-left: -0.68vw;
   transition: transform 0.35s;
 }
@@ -308,7 +308,7 @@
   width: min(290px, 90vw);
   padding: 0.75rem;
   background: var(--bg);
-  border: var(--rule);
+  border: 1px solid var(--border);
   box-shadow: 0 10px 30px #0002;
 }
 .mast .music-credits button {
@@ -321,8 +321,8 @@
   border: 0;
 }
 .mast-audio .music-bar {
-  height: 0.8rem;
-  width: 3.5px;
+  height: 0.72rem;
+  width: 2px;
 }
 @media (min-width: 821px) and (max-aspect-ratio: 6 / 5) {
   .cover {
@@ -363,23 +363,4 @@
   .cover .js-bio {
     font-size: clamp(1.35rem, 5.85vw, 2.4rem);
   }
-}
-
-/* Icons keep the same stroke at any size, so the small ones never turn into hairlines. */
-.lucide {
-  --icon-line: 2.3px;
-}
-.lucide * {
-  vector-effect: non-scaling-stroke;
-  stroke-width: var(--icon-line);
-}
-.cover-link .lucide,
-.services .service-symbol,
-.services .service-plus,
-.mobile-menu nav .lucide,
-.deck-card h3 .lucide {
-  --icon-line: clamp(3px, 0.28vw, 5px);
-}
-a {
-  text-decoration-thickness: max(2px, 0.1em);
 }

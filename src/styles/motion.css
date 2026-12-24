@@ -24,6 +24,7 @@
 }
 .cover .cover-link svg {
   color: var(--accent);
+  stroke-width: 1.8;
 }
 .cover .cover-link:hover svg {
   translate: 10% 10%;
@@ -61,7 +62,6 @@
   border: none;
 }
 .js-cta .js-cta-action {
-  border-width: var(--line);
   transition-property: color, background-color, border-color;
 }
 .js-cta .js-cta-action:first-child {

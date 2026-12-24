@@ -2,6 +2,7 @@
   scroll-margin-top: var(--mast);
   display: grid;
   grid-template-columns: 45% 55%;
+  border-top: 1px solid var(--border);
   padding: 4.1vw var(--edge);
 }
 .services h2 {
@@ -10,10 +11,10 @@
   margin-left: -0.05em;
 }
 .services details {
-  border-top: var(--rule);
+  border-top: 1px solid var(--border);
 }
 .services details:last-child {
-  border-bottom: var(--rule);
+  border-bottom: 1px solid var(--border);
 }
 .services summary {
   display: flex;
@@ -33,11 +34,13 @@
   flex: none;
   width: 0.91em;
   height: 0.91em;
+  stroke-width: 1.6;
 }
 .services summary .service-plus {
   margin-left: auto;
   width: 0.83em;
   height: 0.83em;
+  stroke-width: 1.5;
   margin-right: 0.2em;
 }
 .services :is([open], :hover) summary .service-plus {
@@ -81,7 +84,7 @@
   min-height: 44px;
   letter-spacing: -0.045em;
   gap: 0.4em;
-  border-bottom: var(--line) solid transparent;
+  border-bottom: 2px solid transparent;
 }
 .folio .project-filter button[aria-pressed="true"] {
   color: var(--fg);

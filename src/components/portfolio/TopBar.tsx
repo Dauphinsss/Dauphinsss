@@ -80,8 +80,7 @@ const sections = [
   ["trayectoria", "Trayectoria", "Experience"],
   ["contacto", "Contacto", "Contact"],
 ] as const;
-// Few and thick: the wave must not look like a bunch of hairs.
-const lines = Array.from({ length: 7 }, (_, i) => i * 3.3);
+const lines = Array.from({ length: 21 }, (_, i) => i);
 
 export default function TopBar({ handle, ...preferences }: Props) {
   const { header, hidden, top } = useHeaderVisibility();

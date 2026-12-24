@@ -1,4 +1,8 @@
 /* Pages outside the portfolio: the Bebras case, the CV and the 404. */
+/* Their lines are thick on purpose. The portfolio itself keeps its fine ones. */
+:root {
+  --line: clamp(3px, 0.28vw, 5px);
+}
 .page-bar {
   display: flex;
   align-items: center;

@@ -50,9 +50,9 @@ export default function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-[4px]"
+      className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-px bg-[color:color-mix(in_srgb,var(--fg)_10%,transparent)]"
     >
-      <div ref={barRef} className="h-full origin-left scale-x-0 bg-[var(--accent)]" />
+      <div ref={barRef} className="h-full origin-left scale-x-0 bg-[var(--fg)]" />
     </div>
   );
 }
