@@ -1,8 +1,9 @@
 ---
 import { profile } from "../../data/portfolioContent";
 import Layout from "../../layouts/Layout.astro";
-import DotField from "./DotField.astro";
+import Flow from "./Flow.astro";
 import PageBar from "./PageBar.astro";
+import Steps from "./Steps.astro";
 import "../../styles/pages.css";
 
 interface Props {
@@ -11,6 +12,58 @@ interface Props {
 const { lang } = Astro.props;
 const es = lang === "es";
 const shots = "/projects/galeria/";
+const art = "/projects/bebras/";
+const number = (value: number) => value.toLocaleString(es ? "es-BO" : "en-US", { useGrouping: "always" } as Intl.NumberFormatOptions);
+
+// Students who took the first edition, by category. They add up to 1,866.
+const categories = [
+  ["guacamayo", "Guacamayo", "5–8", 147, "#e83b3b", "#fff"],
+  ["capibara", "Capibara", "8–10", 214, "#f8ae31", "#0a0a0a"],
+  ["titi", "Titi", "10–12", 381, "#1b8f60", "#fff"],
+  ["jucumari", "Jucumari", "12–14", 401, "#17808f", "#fff"],
+  ["yaguarete", "Yaguareté", "14–16", 395, "#324c87", "#fff"],
+  ["kuntur", "Kuntur", "17–18", 328, "#6b3fa0", "#fff"],
+] as const;
+const most = Math.max(...categories.map((category) => category[3]));
+
+const departments = [
+  ["la-paz", "La Paz"],
+  ["cochabamba", "Cochabamba"],
+  ["santa-cruz", "Santa Cruz"],
+  ["oruro", "Oruro"],
+  ["potosi", "Potosí"],
+  ["tarija", "Tarija"],
+  ["sucre", "Chuquisaca"],
+  ["beni", "Beni"],
+];
+
+const steps = es
+  ? [
+      ["inicio", "Entra desde su celular"],
+      ["curso", "Se inscribe en su curso"],
+      ["pregunta", "Resuelve cada tarea"],
+      ["final", "Entrega y ve su puntaje"],
+    ]
+  : [
+      ["inicio", "Opens it on a phone"],
+      ["curso", "Joins their class"],
+      ["pregunta", "Solves each task"],
+      ["final", "Submits and sees the score"],
+    ];
+
+const totals = es
+  ? [
+      [2360, "inscritos"],
+      [1866, "rindieron"],
+      [51, "colegios"],
+      [24761, "respuestas guardadas"],
+    ]
+  : [
+      [2360, "enrolled"],
+      [1866, "took the test"],
+      [51, "schools"],
+      [24761, "answers saved"],
+    ];
 
 const t = es
   ? {
@@ -21,8 +74,10 @@ const t = es
       from: "De 35",
       to: "1.500",
       join: "a ",
-      before: ["Antes", "35 pudieron empezar"],
-      after: ["Después", "1.500 pudieron empezar"],
+      before: "Antes",
+      after: "Después",
+      started: "de 1.500 estudiantes empezaron",
+      figure: "Cada punto es un estudiante simulado. Antes empezaron 35; después, los 1.500.",
       facts: [
         ["Mi rol", "Desarrollador full-stack, en un equipo de dos"],
         ["Periodo", "Marzo a diciembre de 2026"],
@@ -40,8 +95,10 @@ const t = es
       from: "From 35",
       to: "1,500",
       join: "to ",
-      before: ["Before", "35 could start"],
-      after: ["After", "1,500 could start"],
+      before: "Before",
+      after: "After",
+      started: "of 1,500 students started",
+      figure: "Each dot is a simulated student. Before, 35 started; after, all 1,500 did.",
       facts: [
         ["My role", "Full-stack developer, in a team of two"],
         ["Dates", "March to December 2026"],
@@ -77,24 +134,29 @@ const rows = es
   description={t.description}
   alternates={{ es: "/bebras", en: "/en/bebras" }}
 >
+  <script is:inline>document.documentElement.classList.add("moves");</script>
   <PageBar lang={lang} other={es ? "/en/bebras" : "/bebras"} />
   <main class="case">
-    <section class="case-cover">
+    <section class="case-cover" data-phase="after">
       <h1>
         <span>{t.from}</span>
         <span>{t.join}<b>{t.to}</b></span>
       </h1>
       <p class="case-lead">{t.lead}</p>
-      <div class="case-fields">
-        <figure>
-          <DotField lit={35} label={`${t.before[0]}: ${t.before[1]}`} />
-          <figcaption><strong>{t.before[0]}</strong> {t.before[1]}</figcaption>
-        </figure>
-        <figure>
-          <DotField lit={1500} label={`${t.after[0]}: ${t.after[1]}`} />
-          <figcaption><strong>{t.after[0]}</strong> {t.after[1]}</figcaption>
-        </figure>
+      <div class="case-castor" aria-hidden="true">
+        <img class="castor-work" src={`${art}castor-laptop.webp`} alt="" width="598" height="560" />
+        <img class="castor-idea" src={`${art}castor-idea.webp`} alt="" width="600" height="518" />
       </div>
+      <figure class="start" data-start data-lang={es ? "es-BO" : "en-US"}>
+        <canvas role="img" aria-label={t.figure}></canvas>
+        <figcaption>
+          <p><strong data-started>{t.to}</strong> {t.started}</p>
+          <div role="group" aria-label={es ? "Repetir la prueba" : "Replay the test"}>
+            <button type="button" data-run="before" aria-pressed="false">{t.before}</button>
+            <button type="button" data-run="after" aria-pressed="true">{t.after}</button>
+          </div>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="case-facts">
@@ -114,10 +176,23 @@ const rows = es
       </p>
     </section>
 
+    <section class="case-film" data-reveal>
+      <video
+        data-film
+        src={`${shots}contest.mp4`}
+        poster={`${shots}contest2.jpg`}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={es ? "Recorrido por la plataforma del Desafío" : "Walkthrough of the contest platform"}
+      ></video>
+    </section>
+
     {
       es ? (
         <>
-          <section class="case-part">
+          <section class="case-part" data-reveal>
             <h2>El problema</h2>
             <div>
               <p>
@@ -131,7 +206,7 @@ const rows = es
               </p>
             </div>
           </section>
-          <section class="case-part">
+          <section class="case-part" data-reveal>
             <h2>Qué hice</h2>
             <div>
               <ul>
@@ -145,12 +220,9 @@ const rows = es
                 escribió buena parte de las pruebas automáticas.
               </p>
             </div>
-            <div class="case-shots">
-              <img src={`${shots}contest3.jpg`} alt="Portada de la plataforma con un desafío de práctica abierto" loading="lazy" />
-              <img src={`${shots}tarea-arrastrar-pc.jpg`} alt="Editor de una tarea con piezas para arrastrar" loading="lazy" />
-            </div>
+            <Steps steps={steps} editor="El editor de tareas: aquí el organizador dibuja el camino correcto sobre la imagen." />
           </section>
-          <section class="case-part">
+          <section class="case-part" data-reveal>
             <h2>Qué falló</h2>
             <div>
               <p>
@@ -163,9 +235,10 @@ const rows = es
                 pocos segundos. D1 atiende las consultas de una en una, así que se saturó y rechazó el
                 resto.
               </p>
+              <Flow kind="queue" source="D1" text="Antes: todos hacen fila en la base de datos." />
             </div>
           </section>
-          <section class="case-part">
+          <section class="case-part" data-reveal>
             <h2>La corrección</h2>
             <div>
               <p>
@@ -177,12 +250,13 @@ const rows = es
                 También hice que la pantalla del estudiante reintente por su cuenta, con esperas cada vez
                 más largas, si algo falla al empezar.
               </p>
+              <Flow kind="parallel" source="R2" text="Después: todos leen la copia a la vez." />
             </div>
           </section>
         </>
       ) : (
         <>
-          <section class="case-part">
+          <section class="case-part" data-reveal>
             <h2>The problem</h2>
             <div>
               <p>
@@ -196,7 +270,7 @@ const rows = es
               </p>
             </div>
           </section>
-          <section class="case-part">
+          <section class="case-part" data-reveal>
             <h2>What I built</h2>
             <div>
               <ul>
@@ -210,12 +284,9 @@ const rows = es
                 a good part of the automated tests.
               </p>
             </div>
-            <div class="case-shots">
-              <img src={`${shots}contest3.jpg`} alt="Platform home page with a practice challenge open" loading="lazy" />
-              <img src={`${shots}tarea-arrastrar-pc.jpg`} alt="Editor for a task with pieces to drag" loading="lazy" />
-            </div>
+            <Steps steps={steps} editor="The task editor: here the organiser draws the right path on the image." />
           </section>
-          <section class="case-part">
+          <section class="case-part" data-reveal>
             <h2>What failed</h2>
             <div>
               <p>
@@ -227,9 +298,10 @@ const rows = es
                 the one that reads the full questions, ran 1,462 times in a few seconds. D1 handles
                 queries one at a time, so it saturated and rejected the rest.
               </p>
+              <Flow kind="queue" source="D1" text="Before: everybody queues at the database." />
             </div>
           </section>
-          <section class="case-part">
+          <section class="case-part" data-reveal>
             <h2>The fix</h2>
             <div>
               <p>
@@ -241,13 +313,14 @@ const rows = es
                 I also made the student screen retry on its own, waiting longer each time, if something
                 fails at the start.
               </p>
+              <Flow kind="parallel" source="R2" text="After: everybody reads the copy at once." />
             </div>
           </section>
         </>
       )
     }
 
-    <section class="case-part">
+    <section class="case-part" data-reveal>
       <h2>{es ? "El resultado" : "The result"}</h2>
       <div>
         <table class="case-table">
@@ -255,8 +328,8 @@ const rows = es
           <thead>
             <tr>
               <td></td>
-              <th scope="col">{t.before[0]}</th>
-              <th scope="col">{t.after[0]}</th>
+              <th scope="col">{t.before}</th>
+              <th scope="col">{t.after}</th>
             </tr>
           </thead>
           <tbody>
@@ -277,23 +350,69 @@ const rows = es
       </div>
     </section>
 
-    <section class="case-part">
-      <h2>{es ? "El concurso real" : "The real contest"}</h2>
-      <div>
+    <section class="case-real">
+      <header>
+        <h2>{es ? "El concurso real" : "The real contest"}</h2>
         <p>
-          {es
-            ? "Del 16 al 20 de noviembre rindieron 1.866 de los 2.360 estudiantes inscritos, de 51 colegios en 8 departamentos. Se guardaron 24.761 respuestas."
-            : "From 16 to 20 November, 1,866 of the 2,360 enrolled students took the test, from 51 schools in 8 of Bolivia’s departments. The platform saved 24,761 answers."}
+          {
+            es
+              ? "Del 16 al 20 de noviembre de 2026. El momento de mayor uso fue de 100 estudiantes a la vez, muy por debajo de lo probado. La infraestructura cuesta 5 dólares al mes."
+              : "16 to 20 November 2026. The peak was 100 students at once, far below what we had tested. The infrastructure costs 5 dollars a month."
+          }
         </p>
-        <p>
-          {es
-            ? "El momento de mayor uso fue de 100 estudiantes a la vez, muy por debajo de lo probado. La infraestructura cuesta 5 dólares al mes."
-            : "The peak was 100 students at once, far below what we had tested. The infrastructure costs 5 dollars a month."}
-        </p>
-      </div>
+      </header>
+      <dl class="totals" data-reveal>
+        {
+          totals.map(([value, name]) => (
+            <div>
+              <dd data-to={value} data-lang={es ? "es-BO" : "en-US"}>{number(Number(value))}</dd>
+              <dt>{name}</dt>
+            </div>
+          ))
+        }
+      </dl>
+      <h3>{es ? "Llegó a 8 departamentos" : "It reached 8 of Bolivia’s departments"}</h3>
+      <ul class="departments" data-reveal="group">
+        {
+          departments.map(([id, name], i) => (
+            <li style={`--i:${i}`}>
+              <img src={`${art}castor-${id}.webp`} alt="" width="320" height="360" loading="lazy" />
+              {name}
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
-    <section class="case-part">
+    <section class="case-cats">
+      <header>
+        <h2>{es ? "Seis categorías, de 5 a 18 años" : "Six categories, ages 5 to 18"}</h2>
+        <p>
+          {
+            es
+              ? "Cada edad tiene su animal boliviano y sus propias tareas. Las barras muestran cuántos rindieron."
+              : "Each age has its own Bolivian animal and its own tasks. The bars show how many took the test."
+          }
+        </p>
+      </header>
+      <ul class="cats" data-reveal>
+        {
+          categories.map(([id, name, ages, value, color, ink], i) => (
+            <li style={`--i:${i};--share:${(value / most).toFixed(4)};--color:${color};--on:${ink}`}>
+              <img src={`${art}categoria-${id}.webp`} alt="" width="260" height="240" loading="lazy" />
+              <span class="cat-bar">
+                <b>{value}</b>
+              </span>
+              <span class="cat-name">
+                <strong>{name}</strong> {ages} {es ? "años" : "years"}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="case-part" data-reveal>
       <h2>{es ? "Qué mejoraría" : "What I would improve"}</h2>
       <div>
         <p>
@@ -309,7 +428,7 @@ const rows = es
       </div>
     </section>
 
-    <section class="case-end">
+    <section class="case-end" data-reveal>
       <h2>{es ? "¿Tienes una vacante o un proyecto?" : "Have an opening or a project?"}</h2>
       <p class="case-links">
         <a class="page-button" href={`mailto:${profile.email}`}>{es ? "Escríbeme" : "Write to me"}</a>
@@ -317,6 +436,10 @@ const rows = es
         <a class="page-button is-quiet" href={es ? "/cv" : "/en/cv"}>{es ? "Ver mi CV" : "See my CV"}</a>
         <a class="page-button is-quiet" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       </p>
+      <img src={`${art}castor-bandera.webp`} alt="" width="564" height="560" loading="lazy" />
     </section>
   </main>
+  <script>
+    import "./bebrasCase";
+  </script>
 </Layout>

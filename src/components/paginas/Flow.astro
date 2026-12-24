@@ -1,0 +1,36 @@
+---
+interface Props {
+  /** `queue` is one query at a time. `parallel` is everybody reading the copy. */
+  kind: "queue" | "parallel";
+  source: string;
+  text: string;
+}
+const { kind, source, text } = Astro.props;
+const lanes = Array.from({ length: 9 }, (_, i) => i);
+---
+
+<figure class={`flow flow-${kind}`} data-reveal>
+  <svg viewBox="0 0 600 190" aria-hidden="true">
+    {
+      kind === "queue" ? (
+        <path class="flow-line" d="M40 95H440" />
+      ) : (
+        lanes.map((i) => <path class="flow-line" d={`M40 ${15 + i * 20}H440`} />)
+      )
+    }
+    <rect class="flow-store" x="440" y="5" width="150" height="180" rx="10"></rect>
+    <text x="515" y="104" text-anchor="middle">{source}</text>
+    {
+      lanes.map((i) => (
+        <circle
+          class={kind === "queue" && i > 1 ? "flow-dot is-refused" : "flow-dot"}
+          style={`--i:${i}`}
+          cx={kind === "queue" ? 40 + i * 34 : 40}
+          cy={kind === "queue" ? 95 : 15 + i * 20}
+          r="8"
+        />
+      ))
+    }
+  </svg>
+  <figcaption>{text}</figcaption>
+</figure>
