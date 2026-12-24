@@ -1,6 +1,5 @@
 .courses {
   scroll-margin-top: var(--mast);
-  border-top: 1px solid var(--border);
 }
 .courses > header {
   display: flex;
@@ -24,7 +23,7 @@
   text-transform: uppercase;
 }
 .course {
-  border-top: 1px solid var(--border);
+  border-top: var(--rule);
   display: grid;
   grid-template-columns: 15vw 1fr auto;
   align-items: center;
@@ -175,7 +174,7 @@
 
 @media (max-width: 700px) {
   .course-umss {
-    border: 1px solid #e4e6ea;
+    border: var(--line) solid #e4e6ea;
   }
   .course-umss img {
     width: 74%;

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
-const RINGS = 40;
+// Few and thick strokes: with many it turned into a tangle of hairs.
+const RINGS = 13;
 const STEPS = 72;
 const TAU = Math.PI * 2;
 
@@ -89,7 +90,7 @@ export default function ServiceFigure({ active }: { active: number }) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
       ctx.strokeStyle = "#fc522b";
-      ctx.lineWidth = 1.1;
+      ctx.lineWidth = 4.4;
       ctx.lineJoin = "round";
       ctx.beginPath();
       for (let i = 0; i < RINGS; i++) {

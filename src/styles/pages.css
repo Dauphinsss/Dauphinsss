@@ -6,7 +6,6 @@
   gap: 1rem;
   min-height: var(--mast);
   padding-inline: var(--edge);
-  border-bottom: 1px solid var(--border);
 }
 .page-bar nav {
   display: flex;
@@ -31,7 +30,7 @@
   align-items: center;
   min-height: 3.1rem;
   padding-inline: 1.5rem;
-  border: 1.5px solid var(--fg);
+  border: var(--line) solid var(--fg);
   border-radius: 4em;
   background: var(--fg);
   color: var(--bg);
@@ -125,7 +124,7 @@
   gap: 0.8rem 2rem;
   margin-top: 1rem;
   padding-top: 0.8rem;
-  border-top: 1.5px solid #0a0a0a;
+  border-top: var(--line) solid #0a0a0a;
   font: 460 max(1.05rem, 1.35vw) / 1.3 var(--font-body);
   letter-spacing: -0.025em;
 }
@@ -149,8 +148,8 @@
 }
 .start-tale i {
   width: clamp(5rem, 14vw, 14rem);
-  height: 3px;
-  border-radius: 3px;
+  height: 7px;
+  border-radius: 7px;
   background:
     linear-gradient(#0a0a0a, #0a0a0a) 0 / calc(var(--told, 1) * 100%) 100% no-repeat #0a0a0a33;
 }
@@ -165,8 +164,8 @@
 .start-tale button::before {
   content: "";
   position: absolute;
-  inset: 16px 17px;
-  border-inline: 3px solid #0a0a0a;
+  inset: 15px 15px;
+  border-inline: 5px solid #0a0a0a;
 }
 .start-tale button[aria-pressed="true"]::before {
   border: 0;
@@ -204,8 +203,7 @@
   display: grid;
   grid-template-columns: 38fr 62fr;
   gap: 1.4rem 3vw;
-  padding: 3.4vw var(--edge);
-  border-top: 1px solid var(--border);
+  padding: 3.8vw var(--edge);
 }
 .case-part h2,
 .case-end h2 {
@@ -228,11 +226,17 @@
   padding: 0;
 }
 .case-part li {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0 0.5rem 1.7rem;
+  position: relative;
 }
-.case-part li:first-child {
-  padding-top: 0;
+.case-part li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.05rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--accent);
 }
 .case-film {
   padding: 0 var(--edge) 3.4vw;
@@ -241,7 +245,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 1.5px solid var(--fg);
+  border: var(--line) solid var(--fg);
 }
 .steps {
   grid-column: 1 / -1;
@@ -252,6 +256,9 @@
   padding: 0;
   list-style: none;
 }
+.case-part :is(.steps, .tool-types) li::before {
+  content: none;
+}
 .case-part .steps li {
   max-width: none;
   padding: 0;
@@ -260,7 +267,7 @@
 .steps img {
   width: 100%;
   height: auto;
-  border: 1.5px solid var(--fg);
+  border: var(--line) solid var(--fg);
   border-radius: 1.5rem;
 }
 .case-part .steps p {
@@ -290,7 +297,7 @@
 /* Always light, like the real editor. */
 .tool-panel {
   margin-top: 1.4rem;
-  border: 1.5px solid var(--fg);
+  border: var(--line) solid var(--fg);
   background: #fff;
   color: #0a0a0a;
 }
@@ -299,20 +306,19 @@
   gap: 0.5rem;
   padding: 1rem 1.2vw;
   overflow: clip;
-  border-bottom: 1.5px solid #0a0a0a;
+  border-bottom: var(--line) solid #0a0a0a;
 }
 .case-part .tool-types li {
   flex: none;
-  padding: 0.5rem 0.9rem;
-  border: 1.5px solid #cfcfcf;
+  padding: 0.6rem 1rem;
+  background: #ececec;
   font-size: max(0.95rem, 1vw);
   line-height: 1.2;
   color: #4a4a4a;
 }
 .case-part .tool-types li.is-on {
-  border-color: #e83b3b;
-  background: #fdeeee;
-  color: #0a0a0a;
+  background: #d42a2a;
+  color: #fff;
   font-weight: 560;
 }
 .tool svg {
@@ -324,8 +330,9 @@
   fill: #e83b3b;
   fill-opacity: 0.1;
   stroke: #e83b3b;
-  stroke-width: 3;
-  stroke-dasharray: 9 6;
+  stroke-width: 4.5px;
+  stroke-dasharray: 13 8;
+  vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
 }
 .tool-zone.is-right {
@@ -336,7 +343,8 @@
 [data-dots] circle {
   fill: #fff;
   stroke: #e83b3b;
-  stroke-width: 2.5;
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
 }
 [data-badge] rect {
   fill: #128a3b;
@@ -356,7 +364,8 @@
 [data-hand] {
   fill: #0a0a0a;
   stroke: #fff;
-  stroke-width: 2.4;
+  stroke-width: 3.5px;
+  vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
 }
 [data-tap] {
@@ -371,14 +380,13 @@
   padding: 0;
   list-style: none;
   counter-reset: tale;
-  border-top: 1.5px solid #0a0a0a;
+  border-top: var(--line) solid #0a0a0a;
 }
 .case-part .tool-tale li {
   counter-increment: tale;
   max-width: none;
   padding: 1rem 1.2vw;
   border: 0;
-  border-right: 1.5px solid #0a0a0a;
   font-size: max(1rem, 1.2vw);
   line-height: 1.3;
   font-weight: 480;
@@ -386,10 +394,9 @@
     background-color 0.35s,
     color 0.35s;
 }
-.case-part .tool-tale li:last-child {
-  border-right: 0;
-}
-.tool-tale li::before {
+.case-part .tool-tale li::before {
+  position: static;
+  background: none;
   content: counter(tale);
   margin-right: 0.4em;
   font: 400 1.2em / 1 var(--square);
@@ -413,7 +420,8 @@
 }
 .flow-line {
   stroke: var(--soft);
-  stroke-width: 2;
+  stroke-width: 5px;
+  vector-effect: non-scaling-stroke;
 }
 .flow-store {
   fill: var(--fg);
@@ -428,7 +436,8 @@
 .flow-dot.is-refused {
   fill: var(--bg);
   stroke: var(--accent);
-  stroke-width: 2.5;
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
 }
 
 /* The first edition, in the yellow of the contest site. */
@@ -469,7 +478,7 @@
   gap: 1.4rem 2vw;
   margin-top: 2.6vw;
   padding-top: 1.4vw;
-  border-top: 1.5px solid #0a0a0a;
+  border-top: var(--line) solid #0a0a0a;
 }
 .totals div {
   display: flex;
@@ -564,13 +573,15 @@
   text-align: left;
 }
 .case-table :is(th, td) {
-  padding: 0.75rem 1rem 0.75rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 1rem;
   text-align: left;
   font-weight: 420;
 }
 .case-table thead th {
   font-weight: 600;
+}
+.case-table tbody tr:nth-child(odd) {
+  background: var(--card);
 }
 .case-table tbody td:last-child {
   font-weight: 620;
@@ -579,7 +590,6 @@
   position: relative;
   overflow: clip;
   padding: 5vw var(--edge) 6vw;
-  border-top: 1px solid var(--border);
 }
 .case-end img {
   position: absolute;
@@ -728,13 +738,14 @@
 }
 .cv a {
   text-decoration: underline;
-  text-decoration-color: #aaa;
+  text-decoration-color: #b5b5b5;
+  text-decoration-thickness: 0.4mm;
   text-underline-offset: 0.18em;
 }
 .cv h2 {
-  margin: 3.9mm 0 1.8mm;
-  padding-bottom: 1mm;
-  border-bottom: 1px solid #111;
+  margin: 3.2mm 0 1.5mm;
+  padding-bottom: 0.7mm;
+  border-bottom: 0.7mm solid #111;
   font-size: 12pt;
   font-weight: 620;
   letter-spacing: -0.015em;
@@ -841,11 +852,6 @@
   }
   .case-part .tool-tale li {
     padding: 0.75rem 0.9rem;
-    border-right: 0;
-    border-bottom: 1px solid #d5d5d5;
-  }
-  .case-part .tool-tale li:last-child {
-    border-bottom: 0;
   }
   .start canvas {
     aspect-ratio: 50 / 30;

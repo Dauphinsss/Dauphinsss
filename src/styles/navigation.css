@@ -36,7 +36,6 @@ html:has(.mobile-menu[open]) {
 .menu-head {
   padding-inline: var(--edge);
   min-height: var(--mast);
-  border-bottom: 1px solid var(--border);
 }
 .menu-head .mast-brand {
   margin-right: auto;
@@ -59,20 +58,20 @@ html:has(.mobile-menu[open]) {
 .menu-toggle span {
   display: block;
   width: 21px;
-  height: 2px;
+  height: 3.5px;
   background: #090909;
 }
 .menu-head .menu-toggle span:first-child {
-  transform: translateY(3.5px) rotate(45deg);
+  transform: translateY(4.25px) rotate(45deg);
 }
 .menu-head .menu-toggle span:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
+  transform: translateY(-4.25px) rotate(-45deg);
 }
 .mobile-menu nav {
   margin: clamp(12px, 5dvh, 54px) var(--edge) 0;
 }
 .mobile-menu nav a {
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--rule);
   min-height: clamp(55px, 10.8dvh, 130px);
   gap: 0.32em;
   font: 540 min(12.8vw, 7.8dvh) / 1.05 var(--font-body);
@@ -89,7 +88,6 @@ html:has(.mobile-menu[open]) {
   width: 0.76em;
   height: 0.76em;
   margin-left: auto;
-  stroke-width: 1.25;
 }
 .mobile-menu nav a[aria-current] :is(.menu-num, svg),
 .mobile-menu nav a:is(:hover, :focus-visible) {
@@ -110,11 +108,10 @@ html:has(.mobile-menu[open]) {
   max-height: 100%;
   fill: none;
   stroke: var(--accent);
-  stroke-width: 2;
+  stroke-width: 9;
 }
 .mobile-menu footer {
   padding: 1rem var(--edge) max(1rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--border);
   justify-content: space-between;
 }
 .mobile-menu footer a {

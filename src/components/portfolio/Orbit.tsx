@@ -94,7 +94,7 @@ export default function Orbit() {
           ry="94"
           transform="rotate(-29)"
           stroke="currentColor"
-          strokeWidth="1.45"
+          strokeWidth="5"
         />
         <circle cx="264" cy="-160" r="7" fill="currentColor" />
         <path

@@ -285,7 +285,8 @@ const reveal = new IntersectionObserver(
       for (const element of target.querySelectorAll<HTMLElement>("[data-to]")) countUp(element);
     }
   },
-  { rootMargin: "0px 0px -12% 0px" },
+  // Everything already above the screen counts too: a fast jump must not leave blanks behind.
+  { rootMargin: "100000px 0px -12% 0px" },
 );
 for (const element of document.querySelectorAll("[data-reveal]")) reveal.observe(element);
 
