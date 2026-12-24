@@ -1,10 +1,8 @@
 ---
 interface Props {
   steps: string[][];
-  /** Text for the task editor screen. */
-  editor: string;
 }
-const { steps, editor } = Astro.props;
+const { steps } = Astro.props;
 ---
 
 <ol class="steps" data-reveal="group">
@@ -25,7 +23,3 @@ const { steps, editor } = Astro.props;
     ))
   }
 </ol>
-<figure class="editor" data-reveal>
-  <img src="/projects/galeria/tarea-zonas-pc.jpg" alt="" width="1440" height="900" loading="lazy" />
-  <figcaption>{editor}</figcaption>
-</figure>

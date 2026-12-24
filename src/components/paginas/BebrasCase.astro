@@ -1,6 +1,7 @@
 ---
 import { profile } from "../../data/portfolioContent";
 import Layout from "../../layouts/Layout.astro";
+import EditorDemo from "./EditorDemo.astro";
 import Flow from "./Flow.astro";
 import PageBar from "./PageBar.astro";
 import Steps from "./Steps.astro";
@@ -42,13 +43,13 @@ const steps = es
       ["inicio", "Entra desde su celular"],
       ["curso", "Se inscribe en su curso"],
       ["pregunta", "Resuelve cada tarea"],
-      ["final", "Entrega y ve su puntaje"],
+      ["acierto", "Ve su resultado al instante"],
     ]
   : [
       ["inicio", "Opens it on a phone"],
       ["curso", "Joins their class"],
       ["pregunta", "Solves each task"],
-      ["final", "Submits and sees the score"],
+      ["acierto", "Sees the result at once"],
     ];
 
 const totals = es
@@ -133,6 +134,7 @@ const rows = es
   title={t.title}
   description={t.description}
   alternates={{ es: "/bebras", en: "/en/bebras" }}
+  image={es ? "/og-bebras-es.jpg" : "/og-bebras-en.jpg"}
 >
   <script is:inline>document.documentElement.classList.add("moves");</script>
   <PageBar lang={lang} other={es ? "/en/bebras" : "/bebras"} />
@@ -151,9 +153,11 @@ const rows = es
         <canvas role="img" aria-label={t.figure}></canvas>
         <figcaption>
           <p><strong data-started>{t.to}</strong> {t.started}</p>
-          <div role="group" aria-label={es ? "Repetir la prueba" : "Replay the test"}>
-            <button type="button" data-run="before" aria-pressed="false">{t.before}</button>
-            <button type="button" data-run="after" aria-pressed="true">{t.after}</button>
+          <div class="start-tale">
+            <span>{t.before}</span>
+            <i aria-hidden="true"></i>
+            <span>{t.after}</span>
+            <button type="button" data-pause aria-pressed="false" aria-label={es ? "Pausar la animación" : "Pause the animation"}></button>
           </div>
         </figcaption>
       </figure>
@@ -179,8 +183,10 @@ const rows = es
     <section class="case-film" data-reveal>
       <video
         data-film
-        src={`${shots}contest.mp4`}
-        poster={`${shots}contest2.jpg`}
+        src={`${art}plataforma.mp4`}
+        poster={`${art}plataforma.jpg`}
+        width="1920"
+        height="1200"
         muted
         loop
         playsinline
@@ -220,7 +226,8 @@ const rows = es
                 escribió buena parte de las pruebas automáticas.
               </p>
             </div>
-            <Steps steps={steps} editor="El editor de tareas: aquí el organizador dibuja el camino correcto sobre la imagen." />
+            <Steps steps={steps} />
+            <EditorDemo lang={lang} />
           </section>
           <section class="case-part" data-reveal>
             <h2>Qué falló</h2>
@@ -284,7 +291,8 @@ const rows = es
                 a good part of the automated tests.
               </p>
             </div>
-            <Steps steps={steps} editor="The task editor: here the organiser draws the right path on the image." />
+            <Steps steps={steps} />
+            <EditorDemo lang={lang} />
           </section>
           <section class="case-part" data-reveal>
             <h2>What failed</h2>

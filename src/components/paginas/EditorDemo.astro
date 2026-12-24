@@ -1,0 +1,62 @@
+---
+import { forest } from "./forest";
+
+interface Props {
+  lang: "es" | "en";
+}
+const es = Astro.props.lang === "es";
+const { width, height, zones, answer } = forest;
+const path = (points: readonly (readonly number[])[]) => `M${points.map((p) => p.join(" ")).join("L")}Z`;
+const others = Object.entries(zones).filter(([id]) => id !== answer);
+const types = es
+  ? ["Zonas sobre la imagen", "Arrastrar y soltar", "Opción múltiple", "Respuesta corta", "Estados por casilla", "Huecos en el texto"]
+  : ["Areas on the image", "Drag and drop", "Multiple choice", "Short answer", "Cell states", "Gaps in the text"];
+const tale = es
+  ? ["El organizador dibuja la zona", "La marca como correcta", "El estudiante la toca y se corrige sola"]
+  : ["The organiser draws the area", "Marks it as correct", "The student taps it and it grades itself"];
+---
+
+<figure class="tool" data-tool>
+  <figcaption>
+    <h3>{es ? "El editor de tareas" : "The task editor"}</h3>
+    <p>
+      {
+        es
+          ? "Con él se arman las tareas sin programar, en seis tipos de respuesta."
+          : "Tasks are built here without coding, with six kinds of answer."
+      }
+    </p>
+  </figcaption>
+  <div class="tool-panel">
+    <ul class="tool-types" aria-label={es ? "Tipos de respuesta" : "Kinds of answer"}>
+      {types.map((name, i) => <li class={i ? undefined : "is-on"}>{name}</li>)}
+    </ul>
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label={es
+        ? "Un bosque con cuatro caminos. El camino B queda marcado en verde como respuesta correcta."
+        : "A forest with four paths. Path B is marked in green as the correct answer."}
+    >
+      <image href="/projects/bebras/tarea-bosque.webp" width={width} height={height}></image>
+      <g data-others>
+        {others.map(([, points]) => <path class="tool-zone" d={path(points)} />)}
+      </g>
+      <path class="tool-zone is-right" data-draw d={path(zones[answer])}></path>
+      <g data-dots></g>
+      <g data-badge transform="translate(800 62)">
+        <rect x="-118" y="-27" width="236" height="54" rx="27"></rect>
+        <path d="M-92 0l10 10 18-21"></path>
+        <text x="14" y="8" text-anchor="middle" data-badge-text>{es ? "Correcta" : "Correct"}</text>
+      </g>
+      <circle data-tap r="0"></circle>
+      <path
+        data-hand
+        d="M0 0v34.4l8.8-8.4 5.8 12.8 6-2.6-5.8-12.6 12.2-1z"
+        style="visibility:hidden"></path>
+    </svg>
+    <ol class="tool-tale">
+      {tale.map((text, i) => <li data-step class={i === 2 ? "is-on" : undefined}>{text}</li>)}
+    </ol>
+  </div>
+</figure>
