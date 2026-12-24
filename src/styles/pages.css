@@ -225,7 +225,7 @@
 .cv {
   max-width: 210mm;
   margin-inline: auto;
-  padding: 14mm 15mm;
+  padding: 12mm 15mm;
   background: #fff;
   color: #111;
   font: 400 10pt / 1.42 var(--font-body);
@@ -253,7 +253,7 @@
   text-underline-offset: 0.18em;
 }
 .cv h2 {
-  margin: 4.6mm 0 2mm;
+  margin: 3.9mm 0 1.8mm;
   padding-bottom: 1mm;
   border-bottom: 1px solid #111;
   font-size: 12pt;

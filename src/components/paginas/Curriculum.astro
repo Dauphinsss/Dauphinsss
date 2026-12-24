@@ -17,7 +17,7 @@ const t = es
       place: "Cochabamba, Bolivia",
       summary:
         "Desarrollo aplicaciones web y móviles, desde la interfaz hasta la base de datos y la puesta en producción. Construí en equipo la plataforma con la que 1.866 estudiantes rindieron el primer Desafío Bebras nacional y una app con más de 1.000 descargas en Google Play.",
-      heads: ["Experiencia", "Proyectos", "Habilidades técnicas", "Formación"],
+      heads: ["Experiencia", "Proyectos", "Habilidades técnicas", "Formación", "Idiomas"],
       jobs: [
         {
           role: "Desarrollador full-stack",
@@ -57,6 +57,10 @@ const t = es
         ["3D e IA", "Three.js, WebGL, GSAP, integración de Gemini, Claude y OpenAI, MCP, n8n"],
       ],
       study: ["Ingeniería Informática", "Universidad Mayor de San Simón, Cochabamba", "Título en trámite", "Trabajo de grado: Sistema web para la administración del Desafío Bebras en Bolivia."],
+      languages: [
+        ["Español", "nativo"],
+        ["Inglés", "lectura de documentación técnica"],
+      ],
       download: "Descargar PDF",
     }
   : {
@@ -65,7 +69,7 @@ const t = es
       place: "Cochabamba, Bolivia",
       summary:
         "I build web and mobile applications, from the interface to the database and deployment. As part of a team I built the platform 1,866 students used to take the first national Bebras Challenge in Bolivia, and an app with over 1,000 downloads on Google Play.",
-      heads: ["Experience", "Projects", "Technical skills", "Education"],
+      heads: ["Experience", "Projects", "Technical skills", "Education", "Languages"],
       jobs: [
         {
           role: "Full-stack developer",
@@ -105,6 +109,10 @@ const t = es
         ["3D and AI", "Three.js, WebGL, GSAP, integrating Gemini, Claude and OpenAI, MCP, n8n"],
       ],
       study: ["Computer Engineering", "Universidad Mayor de San Simón, Cochabamba", "Diploma in process", "Degree project: Web system for running the Bebras Challenge in Bolivia."],
+      languages: [
+        ["Spanish", "native"],
+        ["English", "reading technical documentation"],
+      ],
       download: "Download PDF",
     };
 
@@ -183,6 +191,20 @@ const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
           <p class="cv-place">{t.study[1]}</p>
           <p class="cv-line">{t.study[3]}</p>
         </div>
+      </section>
+
+      <section>
+        <h2>{t.heads[4]}</h2>
+        <p class="cv-line">
+          {
+            t.languages.map(([name, level], i) => (
+              <>
+                {i > 0 && " · "}
+                <strong>{name}:</strong> {level}
+              </>
+            ))
+          }
+        </p>
       </section>
     </article>
   </main>
