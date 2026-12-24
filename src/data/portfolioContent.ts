@@ -6,18 +6,16 @@ export const profile = {
   handle: "Dauphinsss",
   email: "marcosvelasquezvela123@gmail.com",
   github: "https://github.com/Dauphinsss",
+  linkedin: "https://www.linkedin.com/in/dauphinsss/",
   youtube: "https://youtube.com/@dauphinsss",
   whatsapp: "https://wa.me/59172776768",
-  /**
-   * Drop a PDF at `public/cv.pdf` and set this to "/cv.pdf" — the download
-   * button stays hidden while it is empty, so there is never a dead link.
-   */
-  cv: "",
+  /** Printed from /cv and /en/cv with `npm run cv`. An empty path hides the button. */
+  cv: { es: "/cv-marcos-velasquez-es.pdf", en: "/cv-marcos-velasquez-en.pdf" },
 };
 
 export const copy = {
   en: {
-    bio: "Based in Bolivia, I design and build websites and apps for businesses and institutions.",
+    bio: "Full-stack developer in Bolivia. I build websites, apps and systems. Open to jobs and projects.",
     projectsTitle: "Projects",
     projects: [
       {
@@ -28,8 +26,6 @@ export const copy = {
         text: "UMSS students can find and share notes, past exams and videos by course. Available on Google Play.",
         url: "https://play.google.com/store/apps/details?id=com.informatica.app",
         cta: "Get it on Google Play",
-        siteUrl: "https://informatica.art",
-        siteCta: "informatica.art",
         shots: [
           { src: "/projects/informatica/inicio.webp", alt: "Subject feed in dark mode" },
           { src: "/projects/informatica/inicio-claro.webp", alt: "Subject feed in light mode" },
@@ -59,7 +55,7 @@ export const copy = {
     ctaCv: "Download CV",
   },
   es: {
-    bio: "Desde Bolivia, diseño y desarrollo webs y apps para empresas e instituciones.",
+    bio: "Desarrollador full-stack en Bolivia. Hago webs, apps y sistemas. Disponible para empleo y proyectos.",
     projectsTitle: "Proyectos",
     projects: [
       {
@@ -70,8 +66,6 @@ export const copy = {
         text: "Los estudiantes de la UMSS pueden buscar y compartir apuntes, exámenes y videos por materia.",
         url: "https://play.google.com/store/apps/details?id=com.informatica.app",
         cta: "Descargar en Google Play",
-        siteUrl: "https://informatica.art",
-        siteCta: "informatica.art",
         shots: [
           { src: "/projects/informatica/inicio.webp", alt: "Listado de materias en modo oscuro" },
           {
@@ -105,7 +99,7 @@ export const copy = {
       },
     ],
     ctaTitle: "Construyamos algo",
-    ctaEmail: "Escribime",
+    ctaEmail: "Escríbeme",
     ctaWhatsapp: "WhatsApp",
     ctaCv: "Descargar CV",
   },

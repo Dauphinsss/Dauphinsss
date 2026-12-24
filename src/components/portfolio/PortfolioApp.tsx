@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SiGithub, SiYoutube } from "react-icons/si";
+import { SiGithub, SiLinkedin, SiYoutube } from "react-icons/si";
 import { copy, type Lang, profile, type ThemeMode } from "../../data/portfolioContent";
-import { animatePortfolio } from "./animatePortfolio";
+import { portfolioParts } from "./animatePortfolio";
 import ContactCTA from "./ContactCTA";
 import CoursesSection from "./CoursesSection";
 import HeroSection from "./HeroSection";
+import { whenIdle } from "./idle";
 import ProjectsSection from "./ProjectsSection";
 import ScrollProgress from "./ScrollProgress";
 import Services from "./Services";
@@ -22,20 +23,27 @@ function detectTheme(): ThemeMode {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-export default function PortfolioApp() {
+type Props = {
+  /** Language of the generated page. */
+  initialLang: Lang;
+  /** `/en` is always English. The home page follows the visitor instead. */
+  fixed?: boolean;
+};
+
+export default function PortfolioApp({ initialLang, fixed = false }: Props) {
   // Server-safe defaults: the real preference is read after mount, otherwise
   // the SSR markup and the first client render disagree and hydration fails.
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>(initialLang);
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [mounted, setMounted] = useState(false);
   const dictionary = useMemo(() => copy[lang], [lang]);
   const mainRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    setLang(detectLang());
+    if (!fixed) setLang(detectLang());
     setTheme(detectTheme());
     setMounted(true);
-  }, []);
+  }, [fixed]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -62,34 +70,37 @@ export default function PortfolioApp() {
     let cancelled = false;
     let cleanup = () => {};
 
-    Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]).then(
-      ([{ default: Lenis }, { gsap }, { ScrollTrigger }]) => {
-        if (cancelled) return;
-        gsap.registerPlugin(ScrollTrigger);
+    const cancelIdle = whenIdle(() => {
+      Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([{ default: Lenis }, { gsap }, { ScrollTrigger }]) => {
+          if (cancelled) return;
+          gsap.registerPlugin(ScrollTrigger);
 
-        // Slightly quicker than the default so it reads as eased, not laggy.
-        const lenis = new Lenis({
-          duration: 0.82,
-          anchors: true,
-          wheelMultiplier: 1,
-          easing: (t: number) => 1 - (1 - t) ** 4,
-        });
-        const raf = (time: number) => lenis.raf(time * 1000);
+          // Slightly quicker than the default so it reads as eased, not laggy.
+          const lenis = new Lenis({
+            duration: 0.82,
+            anchors: true,
+            wheelMultiplier: 1,
+            easing: (t: number) => 1 - (1 - t) ** 4,
+          });
+          const raf = (time: number) => lenis.raf(time * 1000);
 
-        lenis.on("scroll", ScrollTrigger.update);
-        gsap.ticker.add(raf);
-        gsap.ticker.lagSmoothing(0);
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add(raf);
+          gsap.ticker.lagSmoothing(0);
 
-        cleanup = () => {
-          gsap.ticker.remove(raf);
-          gsap.ticker.lagSmoothing(500, 33);
-          lenis.destroy();
-        };
-      },
-    );
+          cleanup = () => {
+            gsap.ticker.remove(raf);
+            gsap.ticker.lagSmoothing(500, 33);
+            lenis.destroy();
+          };
+        },
+      );
+    });
 
     return () => {
       cancelled = true;
+      cancelIdle();
       cleanup();
     };
   }, [mounted]);
@@ -103,24 +114,34 @@ export default function PortfolioApp() {
     let cancelled = false;
     let cleanup = () => {};
 
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-      ([{ gsap }, { ScrollTrigger }]) => {
-        if (cancelled || !mainRef.current) return;
-        gsap.registerPlugin(ScrollTrigger);
-        const ctx = gsap.context(() => {
-          animatePortfolio(gsap);
-        }, mainRef);
-        const ro = new ResizeObserver(() => ScrollTrigger.refresh());
-        ro.observe(mainRef.current);
-        cleanup = () => {
-          ro.disconnect();
-          ctx.revert();
-        };
-      },
-    );
+    const cancelIdle = whenIdle(() => {
+      Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([{ gsap }, { ScrollTrigger }]) => {
+          if (cancelled || !mainRef.current) return;
+          gsap.registerPlugin(ScrollTrigger);
+          const ctx = gsap.context(() => {}, mainRef);
+          let next = () => {};
+          const run = (index: number) => {
+            const part = portfolioParts[index];
+            if (!part) return;
+            ctx.add(() => part(gsap));
+            next = whenIdle(() => run(index + 1));
+          };
+          run(0);
+          const ro = new ResizeObserver(() => ScrollTrigger.refresh());
+          ro.observe(mainRef.current);
+          cleanup = () => {
+            next();
+            ro.disconnect();
+            ctx.revert();
+          };
+        },
+      );
+    });
 
     return () => {
       cancelled = true;
+      cancelIdle();
       cleanup();
     };
   }, [mounted, lang]);
@@ -175,11 +196,15 @@ export default function PortfolioApp() {
           }}
           email={profile.email}
           whatsapp={profile.whatsapp}
-          cv={profile.cv}
+          linkedin={profile.linkedin}
+          cv={profile.cv[lang]}
         />
 
         <footer className="js-footer">
           <span>© {profile.name}</span>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            <SiLinkedin aria-hidden="true" /> LinkedIn
+          </a>
           <a href={profile.github} target="_blank" rel="noreferrer">
             <SiGithub aria-hidden="true" /> GitHub
           </a>

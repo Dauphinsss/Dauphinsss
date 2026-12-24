@@ -3,7 +3,9 @@
 
 import { useEffect, useRef } from "react";
 import type * as THREE from "three";
+import { whenIdle } from "./idle";
 import { UPRIGHT } from "./screens";
+import { scroll } from "./scrollTop";
 
 type Props = {
   className?: string;
@@ -38,6 +40,7 @@ export default function CatModel({ className }: Props) {
 
     let disposed = false;
     let teardown = () => {};
+    let cancelIdle = () => {};
 
     const start = async () => {
       const [three, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
@@ -54,6 +57,7 @@ export default function CatModel({ className }: Props) {
       const camera = new three.PerspectiveCamera(32, 1, 0.01, 100);
 
       const renderer = new three.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.debug.checkShaderErrors = import.meta.env.DEV;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = three.SRGBColorSpace;
       renderer.toneMapping = three.ACESFilmicToneMapping;
@@ -82,7 +86,21 @@ export default function CatModel({ className }: Props) {
       if (disposed || !gltf) return;
 
       // Recentre on the origin so rotation spins around the model, not a corner.
-      const box = new three.Box3().setFromObject(gltf.scene);
+      // One vertex in every few is enough to measure it: going through all of them,
+      // with their bones, froze phones for a moment. Culling would do it again.
+      const box = new three.Box3();
+      const point = new three.Vector3();
+      gltf.scene.updateMatrixWorld(true);
+      gltf.scene.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        mesh.frustumCulled = false;
+        const { count } = mesh.geometry.attributes.position;
+        const step = Math.max(1, Math.floor(count / 1500));
+        for (let i = 0; i < count; i += step) {
+          box.expandByPoint(mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld));
+        }
+      });
       const center = box.getCenter(new three.Vector3());
       const size = box.getSize(new three.Vector3());
       gltf.scene.position.sub(center);
@@ -102,6 +120,14 @@ export default function CatModel({ className }: Props) {
       resize();
       const ro = new ResizeObserver(resize);
       ro.observe(host);
+
+      // Phones prepare the materials in the background instead of on the first frame.
+      await renderer.compileAsync(scene, camera);
+      if (disposed) {
+        ro.disconnect();
+        renderer.dispose();
+        return;
+      }
 
       // Pointer parallax, eased towards the target each frame.
       let targetX = 0;
@@ -158,7 +184,7 @@ export default function CatModel({ className }: Props) {
           const front = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
           if (Math.abs(velocity) < 0.03) spin += (front - spin) * 0.055;
         }
-        const scrolled = Math.min(1, window.scrollY / window.innerHeight);
+        const scrolled = Math.min(1, scroll.y / scroll.view);
         const since = performance.now() / 1000 - greeted;
         const cheer = since < 1.7 ? Math.sin((since / 1.7) * Math.PI) : 0;
         const hop = since < 0.62 ? Math.sin((since / 0.62) * Math.PI) : 0;
@@ -188,7 +214,7 @@ export default function CatModel({ className }: Props) {
 
       const tick = () => {
         frame = requestAnimationFrame(tick);
-        if (!visible || (pinned && window.scrollY > window.innerHeight)) return;
+        if (!visible || (pinned && scroll.y > scroll.view)) return;
 
         const t = (performance.now() - started) / 1000;
         entered = reduced ? 1 : Math.min(t * 1.5, 1);
@@ -243,7 +269,7 @@ export default function CatModel({ className }: Props) {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         gate.disconnect();
-        start();
+        cancelIdle = whenIdle(start);
       },
       { rootMargin: "300px" },
     );
@@ -251,6 +277,7 @@ export default function CatModel({ className }: Props) {
 
     return () => {
       disposed = true;
+      cancelIdle();
       gate.disconnect();
       teardown();
     };

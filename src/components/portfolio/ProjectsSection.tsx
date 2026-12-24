@@ -6,6 +6,7 @@ import type { Lang } from "../../data/portfolioContent";
 import { onPaper, paperOf } from "../../data/projectPapers";
 import { visualProjects } from "../../data/visualProjects";
 import BebrasResults from "./BebrasResults";
+import CaseLink from "./CaseLink";
 import DownloadLink from "./DownloadLink";
 import FlowerMark from "./FlowerMark";
 import KineticTitle from "./KineticTitle";
@@ -25,6 +26,8 @@ function catalog(lang: Lang, mobile: Mobile) {
     name: p.name,
     tech: p.tech,
     url: p.url,
+    code: "code" in p ? p.code : undefined,
+    team: "team" in p ? p.team : undefined,
     style: p.style,
     text: p[lang],
     video: p.video,
@@ -42,6 +45,8 @@ function catalog(lang: Lang, mobile: Mobile) {
     name: mobile.name,
     tech: mobile.tags,
     url: mobile.url,
+    code: "https://github.com/Dauphinsss/informatica-mobile",
+    team: 4,
     style: "phone",
     text: mobile.text,
     video: "informatica",
@@ -160,8 +165,10 @@ function Viewer({
         <ProjectStack items={work.tech} lang={lang} />
         <BebrasResults video={work.video} lang={lang} />
         <p>{work.text}</p>
+        <CaseLink video={work.video} lang={lang} />
         <footer>
           <span>
+            {work.team && (lang === "es" ? `Equipo de ${work.team} · ` : `Team of ${work.team} · `)}
             {work.video === "bebras" || work.video === "contest"
               ? lang === "es"
                 ? "Primera edición nacional · Noviembre 2026"
@@ -192,6 +199,11 @@ function Viewer({
                   ? "GitHub"
                   : t.go}{" "}
               <ArrowUpRight size={14} />
+            </a>
+          )}
+          {work.code && (
+            <a href={work.code} target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRight size={14} />
             </a>
           )}
         </footer>
@@ -442,6 +454,7 @@ export default function ProjectsSection({
                 {narrow && !phone && <ProjectStack items={w.tech} lang={lang} />}
                 {w.video === "informatica" && <DownloadLink url={w.url} lang={lang} />}
                 <BebrasResults video={w.video} lang={lang} compact />
+                <CaseLink video={w.video} lang={lang} />
               </article>
             ))}
           </div>

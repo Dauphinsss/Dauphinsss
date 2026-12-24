@@ -1,0 +1,189 @@
+---
+import { profile } from "../../data/portfolioContent";
+import Layout from "../../layouts/Layout.astro";
+import PageBar from "./PageBar.astro";
+import "../../styles/pages.css";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const es = lang === "es";
+
+const t = es
+  ? {
+      title: "CV — Marcos Velasquez Vela, desarrollador full-stack",
+      role: "Desarrollador full-stack · Ingeniero Informático (título en trámite)",
+      place: "Cochabamba, Bolivia",
+      summary:
+        "Desarrollo aplicaciones web y móviles, desde la interfaz hasta la base de datos y la puesta en producción. Construí en equipo la plataforma con la que 1.866 estudiantes rindieron el primer Desafío Bebras nacional y una app con más de 1.000 descargas en Google Play.",
+      heads: ["Experiencia", "Proyectos", "Habilidades técnicas", "Formación"],
+      jobs: [
+        {
+          role: "Desarrollador full-stack",
+          place: "Bebras Bolivia · Trabajo de grado por adscripción, UMSS",
+          dates: "Mar 2026 – dic 2026",
+          points: [
+            "Desarrollé en un equipo de dos la plataforma del concurso nacional: ingreso con código, guardado automático, corrección, ranking y paneles para maestros y administradores.",
+            "Subí de 35 a 1.500 los inicios simultáneos en la prueba de carga, sin fallos en 41.907 solicitudes, al servir las preguntas desde Cloudflare R2 y añadir reintentos.",
+            "La primera edición reunió a 2.360 inscritos de 51 colegios en 8 departamentos y guardó 24.761 respuestas.",
+          ],
+        },
+        {
+          role: "Auxiliar de docencia en Ingeniería Informática",
+          place: "Universidad Mayor de San Simón",
+          dates: "Ene 2025 – dic 2026",
+          points: [
+            "Dicté clases de apoyo de programación y creé ejercicios interactivos de Java con editor de código y pistas.",
+          ],
+        },
+        {
+          role: "Instructor de inteligencia artificial",
+          place: "Confederación Universitaria Boliviana y Vuela Alto 360",
+          dates: "Mar 2025 y ago 2025",
+          points: ["Impartí 13 clases virtuales de IA aplicada; las grabaciones de la CUB superan las 6.000 vistas."],
+        },
+      ],
+      projects: [
+        ["Informática Art", "play.google.com/store/apps/details?id=com.informatica.app", "App Android para compartir apuntes y exámenes por materia, publicada en Google Play. Equipo de cuatro. React Native, Expo, Firebase."],
+        ["ZAHADID", "zahadid.com", "Sitio inmobiliario en producción que conecta la fachada en 3D con los planos de cada piso. Astro, React, Three.js, GSAP."],
+        ["BanexReintegra", "github.com/Dauphinsss/banexcoin-two", "Simulador de reintegros por pagos QR, con pruebas e integración continua. Equipo de cinco. Astro, NestJS, Prisma."],
+        ["Flux", "github.com/Dauphinsss/flux", "Lector de PDF con pestañas para Windows. Tauri, React, TypeScript."],
+      ],
+      skills: [
+        ["Frontend y móvil", "TypeScript, JavaScript, React, Next.js, Astro, Angular, Tailwind CSS, React Native, Expo"],
+        ["Backend y datos", "Node.js, Express, NestJS, Python, Flask, PostgreSQL, MySQL, Prisma, Firebase"],
+        ["Infraestructura y pruebas", "Cloudflare Workers, Vercel, Docker, Git, GitHub Actions, Playwright, pruebas de carga"],
+        ["3D e IA", "Three.js, WebGL, GSAP, integración de Gemini, Claude y OpenAI, MCP, n8n"],
+      ],
+      study: ["Ingeniería Informática", "Universidad Mayor de San Simón, Cochabamba", "Título en trámite", "Trabajo de grado: Sistema web para la administración del Desafío Bebras en Bolivia."],
+      download: "Descargar PDF",
+    }
+  : {
+      title: "CV — Marcos Velasquez Vela, full-stack developer",
+      role: "Full-stack developer · Computer Engineering graduate (diploma in process)",
+      place: "Cochabamba, Bolivia",
+      summary:
+        "I build web and mobile applications, from the interface to the database and deployment. As part of a team I built the platform 1,866 students used to take the first national Bebras Challenge in Bolivia, and an app with over 1,000 downloads on Google Play.",
+      heads: ["Experience", "Projects", "Technical skills", "Education"],
+      jobs: [
+        {
+          role: "Full-stack developer",
+          place: "Bebras Bolivia · Degree project, Universidad Mayor de San Simón",
+          dates: "Mar 2026 – Dec 2026",
+          points: [
+            "Built the national contest platform in a team of two: entry by code, autosave, grading, ranking, and panels for teachers and administrators.",
+            "Raised simultaneous starts in the load test from 35 to 1,500, with no failures in 41,907 requests, by serving questions from Cloudflare R2 and adding retries.",
+            "The first edition enrolled 2,360 students from 51 schools in 8 departments and saved 24,761 answers.",
+          ],
+        },
+        {
+          role: "Teaching assistant, Computer Engineering",
+          place: "Universidad Mayor de San Simón",
+          dates: "Jan 2025 – Dec 2026",
+          points: [
+            "Taught programming support classes and built interactive Java exercises with a code editor and hints.",
+          ],
+        },
+        {
+          role: "Artificial intelligence instructor",
+          place: "Confederación Universitaria Boliviana and Vuela Alto 360",
+          dates: "Mar 2025 and Aug 2025",
+          points: ["Taught 13 online classes on applied AI; the CUB recordings have passed 6,000 views."],
+        },
+      ],
+      projects: [
+        ["Informática Art", "play.google.com/store/apps/details?id=com.informatica.app", "Android app for sharing notes and past exams by course, published on Google Play. Team of four. React Native, Expo, Firebase."],
+        ["ZAHADID", "zahadid.com", "Live real estate site that connects the 3D façade to the plans of each floor. Astro, React, Three.js, GSAP."],
+        ["BanexReintegra", "github.com/Dauphinsss/banexcoin-two", "Cashback simulator for QR payments, with tests and continuous integration. Team of five. Astro, NestJS, Prisma."],
+        ["Flux", "github.com/Dauphinsss/flux", "Tabbed PDF reader for Windows. Tauri, React, TypeScript."],
+      ],
+      skills: [
+        ["Frontend and mobile", "TypeScript, JavaScript, React, Next.js, Astro, Angular, Tailwind CSS, React Native, Expo"],
+        ["Backend and data", "Node.js, Express, NestJS, Python, Flask, PostgreSQL, MySQL, Prisma, Firebase"],
+        ["Infrastructure and testing", "Cloudflare Workers, Vercel, Docker, Git, GitHub Actions, Playwright, load testing"],
+        ["3D and AI", "Three.js, WebGL, GSAP, integrating Gemini, Claude and OpenAI, MCP, n8n"],
+      ],
+      study: ["Computer Engineering", "Universidad Mayor de San Simón, Cochabamba", "Diploma in process", "Degree project: Web system for running the Bebras Challenge in Bolivia."],
+      download: "Download PDF",
+    };
+
+const phone = `+${profile.whatsapp.split("/").pop()}`.replace(/^\+591(\d+)$/, "+591 $1");
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+---
+
+<Layout lang={lang} title={t.title} alternates={{ es: "/cv", en: "/en/cv" }}>
+  <PageBar lang={lang} other={es ? "/en/cv" : "/cv"}>
+    <a href={profile.cv[lang]} download>{t.download}</a>
+  </PageBar>
+  <main class="cv-desk">
+    <article class="cv">
+      <header>
+        <h1>{profile.name}</h1>
+        <p class="cv-role">{t.role}</p>
+        <p class="cv-contact">
+          <span>{t.place}</span>
+          <a href={`tel:${phone.replace(" ", "")}`}>{phone}</a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href="https://www.dauphinsss.dev">dauphinsss.dev</a>
+          <a href={profile.linkedin}>{bare(profile.linkedin)}</a>
+          <a href={profile.github}>{bare(profile.github)}</a>
+        </p>
+      </header>
+      <p>{t.summary}</p>
+
+      <section>
+        <h2>{t.heads[0]}</h2>
+        {
+          t.jobs.map((job) => (
+            <div class="cv-item">
+              <h3>{job.role}</h3>
+              <span class="cv-dates">{job.dates}</span>
+              <p class="cv-place">{job.place}</p>
+              <ul>
+                {job.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>{t.heads[1]}</h2>
+        {
+          t.projects.map(([name, link, text]) => (
+            <p class="cv-line">
+              <strong>
+                <a href={`https://${link}`}>{name}</a>:
+              </strong>{" "}
+              {text}
+            </p>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>{t.heads[2]}</h2>
+        {
+          t.skills.map(([name, list]) => (
+            <p class="cv-line">
+              <strong>{name}:</strong> {list}
+            </p>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>{t.heads[3]}</h2>
+        <div class="cv-item">
+          <h3>{t.study[0]}</h3>
+          <span class="cv-dates">{t.study[2]}</span>
+          <p class="cv-place">{t.study[1]}</p>
+          <p class="cv-line">{t.study[3]}</p>
+        </div>
+      </section>
+    </article>
+  </main>
+</Layout>

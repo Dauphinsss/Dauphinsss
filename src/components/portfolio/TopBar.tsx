@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { SiGithub, SiYoutube } from "react-icons/si";
+import { SiGithub, SiLinkedin, SiYoutube } from "react-icons/si";
 import { type Lang, profile, type ThemeMode } from "../../data/portfolioContent";
 import FlowerMark from "./FlowerMark";
 import MusicWidget from "./MusicWidget";
@@ -199,6 +199,9 @@ export default function TopBar({ handle, ...preferences }: Props) {
           </svg>
         </div>
         <footer>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            <SiLinkedin aria-hidden="true" /> LinkedIn <ArrowUpRight aria-hidden="true" />
+          </a>
           <a href={profile.github} target="_blank" rel="noreferrer">
             <SiGithub aria-hidden="true" /> GitHub <ArrowUpRight aria-hidden="true" />
           </a>

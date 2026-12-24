@@ -10,7 +10,8 @@
     "check": "astro check",
     "lint": "biome lint .",
     "format": "biome format --write .",
-    "validate": "npm run check && npm run lint"
+    "validate": "npm run check && npm run lint",
+    "cv": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",

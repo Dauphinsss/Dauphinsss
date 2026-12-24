@@ -1,29 +1,64 @@
 ---
 import "../styles/global.css";
+import { profile } from "../data/portfolioContent";
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: "es" | "en";
+  /** The same page in each language, so search engines pair them. */
+  alternates?: { es: string; en: string };
 }
 
 const {
-  title = "Marcos Velasquez Vela — Desarrollo web y apps",
-  description = "Diseño y desarrollo de sitios web, aplicaciones y sistemas a medida desde Bolivia. Proyectos y cursos de IA de Marcos Velasquez Vela."
+  lang = "es",
+  title = lang === "es"
+    ? "Marcos Velasquez Vela — Desarrollador full-stack"
+    : "Marcos Velasquez Vela — Full-stack developer",
+  description = lang === "es"
+    ? "Desarrollador full-stack en Bolivia, disponible para empleo y proyectos. Webs, apps y sistemas a medida, como la plataforma con la que 1.866 estudiantes rindieron Bebras."
+    : "Full-stack developer in Bolivia, open to jobs and projects. Websites, apps and custom systems, including the platform 1,866 students used to take Bebras.",
+  alternates,
 } = Astro.props;
 
 // Absolute URLs — Open Graph consumers reject relative ones.
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL("/og.png?v=2", Astro.site);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1"));
+const ogImage = absolute("/og.png?v=2");
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.handle,
+  url: absolute("/"),
+  jobTitle: lang === "es" ? "Desarrollador full-stack" : "Full-stack developer",
+  address: { "@type": "PostalAddress", addressCountry: "BO" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Mayor de San Simón" },
+  sameAs: [profile.linkedin, profile.github, profile.youtube],
+};
+
+// Vercel serves this script only on its own deployments.
+const onVercel = Boolean(import.meta.env.VERCEL);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="es" href={absolute(alternates.es)} />
+          <link rel="alternate" hreflang="en" href={absolute(alternates.en)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(alternates.es)} />
+        </>
+      )
+    }
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="generator" content={Astro.generator} />
 
@@ -33,7 +68,7 @@ const ogImage = new URL("/og.png?v=2", Astro.site);
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dauphinsss" />
-    <meta property="og:locale" content="es_BO" />
+    <meta property="og:locale" content={lang === "es" ? "es_BO" : "en_US"} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -47,6 +82,8 @@ const ogImage = new URL("/og.png?v=2", Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+
     <script is:inline>
       (() => {
         const stored = localStorage.getItem("theme");
@@ -56,6 +93,7 @@ const ogImage = new URL("/og.png?v=2", Astro.site);
         if (theme === "dark") document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#020202");
       })();
     </script>
+    {onVercel && <script is:inline defer src="/_vercel/speed-insights/script.js" />}
   </head>
   <body>
     <slot />

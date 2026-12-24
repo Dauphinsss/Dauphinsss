@@ -1,8 +1,8 @@
 ---
-import Layout from "../layouts/Layout.astro";
 import PortfolioApp from "../components/portfolio/PortfolioApp";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout>
-  <PortfolioApp client:load />
+<Layout alternates={{ es: "/", en: "/en" }}>
+  <PortfolioApp client:load initialLang="es" />
 </Layout>

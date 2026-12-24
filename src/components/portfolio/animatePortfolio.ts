@@ -1,7 +1,13 @@
 import type { gsap as GSAP } from "gsap";
 
 // All transforms here belong to the parent GSAP context, including the scroll triggers.
-export function animatePortfolio(gsap: typeof GSAP) {
+// Each part runs in its own idle moment, top to bottom, so the page never freezes.
+export const portfolioParts = [cover, titles, projects, services, courses, contact];
+
+const elements = <T extends HTMLElement>(selector: string) =>
+  Array.from(document.querySelectorAll<T>(`.site ${selector}`));
+
+function cover(gsap: typeof GSAP) {
   const hero = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: true },
@@ -21,7 +27,9 @@ export function animatePortfolio(gsap: typeof GSAP) {
     ease: "none",
     scrollTrigger: { start: 0, end: "max", scrub: 0.35 },
   });
-  const elements = gsap.utils.toArray<HTMLElement>;
+}
+
+function titles(gsap: typeof GSAP) {
   for (const title of elements(".kinetic")) {
     gsap.from(title.children, {
       yPercent: 110,
@@ -38,6 +46,9 @@ export function animatePortfolio(gsap: typeof GSAP) {
       },
     });
   }
+}
+
+function projects(gsap: typeof GSAP) {
   gsap.from(".folio-heading sup", {
     rotate: -55,
     scale: 0,
@@ -57,6 +68,9 @@ export function animatePortfolio(gsap: typeof GSAP) {
       scrollTrigger: { trigger: ".folio-layout", start: "top bottom", end: "top 50%", scrub: 0.22 },
     });
   }
+}
+
+function services(gsap: typeof GSAP) {
   gsap.from(".services details", {
     x: 14,
     opacity: 0,
@@ -69,6 +83,9 @@ export function animatePortfolio(gsap: typeof GSAP) {
       toggleActions: "play none none reverse",
     },
   });
+}
+
+function courses(gsap: typeof GSAP) {
   for (const row of elements(".course")) {
     const reveal = gsap.timeline({
       scrollTrigger: { trigger: row, start: "clamp(top 101%)", end: "clamp(top 74%)", scrub: 0.2 },
@@ -85,6 +102,9 @@ export function animatePortfolio(gsap: typeof GSAP) {
         0,
       );
   }
+}
+
+function contact(gsap: typeof GSAP) {
   const closing = gsap.timeline({
     scrollTrigger: {
       trigger: ".js-cta",

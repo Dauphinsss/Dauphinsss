@@ -1,0 +1,23 @@
+---
+import FlowerMark from "../portfolio/FlowerMark";
+
+interface Props {
+  lang: "es" | "en";
+  /** The same page in the other language. */
+  other: string;
+}
+const { lang, other } = Astro.props;
+const es = lang === "es";
+---
+
+<header class="page-bar">
+  <a class="mast-brand" href={es ? "/" : "/en"}>
+    <FlowerMark size={27} className="js-flower" />
+    <span>Dauphinsss</span>
+  </a>
+  <nav aria-label={es ? "Navegación" : "Navigation"}>
+    <a href={es ? "/#proyectos" : "/en#proyectos"}>{es ? "Proyectos" : "Projects"}</a>
+    <slot />
+    <a href={other} hreflang={es ? "en" : "es"} lang={es ? "en" : "es"}>{es ? "English" : "Español"}</a>
+  </nav>
+</header>

@@ -18,6 +18,10 @@ export type Work = {
   tech: readonly Technology[];
   text: string;
   url: string;
+  /** Repository, when `url` already points to the live site. */
+  code?: string;
+  /** People who worked on it, counted from the repository. Missing means unknown or solo. */
+  team?: number;
   video: string;
   shots: readonly Photo[];
   style: string;
@@ -94,6 +98,8 @@ export default function Film({ work, lang, preview, open, onScreen = false, sele
   const bar = useRef<HTMLSpanElement>(null);
   const [playing, setPlaying] = useState(false);
   const [inView, setInView] = useState(false);
+  // The first still is only fetched when the film is about to be seen.
+  const [near, setNear] = useState(false);
   const [manual, setManual] = useState<boolean | null>(null);
   const [motion, setMotion] = useState(false);
   useEffect(() => {
@@ -108,8 +114,18 @@ export default function Film({ work, lang, preview, open, onScreen = false, sele
       threshold: 0.12,
     });
     observer.observe(el);
+    const approach = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        approach.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    approach.observe(el);
     return () => {
       observer.disconnect();
+      approach.disconnect();
       mq.removeEventListener("change", change);
     };
   }, []);
@@ -145,7 +161,7 @@ export default function Film({ work, lang, preview, open, onScreen = false, sele
         <video
           src={film(work.video)}
           ref={video}
-          poster={work.shots[0].src}
+          poster={near ? work.shots[0].src : undefined}
           muted
           loop
           playsInline

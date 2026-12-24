@@ -1,5 +1,6 @@
 import { ArrowUpRight, Download, Mail, MessageCircle } from "lucide-react";
 import type { CSSProperties } from "react";
+import { SiLinkedin } from "react-icons/si";
 import HalftoneField from "./HalftoneField";
 import PixelWord from "./PixelWord";
 
@@ -12,6 +13,7 @@ type Props = {
   };
   email: string;
   whatsapp: string;
+  linkedin: string;
   /** Empty means no CV is published yet, so the button is skipped entirely. */
   cv: string;
 };
@@ -28,7 +30,7 @@ const fit = (text: string) => ({ "--fit": widths[text] }) as CSSProperties;
 const ACTION =
   "js-cta-action group inline-flex items-center gap-2 border border-[var(--border)] px-5 py-3 [font-family:var(--font-mono)] text-[0.86rem] transition duration-300 hover:-translate-y-px";
 
-export default function ContactCTA({ title, labels, email, whatsapp, cv }: Props) {
+export default function ContactCTA({ title, labels, email, whatsapp, linkedin, cv }: Props) {
   const cut = title.lastIndexOf(" ");
   const lead = title.slice(0, cut);
   const word = title.slice(cut + 1);
@@ -81,6 +83,16 @@ export default function ContactCTA({ title, labels, email, whatsapp, cv }: Props
               <span>{labels.cv}</span>
             </a>
           ) : null}
+
+          <a
+            href={linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className={`${ACTION} bg-[var(--bg)] text-[color:var(--fg)] hover:bg-[var(--fg)] hover:text-[color:var(--bg)]`}
+          >
+            <SiLinkedin size={16} aria-hidden="true" />
+            <span>LinkedIn</span>
+          </a>
         </div>
       </div>
     </section>

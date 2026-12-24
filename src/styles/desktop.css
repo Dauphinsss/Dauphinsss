@@ -325,13 +325,8 @@
     line-height: 0.95;
   }
   .js-cta .cta-actions {
-    position: absolute;
-    right: var(--edge);
-    bottom: 2.9vw;
-    flex-direction: column;
-    align-items: stretch;
     gap: 0.8vw;
-    margin: 0;
+    margin: 2.2vw 0 0;
   }
   .js-cta .js-cta-action {
     justify-content: flex-start;

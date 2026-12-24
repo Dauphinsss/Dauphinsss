@@ -3,6 +3,7 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import type { Lang } from "../../data/portfolioContent";
 import { onPaper } from "../../data/projectPapers";
 import BebrasResults from "./BebrasResults";
+import CaseLink from "./CaseLink";
 import DotReveal from "./DotReveal";
 import DownloadLink from "./DownloadLink";
 import Film, { PhoneFan, type Work } from "./ProjectFilm";
@@ -160,6 +161,7 @@ export default function ProjectDeck({ works, lang, busy, open }: Props) {
             <p>{work.text}</p>
             {work.video === "informatica" && <DownloadLink url={work.url} lang={lang} />}
             <BebrasResults video={work.video} lang={lang} compact />
+            <CaseLink video={work.video} lang={lang} />
             <ProjectStack items={work.tech} lang={lang} />
           </div>
         </article>

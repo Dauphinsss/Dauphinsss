@@ -1,0 +1,390 @@
+/* Pages outside the portfolio: the Bebras case, the CV and the 404. */
+.page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--mast);
+  padding-inline: var(--edge);
+  border-bottom: 1px solid var(--border);
+}
+.page-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 1.6em;
+}
+.page-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.page-bar nav a {
+  font: 540 1.05rem / 1 var(--font-body);
+  letter-spacing: -0.035em;
+}
+.page-bar a:hover {
+  color: var(--accent);
+}
+.page-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.1rem;
+  padding-inline: 1.5rem;
+  border: 1.5px solid var(--fg);
+  border-radius: 4em;
+  background: var(--fg);
+  color: var(--bg);
+  font: 540 1.1rem / 1 var(--font-body);
+  letter-spacing: -0.035em;
+}
+.page-button.is-quiet {
+  background: transparent;
+  color: var(--fg);
+}
+.page-button:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #0a0a0a;
+}
+:is(.page-bar, .case, .cv-desk, .lost) a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Case. The cover wears the colour the project has in the portfolio. */
+.case {
+  font-family: var(--font-body);
+}
+.case-cover {
+  display: grid;
+  grid-template-columns: 62fr 38fr;
+  gap: 2.6vw 3vw;
+  padding: 3vw var(--edge) 3.4vw;
+  background: #f58474;
+  color: #0a0a0a;
+}
+.case-cover h1 {
+  font: 575 11.6vw / 0.9 var(--font-body);
+  letter-spacing: -0.057em;
+  margin-left: -0.05em;
+}
+.case-cover h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.case-cover h1 b {
+  font: 400 1em / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.case-lead {
+  align-self: end;
+  max-width: 34ch;
+  font: 460 max(1.15rem, 1.6vw) / 1.32 var(--font-body);
+  letter-spacing: -0.025em;
+}
+.case-fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+}
+.case-fields figure {
+  margin: 0;
+}
+.dot-field {
+  display: block;
+  width: 100%;
+}
+.dot-on {
+  fill: #0a0a0a;
+}
+.dot-off {
+  fill: #0a0a0a80;
+}
+.case-fields figcaption {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1.5px solid #0a0a0a;
+  font: 440 max(1.05rem, 1.35vw) / 1.3 var(--font-body);
+  letter-spacing: -0.025em;
+}
+.case-fields strong {
+  font-weight: 620;
+  margin-right: 0.35em;
+}
+.case-facts {
+  padding: 2.4rem var(--edge) 2.8rem;
+}
+.case-facts dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem 2.4vw;
+}
+.case-facts dt {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.case-facts dd {
+  margin: 0.2rem 0 0;
+  font: 500 1.12rem / 1.35 var(--font-body);
+  letter-spacing: -0.02em;
+}
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.9rem;
+}
+.case-part {
+  display: grid;
+  grid-template-columns: 38fr 62fr;
+  gap: 1.4rem 3vw;
+  padding: 3.4vw var(--edge);
+  border-top: 1px solid var(--border);
+}
+.case-part h2,
+.case-end h2 {
+  font: 560 max(2rem, 3.9vw) / 1 var(--font-body);
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+.case-part :is(p, li) {
+  max-width: 62ch;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+.case-part p + p,
+.case-part :is(ul, table) + p {
+  margin-top: 1.1rem;
+}
+.case-part ul {
+  list-style: none;
+  padding: 0;
+}
+.case-part li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.case-part li:first-child {
+  padding-top: 0;
+}
+.case-shots {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4vw;
+  margin-top: 1.4rem;
+}
+.case-shots img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--border);
+}
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.case-table caption {
+  padding-bottom: 0.8rem;
+  color: var(--muted);
+  text-align: left;
+}
+.case-table :is(th, td) {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-weight: 420;
+}
+.case-table thead th {
+  font-weight: 600;
+}
+.case-table tbody td:last-child {
+  font-weight: 620;
+}
+.case-end {
+  padding: 5vw var(--edge) 6vw;
+  border-top: 1px solid var(--border);
+}
+
+/* CV: a white sheet on screen and exactly one A4 page on paper. */
+@page {
+  size: A4;
+  margin: 0;
+}
+.cv-desk {
+  padding: 2rem 1rem 4rem;
+  background: var(--card);
+}
+.cv {
+  max-width: 210mm;
+  margin-inline: auto;
+  padding: 14mm 15mm;
+  background: #fff;
+  color: #111;
+  font: 400 10pt / 1.42 var(--font-body);
+}
+.cv h1 {
+  font-size: 23pt;
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.cv-role {
+  margin-top: 1.4mm;
+  font-size: 11.4pt;
+  font-weight: 520;
+}
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6mm 4.5mm;
+  margin: 2mm 0 4mm;
+}
+.cv a {
+  text-decoration: underline;
+  text-decoration-color: #aaa;
+  text-underline-offset: 0.18em;
+}
+.cv h2 {
+  margin: 4.6mm 0 2mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid #111;
+  font-size: 12pt;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+.cv-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 5mm;
+}
+.cv-item + .cv-item {
+  margin-top: 2.6mm;
+}
+.cv h3 {
+  font-weight: 620;
+  font-size: 10.6pt;
+}
+.cv-dates {
+  white-space: nowrap;
+}
+.cv-item > :is(ul, p) {
+  grid-column: 1 / -1;
+}
+.cv-place {
+  color: #444;
+}
+.cv ul {
+  margin-top: 0.8mm;
+  padding-left: 4.2mm;
+  list-style: disc;
+}
+.cv-line + .cv-line {
+  margin-top: 1.1mm;
+}
+@media print {
+  html {
+    font-size: 16px;
+  }
+  .page-bar {
+    display: none;
+  }
+  html:root,
+  html:root body,
+  .cv-desk {
+    background: #fff;
+  }
+  .cv-desk {
+    padding: 0;
+  }
+}
+
+.lost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 100svh;
+  padding: 2rem var(--edge);
+  font-size: 1.15rem;
+}
+.lost-code {
+  color: var(--accent);
+  font: 400 min(34vw, 16rem) / 0.8 var(--font-display);
+}
+.lost h1 {
+  font: 560 max(2rem, 4vw) / 1.05 var(--font-body);
+  letter-spacing: -0.05em;
+}
+.lost .page-button {
+  margin-top: 1rem;
+}
+
+@media (max-width: 820px) {
+  .case-cover,
+  .case-part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case-cover {
+    gap: 1.6rem;
+    padding-block: 1.8rem 2rem;
+  }
+  .case-cover h1 {
+    font-size: 21.5vw;
+  }
+  .case-fields,
+  .case-shots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .case-facts dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .case-part {
+    padding-block: 2.3rem;
+  }
+  .case-table {
+    font-size: 1rem;
+  }
+  .page-bar nav {
+    column-gap: 1.1em;
+  }
+}
+@media screen and (max-width: 820px) {
+  .cv-desk {
+    padding: 0;
+  }
+  .cv {
+    padding: 1.6rem var(--edge) 3rem;
+    font-size: 1rem;
+  }
+  .cv :is(h3, .cv-role) {
+    font-size: 1.1rem;
+  }
+  .cv h1 {
+    font-size: 2.2rem;
+  }
+  .cv h2 {
+    margin-top: 1.6rem;
+    font-size: 1.25rem;
+  }
+  .cv-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .case-facts dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-bar .mast-brand span {
+    display: none;
+  }
+}

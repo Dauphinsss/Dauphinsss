@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createField } from "./glField";
 import { UPRIGHT } from "./screens";
+import { scroll } from "./scrollTop";
 
 // One circle per grid cell. Its radius comes from the cover disc, from the rising
 // tide of the closing section, or from a ripple started by a finger.
@@ -130,7 +131,7 @@ export default function HalftoneField({ className, variant }: Props) {
     // The cover is sticky, so it stays "visible" to the observer after the next
     // section has slid over it. Scroll position is what tells us it is covered.
     const progress = () => {
-      if (!tide) return Math.max(0, window.scrollY / height);
+      if (!tide) return Math.max(0, scroll.y / height);
       const top = host.getBoundingClientRect().top;
       return Math.min(1, Math.max(0, (innerHeight - top) / Math.min(innerHeight, height)));
     };

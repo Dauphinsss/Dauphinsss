@@ -6,53 +6,31 @@ const AUTHOR_URL = "https://www.youtube.com/@SiIvaGunner";
 export default function MusicWidget({ lang }: { lang: "es" | "en" }) {
   const es = lang === "es";
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  useEffect(() => {
-    const audio = new Audio(SONG_SRC);
-    audioRef.current = audio;
+  useEffect(
+    () => () => {
+      audioRef.current?.pause();
+      audioRef.current = null;
+    },
+    [],
+  );
 
+  // The song weighs 1.5 MB, so it is only requested when somebody asks for it.
+  const load = () => {
+    const audio = new Audio(SONG_SRC);
     audio.volume = 0.25;
     audio.loop = true;
-    audio.muted = false;
-
-    const onPlay = () => setIsPlaying(true);
-    const onPause = () => setIsPlaying(false);
-
-    audio.addEventListener("play", onPlay);
-    audio.addEventListener("pause", onPause);
-
-    const attemptAutoplay = async () => {
-      try {
-        await audio.play();
-      } catch {
-        // Fallback for browsers that block autoplay with sound.
-        audio.muted = true;
-        setIsMuted(true);
-        try {
-          await audio.play();
-        } catch {
-          setIsPlaying(false);
-        }
-      }
-    };
-
-    void attemptAutoplay();
-
-    return () => {
-      audio.removeEventListener("play", onPlay);
-      audio.removeEventListener("pause", onPause);
-      audio.pause();
-      audio.src = "";
-      audioRef.current = null;
-    };
-  }, []);
+    audio.addEventListener("play", () => setIsPlaying(true));
+    audio.addEventListener("pause", () => setIsPlaying(false));
+    audioRef.current = audio;
+    return audio;
+  };
 
   const toggleMute = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+    const audio = audioRef.current ?? load();
 
     if (audio.paused) {
       try {

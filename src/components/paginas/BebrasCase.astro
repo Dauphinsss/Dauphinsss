@@ -1,0 +1,322 @@
+---
+import { profile } from "../../data/portfolioContent";
+import Layout from "../../layouts/Layout.astro";
+import DotField from "./DotField.astro";
+import PageBar from "./PageBar.astro";
+import "../../styles/pages.css";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const es = lang === "es";
+const shots = "/projects/galeria/";
+
+const t = es
+  ? {
+      title: "Bebras Bolivia: de 35 a 1.500 estudiantes a la vez — Marcos Velasquez Vela",
+      description:
+        "Cómo encontré y corregí la falla que solo dejaba empezar a 35 de 1.500 estudiantes, dos semanas antes del primer Desafío Bebras nacional.",
+      lead: "Dos semanas antes del primer Desafío Bebras nacional, 1.500 estudiantes simulados abrieron la prueba al mismo tiempo y solo 35 pudieron empezar. Así encontré la falla y la corregí.",
+      from: "De 35",
+      to: "1.500",
+      join: "a ",
+      before: ["Antes", "35 pudieron empezar"],
+      after: ["Después", "1.500 pudieron empezar"],
+      facts: [
+        ["Mi rol", "Desarrollador full-stack, en un equipo de dos"],
+        ["Periodo", "Marzo a diciembre de 2026"],
+        ["Contexto", "Trabajo de grado, Universidad Mayor de San Simón"],
+        ["Tecnologías", "Astro, React, Express, Prisma, Cloudflare Workers, D1 y R2"],
+      ],
+      site: "Ver la plataforma",
+      code: "Ver el código",
+    }
+  : {
+      title: "Bebras Bolivia: from 35 to 1,500 students at once — Marcos Velasquez Vela",
+      description:
+        "How I found and fixed the fault that let only 35 of 1,500 students start, two weeks before the first national Bebras Challenge in Bolivia.",
+      lead: "Two weeks before the first national Bebras Challenge in Bolivia, 1,500 simulated students opened the test at the same moment and only 35 could start. This is how I found the fault and fixed it.",
+      from: "From 35",
+      to: "1,500",
+      join: "to ",
+      before: ["Before", "35 could start"],
+      after: ["After", "1,500 could start"],
+      facts: [
+        ["My role", "Full-stack developer, in a team of two"],
+        ["Dates", "March to December 2026"],
+        ["Context", "Degree project, Universidad Mayor de San Simón"],
+        ["Built with", "Astro, React, Express, Prisma, Cloudflare Workers, D1 and R2"],
+      ],
+      site: "Open the platform",
+      code: "Read the code",
+    };
+
+const rows = es
+  ? [
+      ["Estudiantes que empezaron", "35 de 1.500", "1.500 de 1.500"],
+      ["Solicitudes fallidas", "4.309 de 15.539", "0 de 41.907"],
+      ["Respuestas guardadas", "372", "16.148"],
+      ["Puntajes correctos", "35 de 1.500", "1.500 de 1.500"],
+      ["Empezar, percentil 95", "1,1 s", "5,4 s"],
+      ["Entregar, percentil 95", "4,0 s", "10,9 s"],
+    ]
+  : [
+      ["Students who started", "35 of 1,500", "1,500 of 1,500"],
+      ["Failed requests", "4,309 of 15,539", "0 of 41,907"],
+      ["Answers saved", "372", "16,148"],
+      ["Correct scores", "35 of 1,500", "1,500 of 1,500"],
+      ["Start, 95th percentile", "1.1 s", "5.4 s"],
+      ["Submit, 95th percentile", "4.0 s", "10.9 s"],
+    ];
+---
+
+<Layout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternates={{ es: "/bebras", en: "/en/bebras" }}
+>
+  <PageBar lang={lang} other={es ? "/en/bebras" : "/bebras"} />
+  <main class="case">
+    <section class="case-cover">
+      <h1>
+        <span>{t.from}</span>
+        <span>{t.join}<b>{t.to}</b></span>
+      </h1>
+      <p class="case-lead">{t.lead}</p>
+      <div class="case-fields">
+        <figure>
+          <DotField lit={35} label={`${t.before[0]}: ${t.before[1]}`} />
+          <figcaption><strong>{t.before[0]}</strong> {t.before[1]}</figcaption>
+        </figure>
+        <figure>
+          <DotField lit={1500} label={`${t.after[0]}: ${t.after[1]}`} />
+          <figcaption><strong>{t.after[0]}</strong> {t.after[1]}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-facts">
+      <dl>
+        {
+          t.facts.map(([name, value]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="case-links">
+        <a class="page-button" href="https://bebrasbolivia.org" target="_blank" rel="noreferrer">{t.site}</a>
+        <a class="page-button is-quiet" href="https://github.com/Dauphinsss/bebras-contest" target="_blank" rel="noreferrer">{t.code}</a>
+      </p>
+    </section>
+
+    {
+      es ? (
+        <>
+          <section class="case-part">
+            <h2>El problema</h2>
+            <div>
+              <p>
+                Bebras es un concurso internacional de pensamiento computacional para escolares.
+                Bolivia necesitaba una plataforma propia donde los maestros inscribieran a sus cursos y
+                los estudiantes rindieran con un código, sin crear una cuenta.
+              </p>
+              <p>
+                El momento difícil es el inicio: un curso entero, o varios colegios, presionan
+                «Empezar» casi en el mismo segundo.
+              </p>
+            </div>
+          </section>
+          <section class="case-part">
+            <h2>Qué hice</h2>
+            <div>
+              <ul>
+                <li>El recorrido del estudiante: ingreso con código, guardado automático, corrección, puntaje y ranking.</li>
+                <li>El editor de tareas interactivas, con piezas para arrastrar y zonas para marcar sobre una imagen.</li>
+                <li>Los paneles de maestros y administradores, y la versión en papel para aulas sin internet.</li>
+                <li>La corrección de la prueba de carga que cuenta esta página.</li>
+              </ul>
+              <p>
+                Mi compañero migró la API a Cloudflare Workers, integró las cuentas con Firebase y
+                escribió buena parte de las pruebas automáticas.
+              </p>
+            </div>
+            <div class="case-shots">
+              <img src={`${shots}contest3.jpg`} alt="Portada de la plataforma con un desafío de práctica abierto" loading="lazy" />
+              <img src={`${shots}tarea-arrastrar-pc.jpg`} alt="Editor de una tarea con piezas para arrastrar" loading="lazy" />
+            </div>
+          </section>
+          <section class="case-part">
+            <h2>Qué falló</h2>
+            <div>
+              <p>
+                El 1 de noviembre probamos el sitio en producción. Los 1.500 estudiantes simulados
+                entraron sin errores, pero al abrirse la prueba falló el 27,7 % de las solicitudes.
+              </p>
+              <p>
+                El servidor no había agotado su memoria ni su procesador. El límite estaba en la base de
+                datos: una sola consulta, la que lee las preguntas completas, se ejecutó 1.462 veces en
+                pocos segundos. D1 atiende las consultas de una en una, así que se saturó y rechazó el
+                resto.
+              </p>
+            </div>
+          </section>
+          <section class="case-part">
+            <h2>La corrección</h2>
+            <div>
+              <p>
+                Guardé una copia de las preguntas de cada desafío en Cloudflare R2, que admite lecturas
+                en paralelo. La base se consulta una vez por desafío y la copia se renueva sola cuando
+                cambia una pregunta.
+              </p>
+              <p>
+                También hice que la pantalla del estudiante reintente por su cuenta, con esperas cada vez
+                más largas, si algo falla al empezar.
+              </p>
+            </div>
+          </section>
+        </>
+      ) : (
+        <>
+          <section class="case-part">
+            <h2>The problem</h2>
+            <div>
+              <p>
+                Bebras is an international computational thinking contest for school students. Bolivia
+                needed its own platform, where teachers could enrol their classes and students could take
+                the test with a code instead of an account.
+              </p>
+              <p>
+                The hard moment is the start: a whole class, or several schools, press “Start” within
+                about the same second.
+              </p>
+            </div>
+          </section>
+          <section class="case-part">
+            <h2>What I built</h2>
+            <div>
+              <ul>
+                <li>The student journey: entry by code, autosave, grading, scores and ranking.</li>
+                <li>The interactive task editor, with pieces to drag and areas to mark on an image.</li>
+                <li>The teacher and admin panels, and a paper version for classrooms without internet.</li>
+                <li>The load test fix described on this page.</li>
+              </ul>
+              <p>
+                My teammate moved the API to Cloudflare Workers, connected accounts to Firebase and wrote
+                a good part of the automated tests.
+              </p>
+            </div>
+            <div class="case-shots">
+              <img src={`${shots}contest3.jpg`} alt="Platform home page with a practice challenge open" loading="lazy" />
+              <img src={`${shots}tarea-arrastrar-pc.jpg`} alt="Editor for a task with pieces to drag" loading="lazy" />
+            </div>
+          </section>
+          <section class="case-part">
+            <h2>What failed</h2>
+            <div>
+              <p>
+                On 1 November we tested the live site. All 1,500 simulated students signed in without
+                errors, but 27.7% of requests failed once the test opened.
+              </p>
+              <p>
+                The server had not run out of memory or CPU. The limit was the database: a single query,
+                the one that reads the full questions, ran 1,462 times in a few seconds. D1 handles
+                queries one at a time, so it saturated and rejected the rest.
+              </p>
+            </div>
+          </section>
+          <section class="case-part">
+            <h2>The fix</h2>
+            <div>
+              <p>
+                I stored a copy of each challenge’s questions in Cloudflare R2, which allows parallel
+                reads. The database is queried once per challenge, and the copy renews itself when a
+                question changes.
+              </p>
+              <p>
+                I also made the student screen retry on its own, waiting longer each time, if something
+                fails at the start.
+              </p>
+            </div>
+          </section>
+        </>
+      )
+    }
+
+    <section class="case-part">
+      <h2>{es ? "El resultado" : "The result"}</h2>
+      <div>
+        <table class="case-table">
+          <caption>{es ? "La misma prueba con 1.500 usuarios simulados, antes y después" : "The same test with 1,500 simulated users, before and after"}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">{t.before[0]}</th>
+              <th scope="col">{t.after[0]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([name, before, after]) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td>{before}</td>
+                <td>{after}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          {es
+            ? "Los tiempos de antes parecen mejores porque casi nadie llegó a responder: el servidor fallaba rápido."
+            : "The earlier times look better because almost nobody got to answer: the server failed quickly."}
+        </p>
+      </div>
+    </section>
+
+    <section class="case-part">
+      <h2>{es ? "El concurso real" : "The real contest"}</h2>
+      <div>
+        <p>
+          {es
+            ? "Del 16 al 20 de noviembre rindieron 1.866 de los 2.360 estudiantes inscritos, de 51 colegios en 8 departamentos. Se guardaron 24.761 respuestas."
+            : "From 16 to 20 November, 1,866 of the 2,360 enrolled students took the test, from 51 schools in 8 of Bolivia’s departments. The platform saved 24,761 answers."}
+        </p>
+        <p>
+          {es
+            ? "El momento de mayor uso fue de 100 estudiantes a la vez, muy por debajo de lo probado. La infraestructura cuesta 5 dólares al mes."
+            : "The peak was 100 students at once, far below what we had tested. The infrastructure costs 5 dollars a month."}
+        </p>
+      </div>
+    </section>
+
+    <section class="case-part">
+      <h2>{es ? "Qué mejoraría" : "What I would improve"}</h2>
+      <div>
+        <p>
+          {es
+            ? "Entregar la prueba tardó hasta 10,9 segundos para el 95 % de los estudiantes simulados. Es lo primero que bajaría."
+            : "Submitting took up to 10.9 seconds for 95% of the simulated students. That is the first thing I would bring down."}
+        </p>
+        <p>
+          {es
+            ? "Después de la prueba activé la ubicación inteligente de Cloudflare, que ejecuta el servidor cerca de la base. Falta repetir la prueba para medir cuánto ayuda."
+            : "After the test I turned on Cloudflare’s Smart Placement, which runs the server close to the database. The test still has to be repeated to measure how much it helps."}
+        </p>
+      </div>
+    </section>
+
+    <section class="case-end">
+      <h2>{es ? "¿Tienes una vacante o un proyecto?" : "Have an opening or a project?"}</h2>
+      <p class="case-links">
+        <a class="page-button" href={`mailto:${profile.email}`}>{es ? "Escríbeme" : "Write to me"}</a>
+        <a class="page-button is-quiet" href={profile.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
+        <a class="page-button is-quiet" href={es ? "/cv" : "/en/cv"}>{es ? "Ver mi CV" : "See my CV"}</a>
+        <a class="page-button is-quiet" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+</Layout>
