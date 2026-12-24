@@ -930,6 +930,12 @@
     column-gap: 1.1em;
   }
 }
+/* On paper the page is tight. On screen the titles carry the weight of the site. */
+@media screen {
+  .cv h2 {
+    border-bottom-width: var(--line);
+  }
+}
 @media screen and (max-width: 820px) {
   .cv-desk {
     padding: 0;
