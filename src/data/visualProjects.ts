@@ -1,5 +1,22 @@
 export const visualProjects = [
   {
+    name: "Casera",
+    group: ["web"],
+    tech: ["NestJS", "PostgreSQL", "Prisma", "React", "Three.js"] as const,
+    shots: [
+      "casera-portada",
+      "casera-vender",
+      "casera-reportes",
+      "casera-inventario",
+      "casera-productos",
+    ],
+    video: "casera",
+    es: "Caja e inventario para un negocio pequeño. Si 30 ventas llegan a la vez sobre 12 unidades, se venden exactamente 12. La librería de la demo y sus datos son inventados.",
+    en: "Point of sale and inventory for a small shop. When 30 sales arrive at once for 12 units, exactly 12 are sold. The demo stationery shop and its data are made up.",
+    style: "wide",
+    url: "https://github.com/Dauphinsss/casera",
+  },
+  {
     name: "BanexReintegra",
     team: 5,
     group: ["web"],

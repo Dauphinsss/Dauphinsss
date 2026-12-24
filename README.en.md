@@ -48,6 +48,21 @@ Before the contest, the platform went from handling 35 simultaneous starts to 1,
 
 [Website](https://bebras.org.bo) · [Platform](https://bebrasbolivia.org) · [Website code](https://github.com/Dauphinsss/bebras-bolivia-web) · [Platform code](https://github.com/Dauphinsss/bebras-contest) · [Platform video](https://dauphinsss.dev/projects/galeria/contest.mp4)
 
+<a href="https://github.com/Dauphinsss/casera"><img src="assets/perfil/casera.webp" width="100%" alt="Casera: point of sale and inventory for a small shop"></a>
+
+### Casera
+
+Point of sale and inventory for a small shop. It is a personal project, and the demo stationery shop and its data are made up.
+
+- **Concurrent sales:** 30 sales at once for 12 units sell exactly 12.
+- **Server-side permissions:** a cashier is never sent the cost of a product.
+- **A history that cannot be erased:** the database rejects any change to a recorded movement.
+- **Tests:** unit, against a real PostgreSQL and in the browser, with continuous integration.
+
+<sub><img src="assets/perfil/iconos/nestjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;NestJS&nbsp;&nbsp; <img src="assets/perfil/iconos/postgresql.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;PostgreSQL&nbsp;&nbsp; <img src="assets/perfil/iconos/prisma.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Prisma&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/docker.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Docker</sub>
+
+[Code](https://github.com/Dauphinsss/casera) · [Video](https://dauphinsss.dev/projects/galeria/casera.mp4)
+
 <table>
 <tr>
 <td width="50%" valign="top">

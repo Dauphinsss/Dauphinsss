@@ -48,6 +48,21 @@ Antes del concurso, la plataforma pasó de soportar 35 inicios simultáneos a 1.
 
 [Sitio](https://bebras.org.bo) · [Plataforma](https://bebrasbolivia.org) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.dev/projects/galeria/contest.mp4)
 
+<a href="https://github.com/Dauphinsss/casera"><img src="assets/perfil/casera.webp" width="100%" alt="Casera: caja e inventario para un negocio pequeño"></a>
+
+### Casera
+
+Caja e inventario para un negocio pequeño. Es un proyecto propio, y la librería de la demo y sus datos son inventados.
+
+- **Ventas simultáneas:** 30 ventas a la vez sobre 12 unidades venden exactamente 12.
+- **Permisos en el servidor:** a un vendedor nunca se le envía el costo de los productos.
+- **Historial que no se borra:** la base de datos rechaza cualquier cambio a un movimiento registrado.
+- **Pruebas:** unitarias, contra PostgreSQL real y en el navegador, con integración continua.
+
+<sub><img src="assets/perfil/iconos/nestjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;NestJS&nbsp;&nbsp; <img src="assets/perfil/iconos/postgresql.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;PostgreSQL&nbsp;&nbsp; <img src="assets/perfil/iconos/prisma.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Prisma&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/docker.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Docker</sub>
+
+[Código](https://github.com/Dauphinsss/casera) · [Video](https://dauphinsss.dev/projects/galeria/casera.mp4)
+
 <table>
 <tr>
 <td width="50%" valign="top">

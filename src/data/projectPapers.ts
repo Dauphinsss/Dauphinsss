@@ -7,6 +7,7 @@ const NIGHT = "#f7efe4";
 const papers: Record<string, readonly [paper: string, ink?: string]> = {
   informatica: ["#b4c4fb"],
   bebras: ["#f7af2e"],
+  casera: ["#ff9eb5"],
   zaha: ["#2b241e", "#f6e9d5"],
   valle: ["#ecebe7"],
   slash: ["#58c8f8"],
