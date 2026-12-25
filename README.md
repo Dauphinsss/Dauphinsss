@@ -46,7 +46,7 @@ Antes del concurso, la plataforma pasó de soportar 35 inicios simultáneos a 1.
 
 <sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/express.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Express&nbsp;&nbsp; <img src="assets/perfil/iconos/prisma.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Prisma&nbsp;&nbsp; <img src="assets/perfil/iconos/cloudflare.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Cloudflare&nbsp;&nbsp; <img src="assets/perfil/iconos/tailwind.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Tailwind&nbsp;CSS</sub>
 
-[Sitio](https://bebras.org.bo) · [Plataforma](https://bebrasbolivia.org) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.dev/projects/galeria/contest.mp4)
+[Sitio](https://bebras.org.bo) · [Plataforma](https://bebrasbolivia.org) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.dev/projects/galeria/contest.mp4?v=2)
 
 <a href="https://github.com/Dauphinsss/cupo"><img src="assets/perfil/cupo.webp" width="100%" alt="Cupo: simulacros de examen de ingreso"></a>
 
@@ -90,12 +90,12 @@ App publicada en Google Play para que estudiantes de la UMSS encuentren y compar
 
 <sub><img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;Native&nbsp;&nbsp; <img src="assets/perfil/iconos/expo.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Expo&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/firebase.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Firebase</sub>
 
-[Google Play](https://play.google.com/store/apps/details?id=com.informatica.app) · [Código](https://github.com/Dauphinsss/informatica-mobile) · [Video](https://dauphinsss.dev/projects/galeria/informatica.mp4)
+[Google Play](https://play.google.com/store/apps/details?id=com.informatica.app) · [Código](https://github.com/Dauphinsss/informatica-mobile) · [Video](https://dauphinsss.dev/projects/galeria/informatica.mp4?v=2)
 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://dauphinsss.dev/projects/galeria/zaha.mp4"><img src="assets/perfil/zahadid.webp" width="100%" alt="ZAHADID: maqueta 3D de un edificio"></a>
+<a href="https://dauphinsss.dev/projects/galeria/zaha.mp4?v=2"><img src="assets/perfil/zahadid.webp" width="100%" alt="ZAHADID: maqueta 3D de un edificio"></a>
 
 **ZAHADID**
 
@@ -103,14 +103,14 @@ Experiencia inmobiliaria que conecta la fachada en 3D con los planos. Al elegir 
 
 <sub><img src="assets/perfil/iconos/astro.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Astro&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/threejs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Three.js&nbsp;&nbsp; <img src="assets/perfil/iconos/gsap.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GSAP</sub>
 
-[Sitio](https://zahadid.com) · [Video](https://dauphinsss.dev/projects/galeria/zaha.mp4)
+[Sitio](https://zahadid.com) · [Video](https://dauphinsss.dev/projects/galeria/zaha.mp4?v=2)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://dauphinsss.dev/projects/galeria/valle.mp4"><img src="assets/perfil/valle.webp" width="100%" alt="Valle Andino: portada del catálogo inmobiliario"></a>
+<a href="https://dauphinsss.dev/projects/galeria/valle.mp4?v=2"><img src="assets/perfil/valle.webp" width="100%" alt="Valle Andino: portada del catálogo inmobiliario"></a>
 
 **Valle Andino**
 
@@ -118,7 +118,7 @@ Catálogo inmobiliario de Cochabamba con filtros de alquiler y venta, fichas de 
 
 <sub><img src="assets/perfil/iconos/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Python&nbsp;&nbsp; <img src="assets/perfil/iconos/flask.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Flask&nbsp;&nbsp; <img src="assets/perfil/iconos/javascript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;JavaScript</sub>
 
-[Sitio](https://valle-andino-leads.vercel.app) · [Video](https://dauphinsss.dev/projects/galeria/valle.mp4)
+[Sitio](https://valle-andino-leads.vercel.app) · [Video](https://dauphinsss.dev/projects/galeria/valle.mp4?v=2)
 
 </td>
 <td width="50%" valign="top">

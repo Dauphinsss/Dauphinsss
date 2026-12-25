@@ -18,7 +18,7 @@ import { COMPACT } from "./screens";
 import "../../styles/gallery.css";
 import "../../styles/deck.css";
 
-const featuredOrder = ["informatica", "bebras", "cupo", "casera", "zaha", "valle"];
+const featuredOrder = ["informatica", "bebras", "cupo", "casera", "zaha", "slash"];
 
 function catalog(lang: Lang, mobile: Mobile) {
   const t = words[lang];
