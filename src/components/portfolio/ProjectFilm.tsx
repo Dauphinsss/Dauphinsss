@@ -29,7 +29,14 @@ export type Work = {
 };
 export const base = "/projects/galeria/";
 // Browsers keep the recordings for hours: raise the number when one is replaced.
-const takes: Record<string, number> = { slash: 2 };
+const takes: Record<string, number> = {
+  slash: 2,
+  informatica: 2,
+  bebras: 2,
+  zaha: 2,
+  valle: 2,
+  contest: 2,
+};
 export const film = (id: string) => `${base}${id}.mp4${takes[id] ? `?v=${takes[id]}` : ""}`;
 export const num = (i: number) => String(i).padStart(2, "0");
 export const words = {
