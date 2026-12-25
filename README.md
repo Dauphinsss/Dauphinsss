@@ -48,6 +48,21 @@ Antes del concurso, la plataforma pasó de soportar 35 inicios simultáneos a 1.
 
 [Sitio](https://bebras.org.bo) · [Plataforma](https://bebrasbolivia.org) · [Código del sitio](https://github.com/Dauphinsss/bebras-bolivia-web) · [Código de la plataforma](https://github.com/Dauphinsss/bebras-contest) · [Video de la plataforma](https://dauphinsss.dev/projects/galeria/contest.mp4)
 
+<a href="https://github.com/Dauphinsss/cupo"><img src="assets/perfil/cupo.webp" width="100%" alt="Cupo: simulacros de examen de ingreso"></a>
+
+### Cupo
+
+Simulacros de examen de ingreso para institutos preuniversitarios. Es un proyecto propio e independiente, y sus institutos y alumnos son inventados.
+
+- **Sigue sin internet:** el alumno responde aunque se corte la señal, y todo se envía al volver.
+- **Inicio simultáneo:** 1.500 alumnos simulados empezaron a la vez sin perder ninguna respuesta. El último tuvo sus preguntas a los 8,9 segundos.
+- **Institutos aislados:** PostgreSQL impide que uno lea los datos de otro, aunque el código se equivoque.
+- **Para el docente:** sala en vivo, importación desde Excel, análisis de cada pregunta e informe en PDF.
+
+<sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/postgresql.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;PostgreSQL&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/docker.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Docker</sub>
+
+[Código](https://github.com/Dauphinsss/cupo) · [Video](https://dauphinsss.dev/projects/galeria/cupo.mp4)
+
 <a href="https://github.com/Dauphinsss/casera"><img src="assets/perfil/casera.webp" width="100%" alt="Casera: caja e inventario para un negocio pequeño"></a>
 
 ### Casera

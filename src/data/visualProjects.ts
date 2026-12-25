@@ -1,5 +1,16 @@
 export const visualProjects = [
   {
+    name: "Cupo",
+    group: ["web", "edu"],
+    tech: ["Next.js", "PostgreSQL", "TypeScript", "React"] as const,
+    shots: ["cupo-portada", "cupo-examen", "cupo-sala", "cupo-analisis", "cupo-panel"],
+    video: "cupo",
+    es: "Simulacros de examen de ingreso para preuniversitarios. El alumno sigue respondiendo aunque se corte internet y el docente ve la sala en vivo. En la prueba de carga, 1.500 alumnos simulados empezaron a la vez y no se perdió ninguna respuesta. Los institutos y alumnos son inventados.",
+    en: "Mock admission exams for university prep schools. Students keep answering when the internet drops, and teachers watch the room live. In the load test, 1,500 simulated students started at once and no answer was lost. The schools and students are made up.",
+    style: "wide",
+    url: "https://github.com/Dauphinsss/cupo",
+  },
+  {
     name: "Casera",
     group: ["web"],
     tech: ["NestJS", "PostgreSQL", "Prisma", "React", "Three.js"] as const,

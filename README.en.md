@@ -48,6 +48,21 @@ Before the contest, the platform went from handling 35 simultaneous starts to 1,
 
 [Website](https://bebras.org.bo) · [Platform](https://bebrasbolivia.org) · [Website code](https://github.com/Dauphinsss/bebras-bolivia-web) · [Platform code](https://github.com/Dauphinsss/bebras-contest) · [Platform video](https://dauphinsss.dev/projects/galeria/contest.mp4)
 
+<a href="https://github.com/Dauphinsss/cupo"><img src="assets/perfil/cupo.webp" width="100%" alt="Cupo: mock admission exams"></a>
+
+### Cupo
+
+Mock admission exams for university prep schools. It is an independent personal project, and its schools and students are made up.
+
+- **Works offline:** students keep answering when the signal drops, and everything is sent when it returns.
+- **Simultaneous start:** 1,500 simulated students started at once with no lost answers. The last one had the questions after 8.9 seconds.
+- **Isolated schools:** PostgreSQL stops one school from reading another’s data, even if the code gets it wrong.
+- **For teachers:** a live room, Excel import, analysis of every question and a PDF report.
+
+<sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/postgresql.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;PostgreSQL&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/docker.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Docker</sub>
+
+[Code](https://github.com/Dauphinsss/cupo) · [Video](https://dauphinsss.dev/projects/galeria/cupo.mp4)
+
 <a href="https://github.com/Dauphinsss/casera"><img src="assets/perfil/casera.webp" width="100%" alt="Casera: point of sale and inventory for a small shop"></a>
 
 ### Casera
