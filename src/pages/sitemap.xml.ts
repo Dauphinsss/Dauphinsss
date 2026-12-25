@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 const pages = [
   ["/", "/en"],
   ["/bebras", "/en/bebras"],
+  ["/cupo", "/en/cupo"],
   ["/cv", "/en/cv"],
 ];
 

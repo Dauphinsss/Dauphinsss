@@ -1,0 +1,346 @@
+---
+import { profile } from "../../data/portfolioContent";
+import Layout from "../../layouts/Layout.astro";
+import PageBar from "./PageBar.astro";
+import Steps from "./Steps.astro";
+import "../../styles/pages.css";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const es = lang === "es";
+const art = "/projects/cupo/";
+const greeting = es
+  ? "Hola, Marcos. Vi Cupo y quiero saber más."
+  : "Hi Marcos. I saw Cupo and I would like to know more.";
+
+const t = es
+  ? {
+      title: "Cupo: el examen que sigue cuando se corta internet — Marcos Velasquez Vela",
+      description:
+        "Una plataforma de simulacros de ingreso para institutos preuniversitarios. Si se corta internet, el alumno sigue respondiendo y no pierde nada.",
+      one: "Sin señal",
+      join: "y ",
+      two: "sigue",
+      lead: "Cupo es una plataforma de simulacros de ingreso para institutos preuniversitarios. Si se corta internet a mitad del examen, el alumno sigue respondiendo y no pierde nada.",
+      figure:
+        "A la izquierda, el celular del alumno. A la derecha, lo que llegó al instituto. Al cortarse la señal, las respuestas esperan en el celular; cuando vuelve, llegan todas.",
+      arrived: "de 32 respuestas llegaron al instituto",
+      phases: ["Con señal", "Sin señal", "Vuelve"],
+      chip: ["Sin señal,", "por enviar"],
+      pause: "Pausar la animación",
+      facts: [
+        ["Mi rol", "Diseño y desarrollo, proyecto propio"],
+        ["Fecha", "Diciembre de 2026"],
+        ["Para quién", "Institutos preuniversitarios de Cochabamba"],
+        ["Hecho con", "Next.js, React, TypeScript y PostgreSQL"],
+      ],
+      code: "Ver el código",
+      film: "Recorrido por Cupo: portada, examen, sala en vivo y análisis de preguntas",
+    }
+  : {
+      title: "Cupo: the exam that goes on when the internet drops — Marcos Velasquez Vela",
+      description:
+        "A mock admission exam platform for university prep schools. If the internet drops, students keep answering and lose nothing.",
+      one: "No signal,",
+      join: "it ",
+      two: "goes on",
+      lead: "Cupo is a mock admission exam platform for university prep schools. If the internet drops halfway through, students keep answering and lose nothing.",
+      figure:
+        "On the left, the student’s phone. On the right, what reached the school. When the signal drops, answers wait on the phone; when it returns, all of them arrive.",
+      arrived: "of 32 answers reached the school",
+      phases: ["Signal", "No signal", "Back"],
+      chip: ["No signal,", "to send"],
+      pause: "Pause the animation",
+      facts: [
+        ["My role", "Design and development, personal project"],
+        ["Date", "December 2026"],
+        ["Made for", "University prep schools in Cochabamba, Bolivia"],
+        ["Built with", "Next.js, React, TypeScript and PostgreSQL"],
+      ],
+      code: "Read the code",
+      film: "Walkthrough of Cupo: home, exam, live room and question analysis",
+    };
+
+const steps = es
+  ? [
+      ["inicio", "Ve cuánto falta para su examen"],
+      ["examen", "Rinde con el tiempo real"],
+      ["resultado", "Sabe su nota al terminar"],
+      ["sala", "El docente lo ve en vivo"],
+    ]
+  : [
+      ["inicio", "Sees how long is left"],
+      ["examen", "Sits it against the clock"],
+      ["resultado", "Gets the mark at the end"],
+      ["sala", "The teacher watches live"],
+    ];
+
+// Measured on 24 December 2026, from the start to having the questions. See docs/carga.md in the repository.
+const waits = es
+  ? [
+      ["La mitad", 8.18, "8,2 s"],
+      ["95 de cada 100", 8.63, "8,6 s"],
+      ["El último", 8.94, "8,9 s"],
+    ]
+  : [
+      ["Half of them", 8.18, "8.2 s"],
+      ["95 out of 100", 8.63, "8.6 s"],
+      ["The last one", 8.94, "8.9 s"],
+    ];
+
+const groups = es
+  ? [
+      ["Los 12 con mejor nota", 4],
+      ["Los 12 con peor nota", 6],
+    ]
+  : [
+      ["The 12 best students", 4],
+      ["The 12 weakest students", 6],
+    ];
+
+const inside = es
+  ? [
+      ["Primero se guarda en el celular", "Cada respuesta va a IndexedDB y luego se envía con un número que solo crece. La base descarta las más viejas, así que reintentar no hace daño."],
+      ["El reloj no se puede adelantar", "El tiempo lo lleva el servidor. El navegador toma el mayor avance entre dos relojes, porque uno se frena si el celular duerme y el otro se cambia a mano."],
+      ["Mil inicios no tocan la base mil veces", "Las preguntas se arman una vez y salen de memoria. Empezar escribe una sola fila y devuelve un permiso firmado para bajar el examen."],
+      ["Un instituto no puede leer a otro", "Todas las tablas tienen seguridad por filas en PostgreSQL. Aunque el código se equivoque, la base no entrega datos ajenos."],
+      ["Pruebas", "473 unitarias, 109 contra PostgreSQL real y 46 en el navegador, incluida la recarga del examen sin señal. Pasan en GitHub Actions."],
+    ]
+  : [
+      ["Saved on the phone first", "Every answer goes to IndexedDB and is then sent with a number that only grows. The database drops older ones, so retrying does no harm."],
+      ["The clock cannot be moved", "The server keeps the time. The browser takes the larger advance of two clocks, because one stops when the phone sleeps and the other can be changed by hand."],
+      ["A thousand starts, not a thousand queries", "Questions are assembled once and served from memory. Starting writes a single row and returns a signed permit to download the exam."],
+      ["One school cannot read another", "Every table has row-level security in PostgreSQL. Even if the code gets it wrong, the database hands over nothing foreign."],
+      ["Tests", "473 unit, 109 against a real PostgreSQL and 46 in the browser, including reloading the exam with no signal. They pass on GitHub Actions."],
+    ];
+---
+
+<Layout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternates={{ es: "/cupo", en: "/en/cupo" }}
+  image={es ? "/og-cupo-es.jpg" : "/og-cupo-en.jpg"}
+>
+  <script is:inline>document.documentElement.classList.add("moves");</script>
+  <PageBar lang={lang} other={es ? "/en/cupo" : "/cupo"} />
+  <main class="case is-cupo">
+    <section class="case-cover" data-signal="on">
+      <h1>
+        <span>{t.one}</span>
+        <span>{t.join}<b>{t.two}</b></span>
+      </h1>
+      <p class="case-lead">{t.lead}</p>
+      <div class="cover-phone" aria-hidden="true">
+        <img src={`${art}celular-portada.webp`} alt="" width="560" height="1211" />
+        <p>{t.chip[0]} <b data-waiting>0</b> {t.chip[1]}</p>
+      </div>
+      <figure class="start" data-story>
+        <canvas role="img" aria-label={t.figure}></canvas>
+        <figcaption>
+          <p><strong data-arrived>32</strong> {t.arrived}</p>
+          <div class="start-tale">
+            {t.phases.map((name) => <span>{name}</span>)}
+            <i aria-hidden="true"></i>
+            <button type="button" data-pause aria-pressed="false" aria-label={t.pause}></button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="case-facts">
+      <dl>
+        {
+          t.facts.map(([name, value]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="case-links">
+        <a class="page-button" href={`${profile.whatsapp}?text=${encodeURIComponent(greeting)}`} target="_blank" rel="noreferrer">{es ? "Pedir una demostración" : "Ask for a demo"}</a>
+        <a class="page-button is-quiet" href="https://github.com/Dauphinsss/cupo" target="_blank" rel="noreferrer">{t.code}</a>
+      </p>
+    </section>
+
+    <section class="case-film" data-reveal>
+      <video
+        data-film
+        src="/projects/galeria/cupo.mp4"
+        poster="/projects/galeria/cupo-portada.jpg"
+        width="1600"
+        height="1000"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={t.film}
+      ></video>
+    </section>
+
+    <section class="case-part" data-reveal>
+      <h2>{es ? "El problema" : "The problem"}</h2>
+      <div>
+        <p>
+          {
+            es
+              ? "Un simulacro en papel se corrige hoja por hoja. El alumno espera su nota sin saber qué estudiar, y el docente no se entera de qué preguntas estaban mal hechas."
+              : "A mock exam on paper is graded sheet by sheet. Students wait for a mark without knowing what to study, and teachers never find out which questions were badly written."
+          }
+        </p>
+        <p>
+          {
+            es
+              ? "Pasarlo al celular resuelve eso, pero trae otro riesgo: basta un corte de señal para que alguien pierda el examen."
+              : "Moving it to phones solves that but brings another risk: one signal drop is enough for somebody to lose the exam."
+          }
+        </p>
+      </div>
+    </section>
+
+    <section class="case-part" data-reveal>
+      <h2>{es ? "Cómo se usa" : "How it works"}</h2>
+      <div>
+        <ul>
+          {
+            (es
+              ? [
+                  "El alumno sigue respondiendo sin internet, incluso si recarga la página.",
+                  "Al terminar ve su nota, en qué temas falló y la explicación de cada pregunta.",
+                  "Lo que falló vuelve a aparecer al día siguiente, a los 3 días, a la semana y a los 16 días.",
+                  "El docente sube sus preguntas desde Excel y arma exámenes mezclados para cada alumno.",
+                  "Cada alumno aparece en el ranking con un apodo, nunca con su nombre.",
+                ]
+              : [
+                  "Students keep answering with no internet, even if they reload the page.",
+                  "At the end they see their mark, the topics they missed and an explanation for every question.",
+                  "What they missed comes back the next day, after 3 days, after a week and after 16 days.",
+                  "Teachers upload questions from Excel and build exams shuffled for every student.",
+                  "Students appear in the ranking under a nickname, never their name.",
+                ]
+            ).map((line) => <li>{line}</li>)
+          }
+        </ul>
+      </div>
+      <Steps steps={steps} from={`${art}celular-`} />
+    </section>
+
+    <section class="case-room">
+      <header>
+        <h2>{es ? "1.500 alumnos a la misma hora" : "1,500 students at the same time"}</h2>
+        <p>
+          {
+            es
+              ? "Lo más difícil es el inicio, cuando todos tocan «Empezar» juntos. Lo probé con 1.500 alumnos simulados: las 18.000 respuestas quedaron guardadas como las marcó cada uno."
+              : "The start is the hardest moment, when everybody taps “Begin” together. I tried it with 1,500 simulated students: all 18,000 answers were saved exactly as each one marked them."
+          }
+        </p>
+      </header>
+      <canvas data-room aria-hidden="true"></canvas>
+      <h3>{es ? "Cuánto esperaron por las preguntas" : "How long they waited for the questions"}</h3>
+      <dl class="waits" data-reveal>
+        {
+          waits.map(([name, value, text], i) => (
+            <div style={`--i:${i};--share:${(Number(value) / 9).toFixed(4)}`}>
+              <dt>{name}</dt>
+              <dd><span>{text}</span></dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="room-note">
+        {
+          es
+            ? "No es instantáneo, y prefiero decirlo. Todo corrió en una sola computadora, que además hacía de los 1.500 alumnos."
+            : "It is not instant, and I would rather say so. Everything ran on a single computer, which was also playing the 1,500 students."
+        }
+      </p>
+    </section>
+
+    <section class="case-part" data-reveal>
+      <h2>{es ? "También corrige al examen" : "It grades the exam too"}</h2>
+      <div>
+        <p>
+          {
+            es
+              ? "Si una pregunta la aciertan más los alumnos flojos que los buenos, algo anda mal: quizá la respuesta marcada como correcta no lo es. Cupo la señala, y si el docente la corrige, las notas se recalculan solas."
+              : "If weak students get a question right more often than strong ones, something is off: perhaps the answer marked as correct is not. Cupo points it out, and if the teacher fixes it, marks are recalculated on their own."
+          }
+        </p>
+        <figure class="verdict" data-reveal>
+          {
+            groups.map(([name, right], row) => (
+              <div>
+                <p>{name}</p>
+                <p class="verdict-dots" aria-label={es ? `${right} de 12 acertaron` : `${right} of 12 got it right`}>
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <i class={i < Number(right) ? "is-right" : undefined} style={`--i:${row * 12 + i}`} />
+                  ))}
+                </p>
+                <strong>{es ? `${right} de 12` : `${right} of 12`}</strong>
+              </div>
+            ))
+          }
+          <figcaption>
+            <b>{es ? "Revisar la respuesta" : "Check the answer"}</b>
+            {es ? "Ejemplo con alumnos inventados." : "Example with made-up students."}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-part" data-reveal>
+      <h2>{es ? "Por dentro" : "Under the hood"}</h2>
+      <div>
+        <p class="inside-note">{es ? "Esta parte es para quien programa." : "This part is for people who code."}</p>
+        <dl class="inside">
+          {
+            inside.map(([name, text]) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="case-part" data-reveal>
+      <h2>{es ? "Lo que falta" : "What is missing"}</h2>
+      <div>
+        <p>
+          {
+            es
+              ? "Todavía no lo usó un instituto real, y no hay una versión abierta en internet para probarla. Hay que volver a medirlo donde se publique, porque un equipo más chico tardará más."
+              : "No real school has used it yet, and there is no open version online to try. It has to be measured again wherever it is hosted, because a smaller machine will take longer."
+          }
+        </p>
+        <p>
+          {
+            es
+              ? "Para empezar un examen hace falta señal: sin ella se puede seguir, pero no arrancar. Los institutos y alumnos que se ven aquí son inventados, y Cupo no pertenece a ninguna universidad."
+              : "Starting an exam needs a signal: without one you can go on, but not begin. The schools and students shown here are made up, and Cupo does not belong to any university."
+          }
+        </p>
+      </div>
+    </section>
+
+    <section class="case-end">
+      <h2>{es ? "¿Simulacros así en tu instituto?" : "Exams like this at your school?"}</h2>
+      <p class="case-links">
+        <a class="page-button" href={`${profile.whatsapp}?text=${encodeURIComponent(greeting)}`} target="_blank" rel="noreferrer">WhatsApp</a>
+        <a class="page-button is-quiet" href={`mailto:${profile.email}`}>{es ? "Escríbeme" : "Write to me"}</a>
+        <a class="page-button is-quiet" href={es ? "/cv" : "/en/cv"}>{es ? "Ver mi CV" : "See my CV"}</a>
+        <a class="page-button is-quiet" href={es ? "/bebras" : "/en/bebras"}>{es ? "Ver el caso Bebras" : "See the Bebras case"}</a>
+      </p>
+    </section>
+  </main>
+  <script>
+    import "./cupoCase";
+  </script>
+</Layout>

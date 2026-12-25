@@ -1,8 +1,10 @@
 ---
 interface Props {
   steps: string[][];
+  /** Start of the path of every screen, before its name. */
+  from?: string;
 }
-const { steps } = Astro.props;
+const { steps, from = "/projects/bebras/pantalla-" } = Astro.props;
 ---
 
 <ol class="steps" data-reveal="group">
@@ -10,11 +12,11 @@ const { steps } = Astro.props;
     steps.map(([id, text], i) => (
       <li style={`--i:${i}`}>
         <img
-          src={`/projects/bebras/pantalla-${id}.webp`}
+          src={`${from}${id}.webp`}
           alt=""
           width="560"
           height="1211"
-          loading="lazy"
+          fetchpriority="low"
         />
         <p>
           <b>{i + 1}</b> {text}

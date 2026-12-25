@@ -61,7 +61,7 @@ Mock admission exams for university prep schools. It is an independent personal 
 
 <sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/postgresql.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;PostgreSQL&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/docker.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Docker</sub>
 
-[Code](https://github.com/Dauphinsss/cupo) · [Video](https://dauphinsss.dev/projects/galeria/cupo.mp4)
+[**Read the full case**](https://www.dauphinsss.dev/en/cupo) · [Code](https://github.com/Dauphinsss/cupo) · [Video](https://dauphinsss.dev/projects/galeria/cupo.mp4)
 
 <a href="https://github.com/Dauphinsss/casera"><img src="assets/perfil/casera.webp" width="100%" alt="Casera: point of sale and inventory for a small shop"></a>
 

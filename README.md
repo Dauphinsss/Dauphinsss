@@ -61,7 +61,7 @@ Simulacros de examen de ingreso para institutos preuniversitarios. Es un proyect
 
 <sub><img src="assets/perfil/iconos/nextjs.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Next.js&nbsp;&nbsp; <img src="assets/perfil/iconos/postgresql.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;PostgreSQL&nbsp;&nbsp; <img src="assets/perfil/iconos/typescript.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;TypeScript&nbsp;&nbsp; <img src="assets/perfil/iconos/react.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;React&nbsp;&nbsp; <img src="assets/perfil/iconos/docker.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Docker</sub>
 
-[Código](https://github.com/Dauphinsss/cupo) · [Video](https://dauphinsss.dev/projects/galeria/cupo.mp4)
+[**Leer el caso completo**](https://www.dauphinsss.dev/cupo) · [Código](https://github.com/Dauphinsss/cupo) · [Video](https://dauphinsss.dev/projects/galeria/cupo.mp4)
 
 <a href="https://github.com/Dauphinsss/casera"><img src="assets/perfil/casera.webp" width="100%" alt="Casera: caja e inventario para un negocio pequeño"></a>
 
