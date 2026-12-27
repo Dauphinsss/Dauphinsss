@@ -7,7 +7,7 @@
 
 # Desarrollador full-stack web y móvil
 
-Diseño y construyo sitios web, aplicaciones y sistemas a medida, desde la interfaz hasta la base de datos y la puesta en producción. Trabajo desde Bolivia y soy Ingeniero Informático, con el título en trámite.
+Diseño y construyo sitios web, aplicaciones y sistemas a medida, desde la interfaz hasta la base de datos y la puesta en producción. Trabajo desde Bolivia y soy Ingeniero Informático, graduado de la UMSS en diciembre de 2026.
 
 - **Más de 1.000 descargas** en Google Play con Informática Art, una app de apuntes para universitarios.
 - **1.866 estudiantes** rindieron en línea la primera edición nacional de Bebras Bolivia.

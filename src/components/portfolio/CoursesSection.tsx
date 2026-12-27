@@ -87,8 +87,8 @@ export default function CoursesSection({ lang }: { lang: Lang }) {
         <h3>Universidad Mayor de San Simón</h3>
         <p>
           {es
-            ? "Ingeniero informático, título en trámite. Dos años como auxiliar de docencia."
-            : "Computer Engineering degree, diploma in process. Two years as a teaching assistant."}
+            ? "Ingeniero informático, graduado en diciembre de 2026. Dos años como auxiliar de docencia."
+            : "Computer Engineering graduate, December 2026. Two years as a teaching assistant."}
         </p>
         <a
           href="https://www.youtube.com/watch?v=8oy8B2z6SEE"

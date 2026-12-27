@@ -7,7 +7,7 @@
 
 # Full-stack web and mobile developer
 
-I design and build websites, apps and custom software, from the interface to the database and deployment. I am based in Bolivia and hold a Computer Engineering degree, with the diploma in process.
+I design and build websites, apps and custom software, from the interface to the database and deployment. I am based in Bolivia and graduated in Computer Engineering from UMSS in December 2026.
 
 - **1,000+ downloads** on Google Play with Informática Art, a study notes app for university students.
 - **1,866 students** took the first national edition of Bebras Bolivia online.
